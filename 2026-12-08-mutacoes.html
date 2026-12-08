@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutações — 8 de dezembro de 2026</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 17px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo discreto da seção: "Seção N · Nome fixo" */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fontes:" de cada seção */
+h2 + p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+h2 + p a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Nota de fontes */
+h2:last-of-type + p,
+h2:last-of-type ~ p,
+h2:last-of-type ~ ul {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5d4f3d;
+}
+
+h2:last-of-type ~ ul {
+  padding-left: 20px;
+}
+
+h2:last-of-type ~ ul li {
+  margin-bottom: 6px;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 17px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">
+8 de dezembro de 2026 · Edição nº 5
+</p>
+<h1 id="mutações">Mutações</h1>
+<p><strong>Compreender o mundo em transformação.</strong></p>
+<p>Nesta edição: em Israel, Eisenkot marca o voto que pode tirar
+Netanyahu do poder enquanto a paz na Ucrânia trava sem mesa marcada; o
+pacote fiscal brasileiro é anunciado e o mercado responde com ceticismo;
+o Fed abre sua última reunião do ano com uma alta praticamente certa; a
+Bienal de Veneza tenta falar em tom menor num mundo em volume alto;
+universidades americanas e escolas inglesas apertam o cinto; a
+governança da IA ganha regras para o futuro e silêncio sobre o presente;
+Arundhati Roy fala de liberdade, luto e da mãe que a formou; o
+pensamento custa energia; dois romances descem ao inferno para escolher
+viver; dois livros perguntam por que o Estado não consegue mais
+construir; e o cinema de 2026 volta para cuidar do que ficou.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 1 · Panorama
+</p>
+<h2 id="israel-troca-de-governo-a-ucrânia-espera-e-o-fed-aperta">Israel
+troca de governo, a Ucrânia espera e o Fed aperta</h2>
+<p><strong>Fontes:</strong> “Eisenkot Sets Up Vote on Fragile Coalition
+to Oust Netanyahu”, Bloomberg (republicação de The Edge Malaysia), 7 de
+dezembro de 2026, <a
+href="https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2026-12-08-story-h503234660-Eisenkot_Sets_Up_Vote_on_Fragile_Coalition_to_Oust_Netanyahu"
+class="uri">https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2026-12-08-story-h503234660-Eisenkot_Sets_Up_Vote_on_Fragile_Coalition_to_Oust_Netanyahu</a>;
+“Ukraine Peace Push Stalls As Washington Grows Skeptical Of Putin”, Alex
+Raufoglu, Radio Free Europe / Radio Liberty (consultada na republicação
+do Seoul News), 8 de dezembro de 2026, <a
+href="https://www.seoulnews.net/news/279490012/ukraine-peace-push-stalls-as-washington-grows-skeptical-of-putin"
+class="uri">https://www.seoulnews.net/news/279490012/ukraine-peace-push-stalls-as-washington-grows-skeptical-of-putin</a>;
+“Fed opens final 2026 meeting with a quarter-point hike all but
+certain”, Vertex Agency, 8 de dezembro de 2026, <a
+href="https://vertexagency.in/blog/fed-starts-final-2026-meeting-rate-hike-all-but-certain"
+class="uri">https://vertexagency.in/blog/fed-starts-final-2026-meeting-rate-hike-all-but-certain</a>.
+Acesso integral às três. A matéria do Fed é uma síntese secundária bem
+documentada (cita pesquisa Reuters, Morningstar, AP), não apuração
+própria.</p>
+<p><img
+src="https://assets.theedgemarkets.com/Gadi_Eisenkot_Bloomberg_20261207203037_Bloomberg.jpg"
+alt="Gadi Eisenkot" /> <em>Gadi Eisenkot. Foto: Bloomberg. Fonte: <a
+href="https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2026-12-08-story-h503234660-Eisenkot_Sets_Up_Vote_on_Fragile_Coalition_to_Oust_Netanyahu">The
+Edge Malaysia</a>.</em></p>
+<p>Gadi Eisenkot disse ter assegurado parceiros suficientes para formar
+um novo governo em Israel e tirar Benjamin Netanyahu do poder. O Knesset
+precisa aprovar o governo na próxima semana, com voto provável na
+quarta, na quinta ou no domingo. Eisenkot tem 47 cadeiras em 120 — o
+menor governo minoritário da história de Israel — e dependerá de apoio
+externo dos partidos árabes, depois de não conseguir acordo com o
+partido ultraortodoxo United Torah Judaism, que exige manter a isenção
+do serviço militar. O gabinete previsto marca uma ruptura: Yair Golan na
+Segurança Nacional, Yair Lapid nas Relações Exteriores, Liran Avisar
+Ben-Horin possivelmente a primeira mulher na Fazenda, Avigdor Liberman
+na Defesa. O shekel subiu na segunda-feira mais que qualquer outra
+grande moeda acompanhada pela Bloomberg, e o Polymarket dá 92% de chance
+de Eisenkot se tornar primeiro-ministro.</p>
+<p>Na Ucrânia, os esforços para negociar o fim da guerra travaram, sem
+nova rodada marcada antes do fim do ano, disseram dois funcionários
+americanos e europeus, sob anonimato, à RFE/RL em 7 de dezembro. O
+secretário-geral da OTAN, Mark Rutte, disse que “não há conversas de paz
+em andamento” porque Moscou “não atende o telefone”. O diretor da CIA,
+John Ratcliffe, avaliou que Putin dificilmente buscará uma solução
+diplomática neste inverno. A Seção 2 desenvolve o tema.</p>
+<p>Nos Estados Unidos, o Federal Reserve abre nesta terça-feira sua
+última reunião de 2026, e os 93 economistas ouvidos em pesquisa da
+Reuters esperam uma alta de 0,25 ponto percentual na quarta-feira,
+levando a taxa básica a 4,00%–4,25% — a segunda alta do ano, sob a
+presidência de Kevin Warsh. A inflação PCE está em 3,8% ao ano, quase o
+dobro da meta de 2%, mas a economia americana perdeu 6 mil empregos em
+novembro, contra uma expectativa de ganho de 90 mil. O que importa não é
+a alta em si — já precificada em 95,6% no CME FedWatch — e sim o “dot
+plot” de 2027: em setembro, o Fed não indicava movimento algum no ano
+que vem, e os operadores já precificam mais duas altas em 2027. O pacote
+fiscal brasileiro, anunciado ontem, é o tema da Seção 3.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 2 · Política
+</p>
+<h2
+id="a-paz-sem-mesa-quando-ninguém-mais-acredita-na-negociação-mas-ninguém-a-declara-morta">A
+paz sem mesa: quando ninguém mais acredita na negociação, mas ninguém a
+declara morta</h2>
+<p><strong>Fontes:</strong> “Ukraine Peace Push Stalls As Washington
+Grows Skeptical Of Putin”, Alex Raufoglu, Radio Free Europe / Radio
+Liberty (consultada na republicação do Seoul News), 8 de dezembro de
+2026, <a
+href="https://www.seoulnews.net/news/279490012/ukraine-peace-push-stalls-as-washington-grows-skeptical-of-putin"
+class="uri">https://www.seoulnews.net/news/279490012/ukraine-peace-push-stalls-as-washington-grows-skeptical-of-putin</a>;
+“E5/NATO/EU/Ukraine Statement on Today’s Ukraine Peace and Security
+Consultation”, Gabinete do Primeiro-Ministro do Reino Unido (No 10), 4
+de dezembro de 2026, consultado no espelho do GlobalSecurity.org, <a
+href="https://www.globalsecurity.org/wmd/library/news/ukraine/2026/12/ukraine-261204-ukgov01.htm"
+class="uri">https://www.globalsecurity.org/wmd/library/news/ukraine/2026/12/ukraine-261204-ukgov01.htm</a>.
+Acesso integral às duas. Sem imagem obtida.</p>
+<p>Há uma paz que ninguém declara morta e ninguém consegue marcar. As
+duas fontes concordam no diagnóstico factual: não há rodada de conversas
+marcada, e a Europa exige um lugar à mesa. Divergem no registro: a
+declaração conjunta dos E5 é um documento oficial de unidade e
+prontidão; a reportagem da RFE/RL, com fontes anônimas e analistas,
+mostra o ceticismo crescente em Washington e na Europa sobre as
+intenções de Putin.</p>
+<p>Dois funcionários americanos e europeus disseram, em 7 de dezembro,
+que os esforços para negociar o fim da guerra travaram, sem nova rodada
+antes do fim do ano. A pausa segue a segunda fase do processo de Abu
+Dhabi, em que Steve Witkoff e Jared Kushner buscaram avanços com
+ucranianos e russos. Conselheiros europeus estiveram em Washington na
+semana passada e voltaram com o que um funcionário americano chamou de
+“lição de casa”.</p>
+<p>O pessimismo tem nomes e argumentos. Mark Rutte, secretário-geral da
+OTAN, disse em 7 de dezembro que as negociações não vão a lugar nenhum
+porque Moscou não está disposta a se engajar: “Não há discussão com os
+russos. Não há conversas de paz em andamento porque eles não atendem o
+telefone”. John Ratcliffe, diretor da CIA, avaliou que Putin
+dificilmente buscará uma solução diplomática neste inverno. Eric Green,
+do Carnegie Endowment, afirmou que a Rússia só aceitará a paz nos seus
+termos — “o que significa basicamente a capitulação da Ucrânia”. Maksym
+Beznosiuk, da GLOBSEC, vai além: Putin usa o processo como cortina de
+fumaça para dividir Ucrânia, Europa e Estados Unidos.</p>
+<p>A declaração conjunta de 4 de dezembro — conselheiros de segurança
+nacional de França, Alemanha, Itália, Polônia e Reino Unido,
+negociadores ucranianos e representantes da União Europeia e da OTAN,
+com Witkoff, Kushner e o general Alexus Grynkewich pelos Estados Unidos
+— é o contraponto institucional a esse ceticismo. O texto declara:
+“Estamos totalmente alinhados e totalmente preparados para conversas de
+paz com a Rússia”; as conversas “devem começar o quanto antes”, e
+conclama a Rússia a “concordar com uma data e a se engajar de forma
+significativa nas negociações sem mais demora”.</p>
+<p>A justaposição diz algo que nenhuma das fontes diz sozinha. A
+declaração oficial mantém a porta aberta e a linguagem da unidade; a
+reportagem mostra que, atrás da porta, não há ninguém do outro lado. O
+que está em jogo é a arquitetura de quem negocia: os europeus, que na
+declaração de 4 de dezembro se colocam como parte do processo, temem ser
+tratados como plateia. E a pergunta que fica é se Washington
+transformará o ceticismo em pressão — mais sanções, mais ajuda militar,
+o descongelamento de ativos russos — ou se o ceticismo ficará apenas no
+diagnóstico. É um plano de resistência, não de paz — e é isso que a
+ausência de mesa significa.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 3 · Economia
+</p>
+<h2
+id="o-pacote-que-não-convenceu-freio-novo-para-a-despesa-espinha-dorsal-intacta">O
+pacote que não convenceu: freio novo para a despesa, espinha dorsal
+intacta</h2>
+<p><strong>Fontes:</strong> “Nova regra prevê ajuste de R$ 390 bilhões
+em quatro anos, mas tem freio curto para dívida longa”, Correio do Ceará
+(a partir de apuração do NeoFeed, com economistas ouvidos por aquele
+veículo), 8 de dezembro de 2026, <a
+href="https://correiodoceara.com/nova-regra-preve-ajuste-de-r-390-bilhoes-em-quatro-anos-mas-tem-freio-curto-para-divida-longa/"
+class="uri">https://correiodoceara.com/nova-regra-preve-ajuste-de-r-390-bilhoes-em-quatro-anos-mas-tem-freio-curto-para-divida-longa/</a>;
+“Mercado aprova algumas medidas e rejeita outras no novo pacote fiscal
+do governo”, Fronteira Econômica, 8 de dezembro de 2026, <a
+href="https://fronteiraeconomica.com.br/mercado-aprova-algumas-medidas-e-rejeita-outras-no-novo-pacote-fiscal-do-governo/"
+class="uri">https://fronteiraeconomica.com.br/mercado-aprova-algumas-medidas-e-rejeita-outras-no-novo-pacote-fiscal-do-governo/</a>.
+Acesso integral às duas. Autoria não identificada nas páginas
+consultadas. Sem imagem obtida.</p>
+<p>O governo Lula anunciou na segunda-feira, 7 de dezembro, um plano
+fiscal com impacto prometido de R$ 390,9 bilhões até 2030, sendo R$ 78,4
+bilhões só em 2027, a ser enviado ao Congresso por PEC e projeto de lei,
+com a presença do futuro ministro da Fazenda, Luiz Carlos Trabuco. A
+principal novidade é o limite de crescimento real das despesas de até
+1,8% acima da inflação quando o gatilho da dívida for acionado. Há ainda
+corte de 30% nas emendas parlamentares (economia estimada de R$ 17,2
+bilhões em 2027), nas despesas administrativas e nos fundos partidário e
+eleitoral. Na arrecadação: taxação de títulos incentivados, Cide sobre
+big techs, CSLL dos bancos de 20% para 25% e renda agrícola de alta
+renda no mínimo do Imposto de Renda. A PEC proíbe novas vinculações de
+receitas e pisos de despesas até 2030 e cria um Conselho de Governança
+Fiscal. “O centro das medidas é conter a aceleração das despesas”,
+resumiu o ministro do Planejamento, Bruno Moretti.</p>
+<p>As duas fontes convergem: o mercado reagiu com ceticismo, a bolsa
+caiu e os economistas veem avanços insuficientes. Divergem na ênfase: o
+Correio do Ceará pesa o desenho institucional do pacote; a Fronteira
+Econômica, o que ficou de fora.</p>
+<p>No Correio do Ceará, a reação do mercado funcionou como termômetro.
+“Se tivermos como referência o comportamento da Bolsa, que estava
+subindo antes do anúncio, mas passou a cair logo após, a leitura é que
+as medidas são insuficientes”, disse Alex Agostini, economista-chefe da
+Austin Rating — que reconhece méritos na revisão de benefícios, mas
+observa que parte relevante das economias depende de medidas de
+implementação incerta, como BPC e precatórios. Roberto Padovani, do
+Banco BV, considera o principal mérito formalizar um crescimento menor
+da despesa atrelado à dívida, mas adverte que ficaram de fora
+Previdência, reforma administrativa e a revisão das vinculações de saúde
+e educação. A avaliação mais crítica é de José Márcio Camargo, da
+Genial: “Acho o programa bastante fraco” — ainda assim, Camargo
+reconhece que os gatilhos vinculados à dívida são o aspecto mais
+positivo.</p>
+<p>A Fronteira Econômica registra a mesma recepção morna, com números.
+Os juros futuros inverteram a queda e passaram a subir no fim do pregão;
+o dólar ganhou força durante a apresentação (fechou em queda) e o
+Ibovespa terminou em baixa. O ponto bem recebido é o teto de 1,8% — Beto
+Saadia, da Nomos, o considerou o principal mecanismo; Bruno Perri, da
+Forum, elogiou a ligação explícita entre despesa e dívida. Mas a crítica
+central é o que ficou de fora: os pisos de saúde e educação, a regra de
+reajuste do salário mínimo, a ligação de benefícios previdenciários ao
+mínimo e uma revisão ampla dos gastos obrigatórios. Marcelo Audi, da
+Cardinal, disse que a “espinha dorsal” do problema permaneceu intocada.
+E Perri calcula que, dos cerca de R$ 100 bilhões previstos, o ganho
+efetivo no resultado primário ficaria perto de R$ 53 bilhões, pois parte
+vai para investimentos.</p>
+<p>Juízo editorial: o pacote é um avanço de método — pela primeira vez,
+a despesa passa a ter um freio automático ligado à dívida — e uma
+frustração de alcance, porque o freio não toca naquilo que mais pesa. O
+governo escolheu o ajuste possível: emendas, fundos, benefícios
+tributários, bancos e big techs. Deixou para depois o ajuste difícil:
+Previdência, salário mínimo, pisos constitucionais. A aposta de Trabuco,
+que assume a Fazenda em janeiro, é que o freio novo baste para
+estabilizar a dívida até 2030. O mercado, na segunda-feira, respondeu
+que não acredita — ainda.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 4 · Cultura
+</p>
+<h2
+id="uma-bienal-em-tom-menor-consegue-sustentar-se-contra-o-ruído-do-mundo">Uma
+Bienal em tom menor consegue sustentar-se contra o ruído do mundo?</h2>
+<p><strong>Fontes:</strong> “Lost In Venice: Notes On A Biennale Without
+Direction”, Giulia Zompa, L’Essenziale (Itália), maio de 2026 — data
+inferida (a página não a exibe; maio de 2026, conforme os caminhos das
+imagens e o conteúdo), <a
+href="https://www.lessenzialestudio.eu/news/lost-in-venice-notes-on-a-biennale-without-direction/"
+class="uri">https://www.lessenzialestudio.eu/news/lost-in-venice-notes-on-a-biennale-without-direction/</a>;
+“Venice verdicts: art world figures give their thoughts on the 2026
+Biennale”, Louisa Buck, United Cultures (Países Baixos), 3 de junho de
+2026, <a href="https://unitedcultures.org/news/article/?id=7490"
+class="uri">https://unitedcultures.org/news/article/?id=7490</a>. Acesso
+integral às duas.</p>
+<p><img
+src="https://www.lessenzialestudio.eu/wp-content/uploads/2026/05/biennale-2026-padiglione-centrale-ph-irene-fanizza-2-scaled-1-1024x682.webp"
+alt="Pavilhão Central da Bienal de Veneza 2026" /> <em>Pavilhão Central
+da Bienal de Veneza 2026. Foto: Irene Fanizza. Fonte: <a
+href="https://www.lessenzialestudio.eu/news/lost-in-venice-notes-on-a-biennale-without-direction/">L’Essenziale</a>.</em></p>
+<p>A 61ª Bienal de Veneza, <em>In Minor Keys</em>, foi concebida por
+Koyo Kouoh em tom menor: uma mostra anti-heroica, de escuta, margens e
+temporalidades lentas. Kouoh morreu em 2025, depois de já ter definido
+título, artistas, quadro teórico e estrutura; sua equipe levou o projeto
+adiante. As duas fontes desta seção veem uma mostra atravessada pelo
+luto pela curadora e pelos conflitos do presente — protestos contra os
+pavilhões da Rússia e de Israel, renúncia em bloco do júri
+internacional. Divergem no veredito: Giulia Zompa julga que a premissa
+do “tom menor” não se realiza e a mostra se dispersa em confusão; Louisa
+Buck e as figuras ouvidas por ela veem uma polifonia que funciona como
+processo de reconstrução.</p>
+<p>Zompa considera a premissa convincente na teoria, mas não realizada
+na prática. Depois de duas salas iniciais fortes — as esculturas de
+Seyni Awa Camara, herdeira de uma longa linhagem de oleiras da Baixa
+Casamansa, no Senegal; e o tributo de María Magdalena Campos-Pons a
+Kouoh e Toni Morrison, <em>Anatomy of the Magnolia Tree</em> (2026) — a
+exposição cai em sobrecarga visual e indeterminação. O Arsenale tem
+ritmo melhor, com o texto de Refaat Alareer à entrada — mas o fio se
+perde. A conclusão de Zompa é que a Bienal apareceu “atravessada pelo
+mundo”, com seu sistema de legitimação — pavilhões nacionais, prêmios —
+abertamente contestado: protestos contra Rússia e Israel, fechamento
+temporário do pavilhão russo após ação do Pussy Riot, greve de 24 horas,
+renúncia do júri anunciada em 30 de abril e retirada de mais de 70
+artistas da disputa por prêmios.</p>
+<p>Buck recolhe os depoimentos de sete figuras do mundo da arte, e o tom
+é outro. Naomi Beckwith, do Guggenheim, lê a mostra como “polifonia de
+proposições”, com um panorama necessário da arte africana pós-guerra
+centrado em mulheres, e uma Bienal “mais ‘maior’ do que menor”, com
+beleza, harmonia, conflito e urgência política. Diana Campbell
+Betancourt, da Samdani Art Foundation, destaca que Kouoh fazia
+exposições “para abrir portas” e propõe julgar a mostra não como
+exposição, mas como processo de reconstrução — citando o termo italiano
+<em>rimarginare</em>, a cicatrização de uma ferida.</p>
+<p>A divergência entre as duas leituras é, ela mesma, o tema da seção.
+Zompa pergunta se, num presente dominado por posições fortes e crises
+que exigem alinhamento contínuo, uma contraproposta fundada numa postura
+diferente pode realmente se sustentar — e responde que a intuição de
+Kouoh permanece mais persuasiva como proposição teórica do que como
+experiência expositiva. Buck e suas entrevistadas respondem que a medida
+certa não é a exposição acabada, mas o processo: uma Bienal que
+cicatriza, que abre portas, que reúne polifonia. Juízo editorial: as
+duas têm razão — a mostra é o teste de uma hipótese curatorial num ano
+em que o mundo não deixou ninguém falar baixo.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 5 · Sociedade e educação
+</p>
+<h2
+id="a-educação-sob-aperto-quando-o-dinheiro-não-fecha-quem-paga-é-o-aluno">A
+educação sob aperto: quando o dinheiro não fecha, quem paga é o
+aluno</h2>
+<p><strong>Fontes:</strong> “FuturED Finance Weekly Briefing — December
+7th, 2026”, FuturED Finance (EUA), 7 de dezembro de 2026, <a
+href="https://www.futuredfinance.com/futured-finance-weekly-briefing-december-7th-2026/"
+class="uri">https://www.futuredfinance.com/futured-finance-weekly-briefing-december-7th-2026/</a>;
+“Ed Snapshot - 6th December 2026”, Koinonia Educational (Reino Unido), 6
+de dezembro de 2026, <a
+href="https://www.koinonia-educational.com/2026/12/06/ed-snapshot-6th-december-2026/"
+class="uri">https://www.koinonia-educational.com/2026/12/06/ed-snapshot-6th-december-2026/</a>.
+Acesso integral às duas. Autoria não identificada nas páginas
+consultadas. Ambas são sínteses semanais de boletins especializados, com
+referências completas às fontes oficiais (Moody’s, Fitch, S&amp;P, TIAA
+Institute, Ofsted, Departamento de Educação britânico, Education Policy
+Institute).</p>
+<p><img
+src="https://www.futuredfinance.com/wp-content/uploads/2026/12/FuturED_Finance_Briefing_Dec07_2026-764x1024.jpg"
+alt="Capa do boletim FuturED Finance, 7 de dezembro de 2026" /> <em>Capa
+do boletim FuturED Finance de 7 de dezembro de 2026. Fonte: <a
+href="https://www.futuredfinance.com/futured-finance-weekly-briefing-december-7th-2026/">FuturED
+Finance</a>.</em></p>
+<p>Dos dois lados do Atlântico, a educação descreve o mesmo aperto —
+receitas e matrículas que não acompanham os custos, com respostas
+emergenciais e um Estado que recorre a remendos. A convergência é o
+diagnóstico; a divergência é a forma da crise. Nos Estados Unidos, ela é
+financeira e de escala: fechamento de campi, fusões, vagas ociosas. Na
+Inglaterra, o relatório anual do Ofsted mostra uma crise de inclusão e
+desigualdade regional, e a resposta é regulatória, com novos poderes de
+inspeção.</p>
+<p>Nos Estados Unidos, as três agências de classificação de risco têm
+perspectiva negativa para o ensino superior em 2027: a Moody’s projeta
+crescimento mediano da receita líquida de mensalidades de apenas 1,7%
+(ante 3%), com custos subindo 5,1%; a Fitch vê só 0,5% por aluno, com
+descontos em recorde de 57,1%. As matrículas internacionais caíram 9%
+neste outono. A resposta já é visível: a Universidade do Maine ofereceu
+buyouts a cerca de 20% do corpo docente (158 professores, diante de um
+déficit de US$ 19 milhões); Pittsburgh abriu buyouts para até 2 mil
+funcionários; o sistema estadual da Pensilvânia caminha para fechar o
+campus de Mansfield (encerramento previsto para 2028); o Albright
+College elimina 20 programas e 17 docentes efetivos. Mais da metade das
+universidades privadas avaliadas pela S&amp;P teve déficit operacional
+nos últimos três anos. Um relatório do TIAA Institute conta 8,5 milhões
+de vagas ociosas e pede que os conselhos tratem a consolidação como
+planejamento, não fracasso. O boletim registra ainda a revogação de 118
+documentos de orientação pelo Departamento de Educação.</p>
+<p>Na Inglaterra, o relatório anual do Ofsted, publicado em 3 de
+dezembro pelo inspetor-chefe Sir Martyn Oliver, mostra que pelo menos
+85% das escolas atingiram o padrão esperado em liderança e governança,
+mas com grande variação regional: 61% das escolas de Londres
+inspecionadas foram avaliadas como fortes ou excepcionais em inclusão,
+contra 32% no resto da Inglaterra. Cerca de 57.300 crianças com planos
+de educação, saúde e cuidado (EHC) não são educadas por provedor
+registrado — 81% a mais que em 2022/23 — e as vagas em provisão
+alternativa não registrada quase dobraram em quatro anos, para 40.100. O
+recrutamento para a formação de professores do secundário caiu de 16.773
+(2025/26) para 15.131 (2026/27), e as bolsas para 2027 foram cortadas
+(química, computação, matemática e física caem de £ 29 mil para £ 18
+mil). A ausência escolar atingiu o ponto mais alto do trimestre, 5,91%
+no ano até 20 de novembro. O boletim cita ainda a análise do Education
+Policy Institute: as reformas curriculares são bem-vindas, mas “os
+incentivos de responsabilização não criam capacidade” — faltam
+financiamento e professores especialistas.</p>
+<p>A justaposição ensina o que cada lado esconde do outro. O caso
+americano mostra o fim de um modelo de negócio — universidades que
+cresciam com mensalidades e alunos internacionais — e a dificuldade de
+encolher com dignidade: buyouts e fusões são tratados como fracasso,
+quando o TIAA Institute sugere que deveriam ser tratados como
+planejamento. O caso inglês mostra o outro extremo: um sistema que não
+encolhe, mas exclui — 57 mil crianças fora da rede registrada,
+professores em falta, bolsas cortadas. Num caso, o dinheiro não fecha e
+o campus fecha; no outro, o dinheiro não fecha e a criança some do mapa.
+Quando o ajuste chega, quem paga a conta — e por que é sempre o
+aluno?</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 6 · Ciência e tecnologia
+</p>
+<h2
+id="regras-para-a-máquina-de-amanhã-silêncio-sobre-a-máquina-de-hoje">Regras
+para a máquina de amanhã, silêncio sobre a máquina de hoje</h2>
+<p><strong>Fontes:</strong> “The Pattern: Everyone Is Writing Rules for
+Tomorrow’s Machine”, Singularity.kiwi (Nova Zelândia), 8 de dezembro de
+2026, <a
+href="https://www.singularity.kiwi/the-pattern-the-unregulated-present-2026/"
+class="uri">https://www.singularity.kiwi/the-pattern-the-unregulated-present-2026/</a>;
+“Six AI Giants Commit to External Safety Auditors by Year-End as Bill
+Gates Urges Congress to Prioritize AI Regulation”, Cobo, 6 de dezembro
+de 2026, <a
+href="https://www.cobo.com/agentic-wallet/news/six-ai-giants-commit-to-external-safety-auditors-by-year-end-as-bill-gat"
+class="uri">https://www.cobo.com/agentic-wallet/news/six-ai-giants-commit-to-external-safety-auditors-by-year-end-as-bill-gat</a>.
+Acesso integral às duas. Autoria não identificada nas páginas
+consultadas. Ambas são sínteses secundárias: a primeira cita o relatório
+Challenger e o relatório Oyster 2026; a segunda relata o comunicado da
+Casa Branca e a carta de Bill Gates via The Next Web e Axios. Sem imagem
+obtida.</p>
+<p>Em uma semana surgiram três projetos de governança da inteligência
+artificial — e, segundo as duas fontes desta seção, todos miram a
+fronteira futura e ignoram a IA já implantada. A convergência é a
+virada: a governança sai dos princípios voluntários para compromissos
+com prazos, auditores externos e agências com poder de multa. A
+divergência é o juízo: o Singularity.kiwi argumenta que todas as
+propostas ignoram o presente; o Cobo celebra a operacionalização —
+prazos concretos de 31 de dezembro de 2026 e 31 de janeiro de 2027 — e
+lê a carta de Gates como agenda legislativa abrangente, sem questionar o
+que fica de fora.</p>
+<p>Os três projetos, conforme o Singularity.kiwi: o CEO da Anthropic,
+Dario Amodei, reafirmou em resposta no X cinco salvaguardas vinculantes
+— testes obrigatórios com poder de bloquear lançamentos, avaliadores
+governamentais embutidos, período de espera para autoaprimoramento
+recursivo — admitindo que o rascunho vazado em outubro, que ele
+apresentou, era um texto que nunca leu; a senadora Elissa Slotkin
+publicou na TIME um plano com pausa para modelos de fronteira e uma
+Agência de Segurança de IA que testaria modelos antes do lançamento e
+multaria infratores; e o prospecto da Anthropic na Nasdaq (arquivado na
+SEC em 19 de novembro) já precificava a briga, advertindo que a
+legislação proposta contempla “potencial nacionalização, desligamento
+obrigatório ou exigências de descontinuação” de sistemas de inteligência
+de fronteira.</p>
+<p>O Cobo relata o outro lado da semana: SpaceX, Google, Meta, Nvidia,
+OpenAI e Anthropic — signatárias do acordo de IA da Casa Branca —
+concordaram em contratar auditores externos de segurança até 31 de
+dezembro de 2026, segundo comunicado da Casa Branca publicado no X. Até
+31 de dezembro as empresas devem formar equipe interna de monitoramento
+de segurança, contratar auditor externo e anunciar roteiro e cronograma
+de controles técnicos; até 31 de janeiro de 2027, devem ter padrões
+internos mínimos e reunir um comitê independente do conselho para
+revisar a conformidade. Em paralelo, Bill Gates escreveu carta aberta ao
+novo 120º Congresso pedindo que a regulação da IA seja a maior
+prioridade nos primeiros 100 dias, com sete passos — entre eles,
+avaliações de segurança compartilhadas antes do lançamento, poderes ao
+regulador, relato de incidentes e padrões federais para companheiros de
+IA usados por menores. Gates foi direto sobre empregos: muitos
+desaparecerão, alguns permanentemente, e esperar seria tarde demais.</p>
+<p>O contraponto do Singularity.kiwi é o dado do trabalho. O relatório
+Challenger de novembro atribui à IA 28% dos cortes de empregos
+anunciados nos Estados Unidos (20.992, máxima em seis meses), com
+Procter &amp; Gamble e Allstate entre as empresas que a citam — fora do
+setor de tecnologia. E, segundo o relatório Oyster 2026, 53% das
+empresas prefeririam retreinar a contratar, mas 46% das que
+acrescentaram exigências de IA a cargos comuns nunca avisaram os
+funcionários e 62% não mudaram cargo nem salário. A tese do texto: “toda
+proposta viva regula a fronteira de amanhã. A IA efetivamente implantada
+funciona com quase nada”.</p>
+<p>Juízo editorial: o Cobo olha para o futuro e vê um sistema que
+finalmente se move; o Singularity.kiwi olha para o presente e vê um
+sistema que regula o que ainda não existe e ignora o que já demite. A
+governança da IA, em dezembro de 2026, parece ter escolhido o problema
+mais distante — e o mais fotogênico. O problema próximo continua sem
+regra, sem auditor e sem prazo.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 7 · Entrevista
+</p>
+<h2 id="arundhati-roy-não-fui-corajosa.-não-tive-escolha">Arundhati Roy:
+“Não fui corajosa. Não tive escolha”</h2>
+<p><strong>Fonte:</strong> “‘I wasn’t brave. I did not have a choice,’
+says Arundhati Roy in an interview about her memoir”, Arundhati Roy em
+conversa com Neha Dixit, The Hindu, 28 de agosto de 2025, consultada na
+republicação em nehadixit.in, 16 de março de 2026, <a
+href="https://nehadixit.in/i-wasnt-brave-i-did-not-have-a-choice-says-arundhati-roy-in-an-interview-about-her-memoir/"
+class="uri">https://nehadixit.in/i-wasnt-brave-i-did-not-have-a-choice-says-arundhati-roy-in-an-interview-about-her-memoir/</a>
+(original: <a
+href="https://www.thehindu.com/books/arundhati-roy-interview-new-memoir-mother-mary-comes-to-me/article69967654.ece"
+class="uri">https://www.thehindu.com/books/arundhati-roy-interview-new-memoir-mother-mary-comes-to-me/article69967654.ece</a>,
+não aberto; provavelmente paywall). Acesso integral à republicação.
+<strong>Ligada à Seção 4 (Cultura).</strong></p>
+<p><img
+src="https://nehadixit.in/wp-content/uploads/2026/03/Arundhati-Roy-12.jpg"
+alt="Arundhati Roy" /> <em>Arundhati Roy. Crédito não informado na
+página. Fonte: <a
+href="https://nehadixit.in/i-wasnt-brave-i-did-not-have-a-choice-says-arundhati-roy-in-an-interview-about-her-memoir/">nehadixit.in</a>.</em></p>
+<p>Arundhati Roy nunca planejou escrever memórias. Mudou de ideia quando
+perdeu sua personagem mais cativante e complicada: a mãe, Mary Roy.
+<em>Mother Mary Comes to Me</em> é uma janela para o mundo de Mary — uma
+mulher que construiu uma escola do zero, lutou pelos direitos iguais de
+herança das mulheres cristãs e viveu em Kottayam “como uma super-heroína
+com a ponta de uma gângster” até os 89 anos. Roy queria escrever sobre a
+mãe sem resolução, “deixando as pontas soltas”. Mas o livro é também
+sobre o que fez de Arundhati: fome, crueldade, estigma e violência
+geracional.</p>
+<p>A entrevista, conduzida por Neha Dixit para o The Hindu, começa pela
+inversão dos papéis. “A verdade é que eu era a mãe dela”, diz Roy. “Eu
+era quem mimava essa criança selvagem, genial, cruel, má e maravilhosa.”
+Em muitos sentidos, os papéis se inverteram: “Parei de ser criança ou de
+ter expectativas dela como mãe há muito tempo. Eu parti. Porque eu teria
+sido esmagada se não tivesse partido… Mas nunca quis derrotá-la. Nunca
+quis vencer. Queria que ela saísse como uma rainha. E ela saiu.” Sobre a
+violência geracional, Roy é direta: “A violência intergeracional é real,
+não só intrafamiliar, mas de casta, etnia e religião”. E há uma tarefa:
+não se pensar como vítima. “No minuto em que você faz isso, você se
+circunscreve.”</p>
+<p>A frase que dá título à entrevista vem da pergunta sobre coragem. “As
+pessoas dizem: ‘você foi tão corajosa’. Eu digo: ‘não, eu não fui
+corajosa. Não tive escolha. Minha escolha era ser esmagada e morta’.” O
+princípio-guia, diz ela, foi sempre a busca por “liberdade real” —
+liberdade do que acontecia em casa, de estar presa aos apegos, de ter
+muito dinheiro, de querer ser famosa para sempre. “Só quero ser, só me
+deixem ser.” O amor, no livro, escapa dos roteiros convencionais:
+esquilos, cães, a árvore da janela. Para Roy, o político é tão pessoal
+quanto qualquer outra coisa — o livro foi escrito tendo como pano de
+fundo o que acontece em Gaza.</p>
+<p>A entrevista passa ainda pela Índia de hoje. Roy descreve a liga
+entre nacionalismo hindu e interesses corporativos como a modernização e
+a corporatização da casta: “É como administrar uma sociedade de
+apartheid, mas sem código de cor”. Sobre as redes sociais, sua recusa
+não é um juízo moral: é o medo de que a cabeça fique cheia de ruído e
+nunca haja tempo para contemplar, “porque você nunca está sozinho”.
+Sobre <em>Azadi</em>, banido na Caxemira, e os processos sob a lei
+antiterrorismo UAPA, ela responde à pergunta de por que não deixa a
+Índia: “Pelo menos aqui você está lutando por algo que ama”. E fecha:
+“Não tenho orgulho nacional. A menos que alguém possa me dizer do que eu
+deveria me orgulhar. Tenho muito amor, mas nenhum orgulho nacional”.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 8 · Ensaio filosófico
+</p>
+<h2
+id="pensar-custa-energia-e-isso-muda-o-que-um-modelo-da-mente-precisa-explicar">Pensar
+custa energia — e isso muda o que um modelo da mente precisa
+explicar</h2>
+<p><strong>Fonte:</strong> David Colaço (LMU Munique) e Philipp Haueis
+(Universidade de Bielefeld), “The energy of thought”, Aeon, 27 de
+novembro de 2026, <a
+href="https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something"
+class="uri">https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something</a>.
+Acesso integral.</p>
+<figure>
+<img
+src="https://images.aeonmedia.co/images/c26f206d-2e06-4e5b-8156-0d964a42cffc/essay-main-gettyimages-2247445825.jpg"
+alt="The Moment the Snow Melts (2025), instalação de Chiharu Shiota, Milão" />
+<figcaption aria-hidden="true">The Moment the Snow Melts (2025),
+instalação de Chiharu Shiota, Milão</figcaption>
+</figure>
+<p>The Moment the Snow Melts <em>(2025), instalação de Chiharu Shiota,
+Milão. Foto: Emanuele Cremaschi/Getty Images. Fonte: <a
+href="https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something">Aeon</a>.</em></p>
+<p>O problema do ensaio é simples de enunciar e difícil de aceitar:
+quase todos os modelos da mente — computacionais, simbólicos, neurais —
+negligenciam o metabolismo. Eles descrevem o que a mente computa, ou
+como seus neurônios sinalizam, mas não o trabalho metabólico pelo qual o
+cérebro obtém energia, mantém a homeostase e elimina resíduos. Sem levar
+o metabolismo em conta, dizem David Colaço e Philipp Haueis, os modelos
+correm o risco de se desprender das restrições do mundo real. A tese: o
+metabolismo é um crivo. “Um modelo de memória não é viável se exige de
+um sistema mais do que seu metabolismo pode suportar.”</p>
+<p>Os números dão a medida do problema. O cérebro é cerca de 2% da massa
+corporal e consome cerca de 20% das calorias, operando com
+aproximadamente 20 watts — menos que uma lâmpada incandescente. Um
+“momento de lâmpada”, escrevem os autores, provavelmente consome menos
+energia que uma lâmpada de verdade. Orçamentos energéticos mais
+detalhados mostram que só 60% da energia do cérebro vai para
+sinalização; o resto vai para manutenção e reparo. E armazenar um bit
+numa sinapse custa cerca de 500 mil moléculas de ATP, o “combustível” da
+célula.</p>
+<p>Por que os filósofos ignoraram isso? A resposta passa por duas
+doutrinas. A primeira é a realizabilidade múltipla, de Hilary Putnam: os
+mesmos estados mentais podem ser realizados por estados neurais
+diferentes — o que determina um estado mental é o que ele faz, não do
+que ele é feito. A segunda é a independência de meio, de John Haugeland:
+se os estados mentais são computações, eles são independentes do meio
+específico em que se encarnam. Colaço e Haueis não pedem que se
+abandonem essas doutrinas; pedem que se as trate como hipóteses de
+trabalho, não como compromissos metafísicos.</p>
+<p>O percurso argumentativo passa por dois exemplos. O primeiro é a
+memória. A teoria dominante diz que a memória é armazenada nas sinapses,
+e ela tem dois problemas: a interferência (sinapses que mudam facilmente
+guardam bem memórias novas, mas mal as antigas) e a renovação (as
+moléculas de uma sinapse são substituídas em dias, mas algumas memórias
+duram a vida toda). Fusi e Benna propuseram em 2016 um modelo de
+béqueres para resolver a interferência — mas ele descreve um sistema que
+tende ao equilíbrio, e, para um ser vivo, equilíbrio é morte, como disse
+Schrödinger. O metabolismo aponta para o modelo de Jan Karbowski,
+construído com a termodinâmica de não equilíbrio, em que a sinapse em
+repouso não está em equilíbrio com o ambiente — e por isso pode
+armazenar memórias.</p>
+<p>O segundo exemplo é o esforço mental. O modelo do esgotamento do ego,
+de Roy Baumeister, diz que o desempenho depende de um recurso finito — a
+glicose no cérebro — e cai quando o recurso cai. Mas a evidência
+metabólica ajuda a entender por que o modelo foi desafiado: o uso de
+glicose pelo cérebro mal muda durante tarefas exigentes, pouco demais
+para que uma tarde de autocontrole o esgote. Foi o metabolismo que
+derrubou o modelo. Já os modelos computacionais do esforço mental
+enfrentam perguntas metabólicas próprias: pesar custos e benefícios
+também é trabalho, e também precisa ser pago.</p>
+<p>A implicação final recoloca o debate sobre a inteligência artificial,
+tema da Seção 6: se a realizabilidade múltipla e a independência de meio
+são hipóteses de trabalho, a pergunta sobre se mentes podem existir em
+silício permanece aberta — mas passa a ser uma pergunta empírica,
+testável pelas restrições metabólicas, e não uma tese metafísica. Pensar
+custa energia; um modelo da mente que ignora esse custo pode ser
+elegante, mas descreve uma mente que nenhum cérebro — e nenhum sistema
+físico — poderia rodar.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 9 · Crítica literária temática: ficção
+</p>
+<h2 id="descer-ao-inferno-para-escolher-viver">Descer ao inferno para
+escolher viver</h2>
+<p><strong>Fontes:</strong> “A Review of Ocean Vuong’s The Emperor of
+Gladness”, Jennifer Wong, The Adroit Journal, 3 de julho de 2025, <a
+href="https://theadroitjournal.org/2025/07/03/a-review-of-ocean-vuongs-the-emperor-of-gladness/"
+class="uri">https://theadroitjournal.org/2025/07/03/a-review-of-ocean-vuongs-the-emperor-of-gladness/</a>;
+“Katabasis: A Novel by R. F. Kuang”, Siyu Cao, World Literature Today,
+novembro de 2025, <a
+href="https://worldliteraturetoday.org/2025/november/katabasis-novel-r-f-kuang"
+class="uri">https://worldliteraturetoday.org/2025/november/katabasis-novel-r-f-kuang</a>.
+Acesso integral às duas. <strong>Tema:</strong> dois romances que
+começam com um impulso de morte e encontram a salvação não na vitória
+individual, mas no cuidado e na companhia de outros.</p>
+<p><img
+src="https://upload.wikimedia.org/wikipedia/en/d/dd/%22Katabasis%22_R._F._Kuang_book_cover.jpg"
+alt="Capa de Katabasis, de R. F. Kuang" /> <em>Capa de</em>
+Katabasis<em>, de R. F. Kuang. Fonte: <a
+href="https://en.wikipedia.org/wiki/File:%22Katabasis%22_R._F._Kuang_book_cover.jpg">Wikipédia</a>.</em></p>
+<p>Os dois romances começam no mesmo lugar: alguém prestes a desistir.
+Em <em>The Emperor of Gladness</em>, de Ocean Vuong (Penguin Press,
+2025), Hai, vietnamita-americano de 19 anos, está prestes a saltar de
+uma ponte em East Gladness, Connecticut, quando a octogenária Grazina
+Vitkus, refugiada lituana da Segunda Guerra, o chama — e lhe oferece
+moradia em troca de ajuda com os remédios. Em <em>Katabasis</em>, de R.
+F. Kuang (Harper Voyager, 2025, 560 pp.), Alice Law, doutoranda em
+Cambridge, mata acidentalmente o orientador, professor Grimes, e precisa
+descer ao inferno com seu rival Peter Murdoch para resgatar sua alma. A
+convergência é o ponto de partida e a saída: o inferno, nos dois casos,
+é atravessado com companhia — e é a companhia, não a vitória, que salva.
+A divergência é a forma do inferno: em Kuang ele é literal, satírico e
+burocrático; em Vuong, social — o trabalho precário, a imigração, a
+guerra.</p>
+<p>Jennifer Wong, no Adroit Journal, lê o romance de Vuong como um
+retrato da classe trabalhadora imigrante e de suas feridas não
+resolvidas. O fast-food HomeMarket é o espaço físico e metafórico do
+consumo de massa; o dinheiro é motivo recorrente; a mobilidade de classe
+é impossível. A guerra retorna em encenações macabras entre Hai e
+Grazina e nas histórias dos colegas de trabalho. O realismo mágico — o
+diamante cravado na mão do pai de Sony, o coiote que é um homem pedindo
+ajuda — equilibra a crueza social. E a amizade, escreve Wong, é “mais
+nutritiva e redentora que a promessa do dinheiro”: não há sonhos
+realizados, há a “família escolhida” que se forma na precariedade.</p>
+<p>Siyu Cao, na World Literature Today, lê o inferno de Kuang como
+paródia da academia: cada círculo é um nível administrativo, com teses,
+defesas e burocracia; Dante, Virgílio e Orfeu aparecem num elevador
+parado; o olhar para trás de Orfeu vira o prazo da tese. Diferente de
+<em>Babel</em>, aqui a história não esmaga indivíduos: a memória
+fragmenta a grande narrativa em flashbacks não lineares e e-mails não
+enviados. A magia opera por giz, paradoxos e provas matemáticas. Cao
+conclui que é “o livro mais assombrosamente humano de 2025”: um conto de
+fadas em que amor e dor são gravados “até o osso”, para quem já se
+sentiu preso num sistema.</p>
+<p>A justaposição responde à pergunta do tema: o que salva quem já
+desistiu? Em Kuang, a resposta passa por uma reviravolta que devolve a
+vontade de viver — a descida é um percurso com saída, e a saída é o amor
+que se grava no osso. Em Vuong, a resposta é mais modesta e mais
+radical: não há saída, há companhia. Hai não vence nada; ele fica,
+porque Grazina o chamou, porque a família escolhida se forma na
+precariedade. O inferno de Kuang é um lugar que se atravessa; o de Vuong
+é um lugar onde se mora. E é justamente essa divergência que faz os dois
+romances dizerem, juntos, algo que nenhum diz sozinho: que a salvação,
+quando existe, não é um prêmio pela resistência individual, mas o efeito
+de alguém ter ficado ao lado.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 10 · Crítica literária temática: não ficção
+</p>
+<h2 id="por-que-o-estado-não-consegue-mais-construir">Por que o Estado
+não consegue mais construir</h2>
+<p><strong>Fontes:</strong> “Book review: Ezra Klein and Derek Thompson,
+Abundance”, Andrew Leigh, The Sydney Morning Herald / The Age, 30 de
+abril de 2025, consultada no site do autor, <a
+href="https://www.andrewleigh.com/book_review_ezra_klein_and_derek_thompson_abundance"
+class="uri">https://www.andrewleigh.com/book_review_ezra_klein_and_derek_thompson_abundance</a>;
+“Progressives Against Progress”, Daniel M. Rothschild, Discourse
+Magazine, fevereiro de 2025, <a
+href="https://www.discoursemagazine.com/p/progressives-against-progress"
+class="uri">https://www.discoursemagazine.com/p/progressives-against-progress</a>.
+Acesso integral às duas. Sem imagem obtida (a imagem de abertura do
+Discourse é declaradamente gerada por IA e não foi usada).</p>
+<p>Os dois livros diagnosticam a mesma paralisia: regras, revisões,
+vetos e processos acumulados ao longo de cinquenta anos tornaram o
+Estado americano incapaz de construir moradias, infraestrutura e energia
+limpa — e essa incapacidade alimenta o descrédito da democracia. A
+convergência é o diagnóstico; a divergência é a explicação e o remédio.
+Ezra Klein e Derek Thompson, em <em>Abundance</em>, culpam o
+“liberalismo do tudo junto” e propõem um liberalismo que constrói,
+julgando o governo pelo que entrega. Marc J. Dunkelman, em <em>Why
+Nothing Works</em>, historiciza um pêndulo entre impulsos hamiltoniano
+(centralizar o poder) e jeffersoniano (difundi-lo) dentro do próprio
+progressismo e pede uma recentralização — e seu resenhista, Daniel
+Rothschild, acha as prescrições vagas e o foco nos progressistas
+insular.</p>
+<p>Andrew Leigh, parlamentar australiano e economista, resume a pergunta
+central de <em>Abundance</em>: “por que a América não consegue mais
+construir como antes?” O argumento é que a escassez de moradias, energia
+limpa e infraestrutura é auto-infligida por regras bem-intencionadas
+que, somadas, protegem o status quo. O exemplo emblemático é o banheiro
+público de São Francisco: dois anos e US$ 1,7 milhão, com seis meses de
+consulta comunitária, seis de licitação e seis de construção, e
+aprovações de seis órgãos. <em>Abundance</em> é “anti-engessamento, não
+anti-governo”: defende simplificar aprovações, limitar vetos e
+fortalecer a expertise estatal, citando a reconstrução da Interstate 95
+em 12 dias e a Operation Warp Speed.</p>
+<p>Rothschild reconstrói a tese de Dunkelman como a história de um
+“casamento incômodo” entre dois impulsos do progressismo americano: o
+hamiltoniano, de centralizar o poder e agir rápido, e o jeffersoniano,
+de desconfiar do poder concentrado e proteger direitos individuais.
+Depois de Robert Moses e do Vietnã, o movimento pendeu para o lado
+jeffersoniano, criando uma “vetocracia kafkiana”: o exemplo de abertura
+é o pacote de estímulo de 2009, com 192.705 revisões ambientais (NEPA)
+antes da execução, e Obama admitindo em 2010 que “não existe projeto
+pronto para começar”. Rothschild elogia a história intelectual, mas
+critica Dunkelman por poupar o próprio campo e por prescrições
+vagas.</p>
+<p>A justaposição deixa uma pergunta que nenhum dos dois livros resolve
+sozinho: a paralisia é um problema de regras ou de poder? Klein e
+Thompson respondem com regras: simplificar aprovações, limitar vetos.
+Dunkelman responde com poder: recentralizar a capacidade de agir. Mas o
+resenhista de Dunkelman sugere que nenhuma das duas respostas basta sem
+a terceira — a economia política de quem se beneficia com a paralisia. É
+a mesma pergunta que a Seção 3 deixa sobre o Brasil: o pacote fiscal
+cria um freio novo para a despesa, mas deixa intacta a “espinha dorsal”
+do gasto. A abundância, dizem Klein e Thompson, é uma escolha. A
+história de Dunkelman sugere que é também uma luta.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 11 · Crítica de artes temática — cinema e televisão
+</p>
+<h2 id="voltar-para-cuidar-do-que-ficou">Voltar para cuidar do que
+ficou</h2>
+<p><strong>Fontes:</strong> “Fatherland Review: Paweł Pawlikowski Finds
+a Heady, Aching Register”, Luke Hicks, The Film Stage, 22 de outubro de
+2026 (cobertura de Cannes, original de 15 de maio de 2026; republicada
+para a estreia nos cinemas em 23 de outubro), <a
+href="https://thefilmstage.com/cannes-review-fatherland-finds-pawel-pawlikowski-in-a-heady-aching-register/"
+class="uri">https://thefilmstage.com/cannes-review-fatherland-finds-pawel-pawlikowski-in-a-heady-aching-register/</a>;
+“All of a Sudden | Review”, Nicholas Bell, IONCINEMA, 25 de novembro de
+2026, <a
+href="https://www.ioncinema.com/reviews/ryusuke-hamaguchi-all-of-a-sudden-review"
+class="uri">https://www.ioncinema.com/reviews/ryusuke-hamaguchi-all-of-a-sudden-review</a>;
+“New Release Review — ‘The Secret Agent’”, Eric Hillis, New Jersey
+Stage, 14 de fevereiro de 2026, <a
+href="https://www.newjerseystage.com/articles2/2026/02/14/new-release-review-the-secret-agent/"
+class="uri">https://www.newjerseystage.com/articles2/2026/02/14/new-release-review-the-secret-agent/</a>;
+“Review: Tender Loving Care — Movies for the Rest of Us with Bill
+Newcott”, Bill Newcott, The Saturday Evening Post, 3 de dezembro de
+2026, <a
+href="https://www.saturdayeveningpost.com/2026/12/review-tender-loving-care-movies-for-the-rest-of-us-with-bill-newcott/"
+class="uri">https://www.saturdayeveningpost.com/2026/12/review-tender-loving-care-movies-for-the-rest-of-us-with-bill-newcott/</a>.
+Acesso integral às quatro. <strong>Meio da rotação: cinema e
+televisão.</strong> <strong>Tema:</strong> em todos os quatro filmes, um
+retorno — a um país, a uma cidade, a um corpo, a uma família —
+converte-se num ato de cuidado.</p>
+<p><img
+src="https://www.ioncinema.com/wp-content/uploads/2026/05/Ryusuke-Hamaguchi-All-of-a-Sudden-Movie-Review-2026.jpg"
+alt="Cena de All of a Sudden, de Ryusuke Hamaguchi" /> <em>Cena de</em>
+All of a Sudden<em>, de Ryusuke Hamaguchi. Fonte: <a
+href="https://www.ioncinema.com/reviews/ryusuke-hamaguchi-all-of-a-sudden-review">IONCINEMA</a>.</em></p>
+<p>O que o cinema de 2026 entende por cuidar — e por que ele recusa
+tanto a nostalgia quanto o sentimentalismo para fazê-lo? Os quatro
+filmes desta seção tratam o cuidado — de pessoas, de memórias, de um
+país — como posição ética central, e todos recusam o sentimentalismo: a
+morte, a velhice e a ditadura são mostradas sem edulcoração nem cinismo.
+A divergência está na forma e na escala: a compressão de 82 minutos em
+preto e branco de Pawlikowski contra a expansão conversacional de 196
+minutos de Hamaguchi; a energia de thriller de gênero de Mendonça Filho
+contra o naturalismo íntimo de Leigh. E no olhar: <em>Fatherland</em> e
+<em>O Agente Secreto</em> voltam-se para a História (1949, 1977);
+<em>All of a Sudden</em> e <em>Tender Loving Care</em> olham para o
+presente das instituições de cuidado.</p>
+<p>Em <em>Fatherland</em> (2026), de Paweł Pawlikowski, Thomas Mann
+volta à Alemanha em 1949, após 16 anos de exílio, para receber o Prêmio
+Goethe em Frankfurt e em Weimar, acompanhado da filha Erika. Luke Hicks,
+no Film Stage, sustenta que o filme é um Pawlikowski novo, “em forma de
+professor sábio”: denso, cerebral, exigente — cita Kant e Nietzsche, o
+amor por Wagner como alinhamento com Hitler, e a polêmica do retorno de
+Mann. Hicks admite que a falta de contexto pode tornar referências
+“impenetráveis”, mas argumenta que Pawlikowski faz o espectador
+<em>sentir</em> o que está sob a imagem. Sandra Hüller, como Erika, é
+insuperável no papel. O veredito é muito positivo: embora não supere
+<em>Ida</em> e <em>Cold War</em>, é um filme que “envelhecerá como um
+bom vinho”.</p>
+<p>Em <em>All of a Sudden</em> (2026), de Ryusuke Hamaguchi, o retorno é
+a uma casa de repouso nos arredores de Paris. Marie-Lou, interpretada
+por Virginie Efira, dirige o estabelecimento e tenta implantar o método
+“Humanitude”, de cuidado individualizado a pacientes com demência; um
+encontro casual com Mari, diretora de teatro com câncer em estágio IV,
+interpretada por Tao Okamoto, vira uma amizade intensa e breve. Nicholas
+Bell, no IONCINEMA, elogia a empatia calorosa e a encenação “graciosa e
+sutil” do romance platônico entre as duas, e destaca as longas conversas
+— sobre capitalismo, cuidado e “tornar o impossível possível” — como
+material de aula de economia. A ressalva é a falta de tensão dramática e
+o contraponto insuficiente da enfermeira-chefe (Marie Bunel). Nota: três
+estrelas e meia.</p>
+<p>Em <em>O Agente Secreto</em> (2025), de Kleber Mendonça Filho,
+Armando, professor e pesquisador fugindo de uma campanha de difamação
+que o rotulou de comunista, volta ao Recife em 1977 para reencontrar o
+filho Fernando e se esconde numa pensão-refúgio, enquanto dois matadores
+o perseguem a mando do industrial Ghirotti. Eric Hillis, no New Jersey
+Stage, lê o filme como um “filme alegremente travesso” que, como
+<em>Ainda Estou Aqui</em>, trata da corrupção sob a ditadura, mas com
+nostalgia pela energia que tempos perigosos criam — e, ao mesmo tempo,
+“desdenha a nostalgia”, lembrando a crueldade daquele mundo. Hillis
+elogia o ritmo, a influência do cinema dos anos 1970 e a atuação de
+Wagner Moura como “a cola” do filme. Veredito: muito positivo.</p>
+<p>Em <em>Tender Loving Care</em> (2026), de Mike Leigh, Amy e Rosie,
+duas assistentes sociais de cerca de 40 anos, cuidam de crianças
+problemáticas e de famílias pobres enquanto tentam sustentar a própria
+vida afetiva; Amy refugia-se nos pais idosos, Birdie e Geoff,
+ex-assistentes sociais que continuam acolhendo vizinhos. Bill Newcott,
+no Saturday Evening Post, apresenta o filme como possível despedida de
+Leigh (83 anos, saúde debilitada) e como “poema em tom” sobre vidas de
+serviço: a trama importa menos que a textura. O argumento central é que
+o cuidado é uma escolha consciente de abraçar a luz — cantar “The Great
+Pretender” no final, fingir que está tudo bem, revela algo verdadeiro.
+Nota: quatro estrelas.</p>
+<p>A justaposição dos quatro filmes responde à pergunta do tema. O
+cuidado, no cinema de 2026, não é um sentimento: é uma prática — um
+método de enfermagem, uma pensão-refúgio, uma volta a um país, uma
+canção cantada no fim do dia. E é uma prática que recusa o
+sentimentalismo porque sabe o seu preço: em Hamaguchi, o preço é o
+esgotamento; em Leigh, o refúgio no altruísmo; em Mendonça Filho, a
+crueldade do mundo que se cuida; em Pawlikowski, a impossibilidade de
+voltar sem ferir.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Seção 12 · Leituras recomendadas e ideias do dia
+</p>
+<h2 id="leituras-recomendadas-e-ideias-do-dia">Leituras recomendadas e
+ideias do dia</h2>
+<h3 id="leituras-recomendadas">Leituras recomendadas</h3>
+<p><strong>1. Mohammed Labaran Sani, “Lessons from COP31: What the
+Antalya Climate Summit Reveals About the Future of Global Climate
+Governance”, GNEP Africa Knowledge Hub, 3 de dezembro de 2026</strong>,
+<a
+href="https://gNEP.org/lessons-from-cop31-antalya-global-climate-governance.html"
+class="uri">https://gNEP.org/lessons-from-cop31-antalya-global-climate-governance.html</a>.
+Leitura africana da COP31 (Antália, 9–22 de novembro de 2026): a
+conferência não colapsou — as partes adotaram decisões sobre Meta Global
+de Adaptação, Fundo de Adaptação, programa de transição justa e um
+programa de trabalho de dois anos sobre financiamento climático. O que
+fracassou foi o “Pacto de Antália”, o texto político geral, rejeitado
+por ao menos 32 países, incluindo a União Europeia. A tese é um
+descompasso estrutural: o sistema é cada vez melhor em acordar processos
+e cada vez pior em acordar o dinheiro e os compromissos de mitigação. As
+necessidades de adaptação dos países em desenvolvimento chegam a cerca
+de US$ 305 bilhões por ano em 2035 (UNEP), contra fluxos de US$ 28–32
+bilhões em 2024. A COP32 será em Adis Abeba (8–19 de novembro de
+2027).</p>
+<p><img
+src="https://gNEP.org/assets/real/lessons-from-cop31-photo-01.jpg"
+alt="COP31, Antália" /> <em>COP31, Antália. Fonte: <a
+href="https://gNEP.org/lessons-from-cop31-antalya-global-climate-governance.html">GNEP
+Africa Knowledge Hub</a>.</em></p>
+<p><strong>2. “Milei encara su diciembre más difícil: dólar tensionado y
+una economía que no arranca”, Politicar (Argentina, em espanhol),
+dezembro de 2026</strong> (a página não exibe a data; 6 de dezembro de
+2026, conforme a busca), <a
+href="https://politicar.com.ar/contenido/8855/milei-encara-su-diciembre-mas-dificil-dolar-tensionado-y-una-economia-que-no-arranca/"
+class="uri">https://politicar.com.ar/contenido/8855/milei-encara-su-diciembre-mas-dificil-dolar-tensionado-y-una-economia-que-no-arranca/</a>.
+O governo de Javier Milei entra no dezembro mais complexo de sua gestão
+com atividade em baixa, inflação voltando a acelerar e ruído financeiro
+desgastando a equipe econômica. O último Relevamento de Expectativas de
+Mercado do Banco Central projeta crescimento de apenas 0,6% em 2026 e
+dólar acima de $ 2.000 em 2027, contra 3% e 4% previstos no Orçamento
+para 2026 e 2027. As pymes pedem consenso fiscal e reforma tributária,
+enquanto a grande indústria pede correção cambial. O ministro Luis
+Caputo fica “preso entre dois reclamos que não se conciliam”: sustentar
+a estabilidade que sustenta a imagem de Milei ou ceder no câmbio para
+conter a indústria.</p>
+<p><strong>3. Larry Ferlazzo, “The Best and Worst of 2026’s Education
+News” (opinião), Education Week, 8 de dezembro de 2026</strong>, <a
+href="https://www.edweek.org/policy-politics/opinion-the-best-and-worst-of-2026s-education-news/2026/12"
+class="uri">https://www.edweek.org/policy-politics/opinion-the-best-and-worst-of-2026s-education-news/2026/12</a>.
+Balanço anual de opinião — o autor escreve esses retrospectos há 13
+anos. Entre o melhor: a “onda azul” democrata, governadores resistindo a
+vouchers, queda do absenteísmo crônico em alguns lugares, resistência à
+IA em sala de aula e às proibições de celular, e o protagonismo de
+estudantes franceses em protestos por escolas melhores. Entre o pior: o
+governo Trump desmontou casos de dessegregação escolar, cortou
+benefícios SNAP para 2 milhões de crianças a mais, arquivou dezenas de
+investigações de direitos civis e transferiu a educação especial para a
+Saúde; as ações do ICE criaram “um clima de medo” que afasta alunos da
+escola; as notas dos testes caem; a IA “invade cada aspecto da educação”
+sem melhorar o processo; e o salário dos professores, corrigido pela
+inflação, diminui. Opinião assumidamente partidária do autor.
+Complemento direto da Seção 5.</p>
+<h3 id="ideias-do-dia">Ideias do dia</h3>
+<p><strong>Política (Seção 2): a paz como cortina de fumaça.</strong> A
+ideia é de Maksym Beznosiuk, pesquisador da GLOBSEC, ouvido pela RFE/RL:
+Putin usa o processo de paz como cortina de fumaça para dividir Ucrânia,
+Europa e Estados Unidos — em Abu Dhabi, Moscou enviou uma delegação sem
+mandato sequer para discutir a interrupção dos ataques à infraestrutura
+energética. A negociação, nessa leitura, não é um caminho para a paz: é
+uma arma da guerra. Fonte: RFE/RL, 8 de dezembro de 2026.</p>
+<p><strong>Ciência e tecnologia (Seção 6): regular a fronteira, ignorar
+o presente.</strong> A ideia é do Singularity.kiwi: “toda proposta viva
+regula a fronteira de amanhã. A IA efetivamente implantada funciona com
+quase nada”. Enquanto os projetos de governança miram modelos futuros, a
+IA já implantada decide demissões — 28% dos cortes anunciados nos
+Estados Unidos em novembro foram atribuídos a ela — e impõe exigências
+novas a cargos comuns sem avisar os funcionários nem mudar cargo ou
+salário. A regra que falta não é a do futuro: é a do presente. Fonte:
+Singularity.kiwi, 8 de dezembro de 2026.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="nota-de-fontes">Nota de fontes</h2>
+<p>Todas as matérias partem de fontes publicadas e verificadas, com
+links diretos. Estados de acesso e limitações desta edição:</p>
+<ul>
+<li><strong>Acesso integral:</strong> Bloomberg via The Edge Malaysia
+(Eisenkot), RFE/RL via Seoul News (Ucrânia), Vertex Agency (Fed), No 10
+via GlobalSecurity.org (declaração E5), Correio do Ceará e Fronteira
+Econômica (pacote fiscal), L’Essenziale e United Cultures (Bienal de
+Veneza), FuturED Finance e Koinonia Educational (educação),
+Singularity.kiwi e Cobo (IA), Neha Dixit / The Hindu (Arundhati Roy),
+Aeon (energia do pensamento), The Adroit Journal (Vuong), World
+Literature Today (Kuang), Andrew Leigh (Abundance), Discourse Magazine
+(Dunkelman), The Film Stage (Fatherland), IONCINEMA (All of a Sudden),
+New Jersey Stage (O Agente Secreto), The Saturday Evening Post (Tender
+Loving Care), GNEP (COP31), Politicar (Milei), Education Week
+(Ferlazzo).</li>
+<li><strong>Fontes consultadas por via indireta:</strong> a entrevista
+de Arundhati Roy foi lida na republicação em nehadixit.in; o original do
+The Hindu não foi aberto (provavelmente paywall). A declaração E5 foi
+consultada no espelho do GlobalSecurity.org. A matéria da RFE/RL foi
+consultada na republicação do Seoul News. A matéria da Bloomberg sobre
+Eisenkot foi consultada na republicação de The Edge Malaysia.</li>
+<li><strong>Datas inferidas ou não exibidas na página:</strong> o texto
+de Giulia Zompa sobre a Bienal (maio de 2026, inferida dos caminhos das
+imagens e do conteúdo); a matéria do Politicar sobre Milei (6 de
+dezembro de 2026, conforme a busca; a página não exibe a data). A
+resenha de Rothschild sobre Dunkelman é de fevereiro de 2025 (a página
+não exibe data explícita; o texto trata o livro como a sair “later this
+month”).</li>
+<li><strong>Autoria não identificada nas páginas consultadas:</strong>
+Bloomberg/Eisenkot, Vertex Agency (Fed), Correio do Ceará, Fronteira
+Econômica, FuturED Finance, Koinonia Educational, Singularity.kiwi e
+Cobo. Nesses casos, a matéria é atribuída ao veículo, sem autor nomeado,
+e a lacuna é registrada aqui.</li>
+<li><strong>Sínteses secundárias:</strong> várias fontes desta edição
+são sínteses ou boletins de nicho sem apuração própria (Vertex Agency,
+Correio do Ceará a partir do NeoFeed, FuturED Finance, Koinonia
+Educational, Singularity.kiwi, Cobo, Politicar). Os fatos primários que
+sustentam cada matéria — o comunicado da Casa Branca e a carta de Gates,
+o relatório do Ofsted, as avaliações das agências de risco, a declaração
+E5, os dados do Challenger e do Oyster — são indicados no texto, e as
+opiniões são sempre atribuídas. Não foi encontrada, nas buscas, reação
+ao pacote fiscal brasileiro em veículo de grande circulação acessível
+sem paywall (Valor, Folha, Estadão não retornaram textos abertos) — as
+duas fontes da Seção 3 são veículos menores, mas com conteúdo
+substantivo e economistas nomeados.</li>
+<li><strong>Sem imagem obtida:</strong> Seções 2, 3, 6 e 10 — nenhuma
+imagem confiável foi encontrada nas páginas das fontes; omitidas, sem
+substituto decorativo. A imagem de abertura do Discourse Magazine é
+declaradamente gerada por IA e não foi usada.</li>
+<li><strong>Diversidade:</strong> esta edição cobre ao menos doze
+regiões geográficas (Israel, Ucrânia/Rússia, Brasil, Estados Unidos,
+Reino Unido, França, Alemanha, Itália, Polônia, Argentina, África, Nova
+Zelândia e Japão) e inclui fontes originalmente nem anglófonas nem
+lusófonas: L’Essenziale (italiano) e Politicar (espanhol).</li>
+<li><strong>Veículos repetidos:</strong> nenhum veículo aparece mais de
+uma vez nesta edição. A Aeon foi usada na Seção 8 em 6 de dezembro, mas
+não na edição imediatamente anterior (7 de dezembro), de modo que não há
+violação da regra de veículo em edições consecutivas.</li>
+<li><strong>Seção 11 — rotação:</strong> meio usado: cinema e televisão
+(quatro de quatro fontes de cinema; nenhuma fonte de outro meio).
+Próxima edição: artes visuais.</li>
+</ul>
+</body>
+</html>
