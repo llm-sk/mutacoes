@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Acervo — Mutações</title>
+<style>
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+html, body {
+  /* Sem rolagem horizontal: nada nesta página foi feito para ser mais largo
+     que a coluna, e um único trecho comprido sem quebra (ex.: um segmento
+     de URL com underlines) já criava uma margem ao puxar para o lado no
+     celular. `clip` não corta conteúdo, só impede o arraste lateral. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+  /* URLs longas quebram no meio da palavra quando precisam: sem isto, um
+     segmento sem oportunidade de quebra (ex.: o trecho com underlines da
+     URL do Eisenkot, 60 caracteres) estoura a coluna estreita do celular. */
+  overflow-wrap: break-word;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 17px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo discreto da seção: "Seção N · Nome fixo" */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
+   texto (a classe vem do pré-processamento; o seletor antigo `h2 + p`
+   não serve mais e ainda atingia o primeiro parágrafo das seções sem
+   fontes e a primeira leitura da seção 12) */
+p.fontes {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+p.fontes a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Acervo: links das edições anteriores, no fim da página */
+.acervo {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.acervo-titulo {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  color: #9e1b1b;
+}
+
+.acervo ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.acervo li {
+  margin: 4px 0;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 17px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">Acervo</p>
+<h1>Mutações</h1>
+<p><em>Compreender o mundo em transformação</em></p>
+<div class="estrelas" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+<nav class="acervo">
+  <p><a href="index.html">← Edição atual</a></p>
+  <p class="acervo-titulo">Dezembro de 2026</p>
+  <ul>
+  <li><a href="2026-12-08-mutacoes.html">Nº 5 · 8 de dezembro de 2026</a></li>
+  <li><a href="2026-12-07-mutacoes.html">Nº 4 · 7 de dezembro de 2026</a></li>
+  <li><a href="2026-12-06-mutacoes.html">Nº 3 · 6 de dezembro de 2026</a></li>
+  <li><a href="2026-12-05-mutacoes.html">Nº 2 · 5 de dezembro de 2026</a></li>
+  <li><a href="2026-12-04-mutacoes.html">Nº 1 · 4 de dezembro de 2026</a></li>
+  </ul>
+</nav>
+</body>
+</html>
