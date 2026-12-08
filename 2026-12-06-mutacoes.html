@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutações — domingo, 6 de dezembro de 2026</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+html, body {
+  /* Sem rolagem horizontal: nada nesta página foi feito para ser mais largo
+     que a coluna, e um único trecho comprido sem quebra (ex.: um segmento
+     de URL com underlines) já criava uma margem ao puxar para o lado no
+     celular. `clip` não corta conteúdo, só impede o arraste lateral. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+  /* URLs longas quebram no meio da palavra quando precisam: sem isto, um
+     segmento sem oportunidade de quebra (ex.: o trecho com underlines da
+     URL do Eisenkot, 60 caracteres) estoura a coluna estreita do celular. */
+  overflow-wrap: break-word;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 17px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo discreto da seção: "Seção N · Nome fixo" */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
+   texto (a classe vem do pré-processamento; o seletor antigo `h2 + p`
+   não serve mais e ainda atingia o primeiro parágrafo das seções sem
+   fontes e a primeira leitura da seção 12) */
+p.fontes {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+p.fontes a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Nota de fontes */
+h2:last-of-type + p,
+h2:last-of-type ~ p,
+h2:last-of-type ~ ul {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5d4f3d;
+}
+
+h2:last-of-type ~ ul {
+  padding-left: 20px;
+}
+
+h2:last-of-type ~ ul li {
+  margin-bottom: 6px;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 17px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">
+domingo, 6 de dezembro de 2026 · Edição nº 3
+</p>
+<h1 id="mutações">Mutações</h1>
+<p><em>Compreender o mundo em transformação</em></p>
+<p>Terceira edição. Neste domingo: a escalada no Golfo e o estreito de
+Ormuz sob fogo, a segunda rodada do ajuste fiscal brasileiro e o veto de
+Lula aos cortes sociais, o Federal Reserve às vésperas de subir os
+juros, a criptografia sob o microscópio da inteligência artificial — e
+ainda Bruce Schneier, Schopenhauer, Robert Harris, Lincoln chefe
+partidário, <em>Behemoth!</em>, o Turner Prize e Tinashe.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="panorama-o-golfo-em-chamas">1. Panorama — O Golfo em chamas</h2>
+<p>O sábado foi dominado pela escalada no Golfo. A Marinha da Guarda
+Revolucionária do Irã afirmou que cinco petroleiros foram atingidos por
+explosões e incêndios na parte oriental do estreito de Ormuz,
+acusando-os de transportar petróleo ilicitamente, com os rastreadores
+desligados — alegação que não pôde ser verificada de forma independente.
+A agência britânica UKMTO registrou três embarcações atingidas,
+incluindo petroleiros em chamas perto de Fujairah: num caso o incêndio
+foi apagado e a tripulação saiu ilesa; noutro, três tripulantes foram
+hospitalizados. No mesmo dia, a coalizão liderada pela Arábia Saudita
+anunciou uma “resposta militar decisiva” contra os houthis, depois de um
+ataque com míssil ao porto de Farasan, e pediu a evacuação de um
+depósito de combustíveis nos arredores de Sanaa. O porta-voz houthi
+Yahya Saree respondeu que o espaço aéreo saudita seria inseguro e
+ameaçou a torre Al Faisaliah e a sede da Aramco, em Riad. Um caça F-16
+americano caiu na sexta-feira perto do estreito; o piloto ejetou-se na
+costa de Omã, foi resgatado e passa bem. Autoridades americanas disseram
+à CBS que investigam se houve fogo amigo; o Irã atribuiu a queda a fogo
+amigo, e a agência Mehr retirou a afirmação anterior de que as defesas
+iranianas haviam abatido o jato. “Ninguém sabe exatamente o que
+aconteceu com o avião”, disse o presidente Trump. No Fórum de Doha, o
+ministro iraniano Abbas Araghchi afirmou que só há “uma solução
+negociada”.</p>
+<p>Fora do Golfo, o dia também pesou. O Exército americano executou
+Nidal Hasan por fuzilamento em Fort Hood, 17 anos depois de ele matar 13
+pessoas na base — a primeira execução militar americana desde 1961. No
+Paquistão, militantes invadiram o projeto de cobre e ouro de Reko Diq e
+mataram oito pessoas; a Barrick suspendeu as operações. Na Gâmbia, as
+eleições presidenciais foram votadas e a apuração começou; o presidente
+Adama Barrow busca um terceiro mandato. Em Doha, a chefe do MI6, Blaise
+Metreweli, acusou a Rússia de sabotagem, assassinatos e ciberataques na
+Europa e afirmou que Moscou já sofreu 1,6 milhão de baixas na Ucrânia.
+Na Venezuela, pedras e garrafas foram atiradas contra a comitiva de
+María Corina Machado — sem feridos, mas o primeiro incidente de
+segurança contra a oposição desde o retorno dela, em outubro.</p>
+<p class="fontes">
+<strong>Fontes:</strong> <em>Journal of Occurrences</em>, “World Brief”,
+5 de dezembro de 2026. <a
+href="https://www.journalofoccurrences.com/category/world-brief/">Link</a>
+· <em>Khaleej Times</em>, blog ao vivo “US-Iran conflict: Latest
+developments”, 5 de dezembro de 2026 (atualizado em 6 de dezembro). <a
+href="https://khaleejtimes-beta2-web.quintype.io/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-5-2026">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="política-o-ajuste-fiscal-que-lula-aceita-e-o-que-ele-veta">2.
+Política — O ajuste fiscal que Lula aceita — e o que ele veta</h2>
+<p>O governo Lula descartou incluir na PEC do segundo ajuste fiscal
+qualquer mudança nas regras de crescimento dos pisos de saúde e
+educação, da Previdência, do BPC e da política de valorização do salário
+mínimo. A informação, de autoridades ouvidas pelo <em>Valor</em>, define
+o contorno do pacote que deve ser apresentado nesta segunda-feira, 7 de
+dezembro. A redação foi marcada pela disputa entre Fazenda e
+Planejamento sobre até onde iriam os cortes — e prevaleceu, ao que tudo
+indica, a versão do ministro do Planejamento, Bruno Moretti, o que
+explica o apelido interno da proposta, “Plano Moretti 2”.</p>
+<p>A tese que emerge da reportagem é a de um ajuste de viabilidade
+política, não de ambição estrutural. A Fazenda defendia mudanças mais
+profundas no gasto obrigatório, na linha do que pede o mercado — limitar
+o crescimento dos pisos de saúde e educação ao teto do arcabouço e impor
+limites a despesas hoje fora do teto, como as contribuições federais ao
+Fundeb. Nenhuma das duas obteve apoio suficiente no governo nem a
+aprovação de Lula. A expectativa de que Luiz Carlos Trabuco, futuro
+ministro da Fazenda, endurecesse o pacote também se frustrou: as
+discussões começaram antes de sua nomeação e o prazo apertado limitou
+seu alcance.</p>
+<p>O que resta é um conjunto de mecanismos de contenção acionados pela
+trajetória da dívida pública, que chegou a 83,7% do PIB em outubro,
+segundo o Banco Central: gatilhos automáticos de corte que poderiam
+atingir precatórios e emendas parlamentares; metas anuais de economia na
+Previdência e no BPC por meio de revisão administrativa de benefícios; e
+restrições ao uso de créditos tributários por empresas. O impacto
+estimado é de cerca de R$ 50 bilhões em economia de despesas — R$ 70
+bilhões a R$ 80 bilhões com as medidas de receita —, mas autoridades
+ouvidas pelo jornal admitem que a estimativa pode estar superestimada, e
+que a proposta é mais um remendo do que uma solução estrutural. O corte
+de até 30% nas emendas impositivas poderia render até R$ 15 bilhões, mas
+enfrentará resistência no Congresso. A tramitação deve começar pelo
+Senado.</p>
+<p><strong>Limites:</strong> os valores são estimativas do governo,
+contestadas no próprio governo; o conteúdo final não foi fechado e a
+data de apresentação oscila entre sexta e segunda-feira.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Giordanna Neves, Lu Aiko Otta, Sofia Aguiar,
+Gabriela Guido, Beatriz Roscoe e Érica Ribeiro, “Government drops wage
+and benefit reforms from fiscal package”, <em>Valor International</em>,
+4 de dezembro de 2026. <a
+href="https://murray.adv.br/en/government-drops-wage-and-benefit-reforms-from-fiscal-package-2/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="economia-o-fed-vai-subir-os-juros.-a-dúvida-é-de-quanto-e-até-quando">3.
+Economia — O Fed vai subir os juros. A dúvida é de quanto — e até
+quando</h2>
+<p>A pergunta que domina a reunião do Federal Reserve de 8 e 9 de
+dezembro já não é se o banco central americano vai subir os juros, mas
+de quanto — e com que velocidade. O Fed subiu os juros em 0,25 ponto em
+setembro, a primeira alta em mais de três anos, e os manteve em outubro
+na faixa de 3,75% a 4,00%, numa votação de 10 a 2. Desde então, os dados
+de inflação fortaleceram o caso do aperto: o CPI de outubro subiu 0,4%
+no mês, e o núcleo avançou 0,3% pelo terceiro mês consecutivo — a uma
+taxa anualizada de 3,7% nos três meses até outubro, mais que o dobro dos
+1,6% dos três meses até julho.</p>
+<p>O debate interno é aberto e público, porque o presidente do Fed,
+Kevin Warsh, se recusa a dar orientações sobre os próximos passos. O
+diretor Christopher Waller disse à CNBC, em 18 de novembro, que uma alta
+de 0,5 ponto em dezembro é “provavelmente necessária” e que o Fed pode
+precisar “chocar as pessoas”: “Estou muito, muito preocupado com a
+inflação. Ela está indo na direção errada, e está se espalhando.” Os
+demais dirigentes divergem sobre o ritmo, de mais duas altas graduais a
+incrementos maiores se o Fed ficar atrás da curva.</p>
+<p>Os estrategistas do J.P. Morgan esperam um total de 50 pontos-base em
+altas adicionais até 2027 e interpretam o movimento como um “ajuste de
+meio de ciclo” — para restabelecer a credibilidade anti-inflacionária
+depois da alta dos preços de energia no início do ano —, “muito
+diferente de um aperto agressivo das condições financeiras que colocaria
+o ciclo atual em risco”. A ata de outubro registra que quase todos os
+participantes julgaram que novos aumentos “provavelmente seriam
+apropriados”.</p>
+<p>A reunião de dezembro é a última do ano e traz a atualização das
+projeções e do gráfico de pontos. O mercado já precifica altas em
+dezembro, janeiro e março. O relatório de emprego de novembro veio fraco
+— perda de cerca de 6 mil vagas e desemprego em 4,0% —, mas pouco mudou
+a expectativa de alta. No dia 9, o que importará, além do tamanho da
+alta, é o tom de Warsh e eventuais dissidências.</p>
+<p><strong>Limites:</strong> a análise é de uma instituição financeira
+com interesses no mercado; suas projeções — 50 pontos-base adicionais
+até 2027 — são estimativas, não fatos. O Fed pode pausar depois de
+dezembro, como outros analistas defendem.</p>
+<p class="fontes">
+<strong>Fonte:</strong> J.P. Morgan Wealth Management, “Will the Fed
+‘Shock People’ With a 50-Basis-Point Hike at Its December 2026
+Meeting?”, <em>J.P. Morgan</em>, 2 de dezembro de 2026. <a
+href="https://JPM.COM/insights/markets-and-economy/economy/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="cultura-arte-e-artefacto-duas-maneiras-de-perguntar-ao-passado">4.
+Cultura — Arte e artefacto: duas maneiras de perguntar ao passado</h2>
+<p>O que fazemos quando encontramos o passado — tentamos reconstruí-lo
+historicamente ou criar algo novo a partir dele? A pergunta, que o
+historiador intelectual Samuel Woodall coloca no centro de seu ensaio,
+parece simples, mas é nela que se confundem as guerras culturais. A tese
+é que “arte” e “artefacto” não são dois tipos de objeto, mas duas
+abordagens ao mesmo objeto: a abordagem artística usa o material herdado
+para fazer algo novo, enquanto a abordagem artefactual o trata como algo
+produzido e transmitido em condições históricas específicas. O erro — e
+a fonte de boa parte da confusão pública — é exigir de uma abordagem a
+resposta que só a outra pode dar.</p>
+<p>O primeiro caso é a disputa sobre o nome do Armstrong Building, na
+Universidade de Newcastle, depois que pesquisas revelaram os negócios de
+William Armstrong com a Confederação durante a Guerra Civil americana.
+Woodall distingue três operações que costumam ser fundidas num só gesto:
+preservar o registro histórico, revisar uma interpretação e manter uma
+homenagem pública. O segundo caso é a adaptação de <em>A Odisseia</em>,
+de Homero, por Christopher Nolan: demonstrar que o filme se afasta de
+Homero não prova fracasso artístico, assim como o sucesso da invenção
+não prova fidelidade ao poema. Um filme pode ser infiel e bom; pode ser
+fiel e ruim; e pode ser infiel e ruim por razões que nada têm a ver com
+a distância do original.</p>
+<p>O ensaio mobiliza Quentin Skinner — ler um texto é perguntar o que
+alguém podia estar fazendo com a linguagem disponível em seu tempo — e
+distingue com cuidado Derrida, Foucault e Deleuze, advertindo que nenhum
+deles autoriza a ideia de que qualquer interpretação vale. A conclusão é
+que “reescrever a história” tem sentidos distintos: a revisão
+historiográfica responde a evidências; a recriação criativa responde a
+outros critérios. Arte e artefacto devem conversar, sustenta Woodall,
+sem que se exija de ambos a mesma resposta.</p>
+<p><strong>Limites:</strong> reflexão de história intelectual, não
+pesquisa empírica; os casos ilustram a distinção, não a testam — a tese
+é metodológica e não decide os casos.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Samuel Woodall, “Art and Artefact: The Past Is
+Not a Script”, <em>The Intellectual Historian</em>, 30 de novembro de
+2026. <a
+href="https://theintellectualhistorian.com/2026/11/30/art-artefact-past-not-script/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="sociedade-e-educação-a-universidade-empreendedora-pode-ser-mais-que-uma-fábrica-de-empresas">5.
+Sociedade e educação — A universidade empreendedora pode ser mais que
+uma fábrica de empresas?</h2>
+<p>A universidade empreendedora pode ser mais que uma fábrica de
+empresas? A pergunta orienta o artigo da pesquisadora nicaraguense Sayda
+Yadira Flores Toruño, publicado na <em>Revista Multi-Ensayos</em>, da
+Universidade Nacional Autônoma da Nicarágua. A tese é que a universidade
+empreendedora constitui um modelo estratégico para a educação superior
+ao articular formação acadêmica, pesquisa e vinculação com o entorno — a
+chamada “terceira missão” —, mas que seu valor real está em formar
+cidadãos moralmente responsáveis e gerar bem-estar social, não apenas
+negócios. A questão é especialmente relevante para a América Latina e
+para a Nicarágua, onde a universidade é chamada a responder a problemas
+de desenvolvimento territorial com poucos recursos.</p>
+<p>Os argumentos se organizam em três dimensões: a articulação
+universidade–empresa–Estado pelo modelo da Tríplice Hélice; a formação
+integral do estudante — liderança, criatividade, resiliência, pensamento
+crítico e cidadania ativa —; e as restrições à transferência efetiva do
+conhecimento. Estudos citados indicam que universidades que articulam
+incubadoras com redes de mentoria externa elevam a sobrevivência dos
+empreendimentos e que a educação empreendedora se relaciona
+positivamente com reconhecimento de oportunidades, autoeficácia e
+criatividade. Entre os obstáculos, o artigo destaca a burocracia
+institucional, a fraca transferência de tecnologia, o conhecimento
+retido em repositórios sem aplicação prática e o medo do fracasso entre
+os estudantes — ao que contrapõe uma “pedagogia do erro”, em que errar é
+parte do aprendizado, não sua negação.</p>
+<p>Para a Nicarágua, a conclusão é prática: incubadoras, laboratórios de
+inovação e espaços de coworking só funcionam se acompanhados de
+políticas de propriedade intelectual, de colaboração e de transferência
+de conhecimento, e de uma cultura que valorize o aprendizado a partir do
+erro. Sem isso, a universidade empreendedora corre o risco de importar o
+vocabulário do empreendedorismo sem mudar sua relação com o
+território.</p>
+<p><strong>Limites:</strong> revisão documental qualitativa, não
+pesquisa de campo; as evidências são de estudos alheios e as conclusões
+para a Nicarágua são propostas programáticas, não resultados
+verificados. Artigo em espanhol, lido integralmente em acesso
+aberto.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Sayda Yadira Flores Toruño, “La universidad
+emprendedora como agente de transformación social y liderazgo en la
+innovación”, <em>Revista Multi-Ensayos</em>, vol. 12, n. 24,
+julho–dezembro de 2026, pp. 98–105 (Universidad Nacional Autónoma de
+Nicaragua — UNAN). <a
+href="https://www.camjol.info/index.php/multiensayos/article/download/23566/28632/83400">Link</a>
+(artigo em espanhol; DOI:
+https://doi.org/10.5377/multiensayos.v12i24.23566)
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="ciência-e-tecnologia-a-ia-encontrou-falhas-na-criptografia.-o-que-isso-significa-e-o-que-não-significa">6.
+Ciência e tecnologia — A IA encontrou falhas na criptografia. O que isso
+significa — e o que não significa</h2>
+<p>Em três dias, entre 30 de novembro e 2 de dezembro, duas coisas
+aconteceram — e a maior parte das manchetes as misturou. É esse o ponto
+de partida do boletim da NorthSight Technologies, consultoria canadense
+de segurança. Primeiro: em 30 de novembro, a Anthropic publicou quatro
+artigos de matemática, creditados a um modelo Claude interno ainda não
+lançado, que descrevem um novo algoritmo quântico contra a matemática de
+reticulados por trás dos padrões pós-quânticos ML-KEM e ML-DSA (FIPS 203
+e 204, do NIST). O ataque é teórico, muito mais lento que um ataque
+prático contra chaves de tamanho real, e exigiria computadores quânticos
+de grande escala que não existem. A própria Anthropic chamou os
+resultados de um “sinal limitado”, sem consequências práticas para os
+sistemas atuais.</p>
+<p>Segundo: em 2 de dezembro, o escritório de cibernética da Casa
+Branca, a NSA e a CISA disseram que empresas americanas de IA haviam
+revelado descobertas que afetam “alguma criptografia atualmente em uso”,
+sem “ameaça imediata e generalizada” — e sem nomear a criptografia. No
+mesmo dia, a NSA orientou os sistemas de segurança nacional americanos a
+acelerar imediatamente a transição para a criptografia pós-quântica, e
+nove grandes empresas de tecnologia assinaram uma declaração conjunta
+apoiando a migração acelerada. Em 5 de dezembro, OpenAI e Anthropic
+confirmaram ter encontrado separadamente fraquezas em parte da
+criptografia que protege a internet — sem relação com os artigos sobre
+reticulados, sem afetar os padrões pós-quânticos do NIST e sem ameaça
+imediata ao público. Os métodos não serão publicados; ambas anteciparam
+a migração de seus sistemas para o primeiro semestre de 2027.</p>
+<p>O que está estabelecido é menos espetacular que os rumores — e mais
+sério que o alívio. Nenhum laboratório e nenhuma agência disse que o
+RSA-2048 foi quebrado. O NIST reafirmou a confiança nos padrões
+pós-quânticos e pediu aceleração “agressiva” da transição; o centro
+britânico NCSC pediu “ação urgente” para organizações com dados de alto
+valor. O dado novo é que a ameaça deixou de vir só do hardware quântico:
+um modelo de IA encontrou ideias novas de ataque na própria matemática —
+e o tráfego pode ser gravado hoje e decifrado depois (“colher agora,
+decifrar depois”). A resposta pedida é a que já existia: inventariar o
+uso de RSA e curvas elípticas, proteger primeiro os dados de longa vida
+e ativar a troca híbrida de chaves.</p>
+<p><strong>Limites:</strong> as descobertas que afetam “alguma
+criptografia em uso” não foram publicadas nem nomeadas, de modo que não
+é possível avaliar sua gravidade. A NorthSight é uma consultoria, não um
+veículo jornalístico. O <em>Financial Times</em> de 3 de dezembro não
+foi lido diretamente, apenas por meio de relatos secundários.</p>
+<p class="fontes">
+<strong>Fonte:</strong> NorthSight Technologies, “Did AI Break RSA
+Encryption? What Canada Should Do Now”, 4 de dezembro de 2026
+(atualizado em 6 de dezembro de 2026). <a
+href="https://northsight.ca/insights/did-ai-break-rsa-encryption/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="entrevista-bruce-schneier-tenham-um-bom-detector-de-bobagens">7.
+Entrevista — Bruce Schneier: “Tenham um bom detector de bobagens”</h2>
+<p><strong>Entrevistado:</strong> Bruce Schneier, criptologista,
+professor em Harvard e membro do conselho da Electronic Frontier
+Foundation. <strong>Entrevistadora:</strong> Marie-Astrid Langer.
+<strong>Veículo:</strong> <em>Neue Zürcher Zeitung</em> (NZZ), 10 de
+janeiro de 2025. <a
+href="https://www.schneier.com/news/archives/2025/01/have-a-good-bullshit-detector-advises-computer-security-expert-bruce-schneier.html">Link</a>
+(versão em inglês republicada no blog do entrevistado; original em
+alemão). <strong>Liga-se à seção 6, Ciência e tecnologia.</strong></p>
+<p>Quase dois anos antes de modelos de IA encontrarem fraquezas na
+criptografia da internet, o criptologista Bruce Schneier já dizia, nesta
+entrevista ao jornal suíço <em>Neue Zürcher Zeitung</em>, que o pânico
+com os computadores quânticos era exagerado — e que o problema real da
+segurança digital não é tecnológico, mas econômico e regulatório. A
+entrevista, de janeiro de 2025, ganhou nova atualidade com os
+acontecimentos desta semana.</p>
+<p>Perguntado se os computadores quânticos poderiam em breve quebrar a
+criptografia atual, Schneier respondeu que não está muito preocupado:
+não se sabe quando — ou mesmo se — será possível construir um computador
+quântico. O ponto importante, para ele, não é um padrão específico, mas
+a agilidade criptográfica: os sistemas precisam poder trocar facilmente
+de algoritmo quando necessário. “Diante de toda essa incerteza, a
+agilidade é a única maneira de manter a segurança.”</p>
+<p>Sobre a IA generativa, Schneier é cético sem ser negacionista: nas
+conferências do setor, “a maior parte é bobagem de marketing, mas parte
+é real” — detecção de spam, varredura de vulnerabilidades e análise de
+código. No curto prazo, ele aposta que a IA beneficia mais o defensor:
+“você já está sendo atacado em velocidades de computador, então o fato
+de o defensor poder fazer isso também agora é um grande negócio”. No
+longo prazo, admite, “não temos ideia”.</p>
+<p>O trecho mais duro é sobre por que os criminosos têm tanto sucesso.
+“Você está certo, é realmente muito ruim”, diz Schneier. Parte da
+resposta é a criptomoeda: “a indústria do cibercrime não existiria sem o
+Bitcoin”. Mas golpes como o “abate de porcos” se resumem à regulação
+bancária: “Por que os bancos não são responsáveis por isso? Se fossem,
+eles resolveriam.” E por que as empresas não se defendem melhor? Porque
+a segurança não é recompensada: “Você não é recompensado por segurança,
+é recompensado por economizar dinheiro.” O problema, insiste, é de
+incentivos — responsabilidades ou regulação —, porque hoje as falhas de
+segurança são externalidades: as empresas não arcam com o custo que
+impõem aos outros. Sobre a vigilância, é categórico: a internet de
+vigilância torna o mundo “muito menos seguro”. E, sobre o que cada um
+pode fazer: “Atualizem seu software, mantenham bons backups e tenham um
+bom detector de bobagens.”</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="ensaio-filosófico-schopenhauer-o-mundo-como-vontade-e-representação">8.
+Ensaio filosófico — Schopenhauer: o mundo como vontade e
+representação</h2>
+<p>No outono de 1865, Friedrich Nietzsche, aos 21 anos, recém-chegado a
+Leipzig para estudar filologia clássica, vivia sem princípios
+fundamentais, sem esperança e sem uma única memória agradável — o
+momento ideal para tropeçar em Arthur Schopenhauer, o “grande mestre do
+pessimismo filosófico”. Numa livraria de usados, folheou um volume
+desconhecido, <em>Die Welt als Wille und Vorstellung</em>, e um demônio
+pareceu sussurrar-lhe ao ouvido: “Leve este livro para casa”. É com essa
+cena que David Bather Woods abre seu ensaio sobre <em>O mundo como
+vontade e representação</em>, um livro que demorou décadas para ser lido
+— e que, quando foi, transformou seus leitores. A primeira edição foi
+publicada em dezembro de 1818, com uma tiragem de até 800 exemplares; a
+terceira saiu em 1859, com 2.250 cópias, e Schopenhauer morreria no ano
+seguinte.</p>
+<p>A tese do livro, como Woods a reconstrói, é uma só — e é justamente
+essa unidade que Schopenhauer anuncia na primeira página: “Ele pretende
+transmitir um único pensamento”. O mundo conhece-se em dois aspectos,
+“representação” e “vontade”: “representação” é como o mundo nos aparece;
+“vontade”, o que está além das aparências. A dívida com Kant é
+explícita: não percebemos as coisas como são em si, mas apenas como
+representações. Schopenhauer, porém, quer o significado das
+representações: se o mundo fosse apenas representação, passaria por nós
+como um sonho insubstancial. A resposta é que há uma passagem secreta
+para a essência interior das coisas — e ela está dentro de nós: nosso
+próprio corpo nos aparece como representação e, ao mesmo tempo, como
+algo diferente de representação, pois conhecemos nossos movimentos por
+dentro, como vontade. Essa experiência dupla é a “pedra de Roseta” de
+Schopenhauer — base para estender o conceito de vontade à essência
+interior de todos os objetos.</p>
+<p>As observações mais marcantes do livro dizem respeito à provação
+humana: uma procissão interminável de desejos, satisfações breves, e o
+tédio quando a satisfação se prolonga. “A vida oscila como um pêndulo
+entre a dor e o tédio”, diz Schopenhauer; “a vida é sofrimento”. A
+estética e a ética são pensadas como saídas: na experiência estética, o
+sujeito percebe sem vontade, como um “espelho sem mácula do mundo”,
+libertado por um momento “da terrível pressão da vontade”; na moral, a
+compaixão é o único fundamento. Por isso o livro termina em misticismo:
+para quem está cheio de vontade, o que resta depois de sua abolição é
+nada; para aquele em quem a vontade se negou, “este mundo nosso, tão
+real com todos os seus sóis e galáxias, é — nada”. Woods atribui a
+popularidade do livro ao estilo lúcido e à construção da obra como obra
+de arte — Mann a chamou de “uma grande sinfonia em quatro partes”.</p>
+<p><strong>Limites:</strong> o ensaio é uma introdução admirativa, não
+uma avaliação crítica do sistema — as objeções à analogia central são
+apenas sugeridas.</p>
+<p class="fontes">
+<strong>Fonte:</strong> David Bather Woods, “Reading Schopenhauer’s ‘The
+World as Will and Representation’”, <em>Aeon</em>, 30 de novembro de
+2026. <a
+href="https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="crítica-literária-ficção-o-ghostwriter-de-agripa">9. Crítica
+literária: ficção — O ghostwriter de Agripa</h2>
+<p>Robert Harris se especializou em ser o ghostwriter de obras antigas
+perdidas. Na trilogia Cícero (2006–15), narrada por Tiro, secretário de
+Cícero, ele deu voz a um mundo de abundância documental. Em
+<em>Agrippa</em>, seu novo romance, o desafio é o oposto: a
+autobiografia real de Marco Vipsânio Agripa, <em>De vita sua</em>,
+sobrevive em uma única frase, citada por Plínio — sobre a ligação do
+lago Lucrino ao mar. É essa escassez que a classicista Barbara Graziosi,
+professora de grego em Princeton e Edimburgo, toma como centro de sua
+resenha no <em>TLS</em>: Harris escreve a autobiografia ficcional do
+general e braço direito de Augusto a partir de quase nada, e a escolha
+cobra seu preço. O modelo de estilo de Harris é a inscrição do Panteão,
+“M·AGRIPPA·L·F·COS·TERTIUM·FECIT” — tersa, simples e direta. Manter esse
+registro por quase 400 páginas, porém, torna o livro entediante,
+argumenta Graziosi: batalhas e obras de engenharia se sucedem, os três
+casamentos de Agripa são despachados em poucas frases cada, e a relação
+com Augusto permanece opaca. Augusto é descrito como um político doente
+e supersticioso, mas nunca o vemos ser astuto; quando fala, soa como um
+professor dando aula, não como um político implacável. A principal
+ressalva é a invenção sem base histórica de Agripa como filho ilegítimo
+de César, usada por Harris para “explicar” sua ascensão meteórica. O
+veredito é que o narrador único é “monótono demais, e uniformemente
+bem-sucedido demais, para soar interessante”. O elogio registrado não é
+pequeno: a precisão do retrato da política romana do final da República
+e a disciplina formal de Harris em sustentar o registro escolhido. Mas a
+resenha sugere que a disciplina é também o problema: um romance que
+imita a tersura de uma inscrição acaba com a tersura de uma inscrição —
+e uma inscrição não precisa sustentar 384 páginas.</p>
+<p><strong>Acesso:</strong> texto integral lido na cópia hospedada no
+Academia.edu; o site do TLS é pago e a data exata da resenha não foi
+confirmada — apenas que é de setembro de 2026.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Barbara Graziosi, “Agrippa did it”, <em>The
+Times Literary Supplement</em> (TLS), setembro de 2026, sobre
+<em>Agrippa</em>, de Robert Harris (Hutchinson Heinemann, 384 pp., £22;
+lançado em 1º de setembro de 2026). Texto integral lido na cópia
+hospedada no Academia.edu: <a
+href="https://www.academia.edu/175561067/Agrippa_by_Robert_Harris_Book_review_The_TLS">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="crítica-literária-não-ficção-lincoln-o-chefe-partidário">10.
+Crítica literária: não ficção — Lincoln, o chefe partidário</h2>
+<p>A tese de <em>Boss Lincoln</em>, de Matthew Pinsker, é que Abraham
+Lincoln se tornou o Grande Emancipador precisamente porque antes
+aprendeu o ofício de chefe partidário pragmático. É essa a tese que
+Jennifer Szalai, crítica de não ficção do <em>New York Times</em>,
+endossa em sua resenha, chamando o livro de “revelador” e Pinsker de
+“narrador absorvente”. O livro acompanha Lincoln pelos três partidos que
+ele ajudou a construir — Whig, Republicano e Unionista — e a descoberta
+que abre a resenha dá o tom: a frase “casa dividida”, famosa do discurso
+de 1858 contra a escravidão, apareceu quinze anos antes, numa causa bem
+mais humilde — exortar os whigs a adotar convenções partidárias. Szalai
+destaca a longa devoção de Lincoln a melhorias de rios e portos, suas
+idas e vindas táticas entre a construção de coalizões — a “fusão” — e a
+disciplina partidária rígida, e os momentos cínicos, como um ataque
+inicial com apelo racial contra Martin Van Buren. Mas o que ela extrai
+de mais valioso é a lição para o presente: “É especialmente fascinante
+ler <em>Boss Lincoln</em> agora, quando ‘partidário’ é tão
+frequentemente tratado como uma palavra suja”. Lincoln entendia o
+partidarismo como parte inerente da democracia americana, e seu
+pragmatismo era ao mesmo tempo realista e esperançoso. A força do livro
+está em desfazer a oposição fácil entre princípio e pragmatismo: Lincoln
+não foi grande apesar de ser um chefe partidário, mas por ter aprendido,
+como chefe partidário, a arte de construir maiorias sem abrir mão do que
+estava em jogo.</p>
+<p><strong>Acesso:</strong> parcial — o texto integral da resenha não
+foi lido (paywall do <em>New York Times</em>); a tese, os argumentos e
+as citações foram verificados no resumo fiel da edição de 29 de novembro
+e no post do próprio autor, que reproduz trechos extensos. Nenhuma
+ressalva explícita de Szalai foi identificada nas fontes consultadas; o
+tom é elogioso.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Jennifer Szalai, “The Abraham Lincoln You Don’t
+Know: Shrewd Party Boss”, <em>The New York Times Book Review</em>,
+edição de 29 de novembro de 2026 (online em 25 de novembro), sobre
+<em>Boss Lincoln</em>, de Matthew Pinsker (W. W. Norton, 564 pp., US$
+39,99; lançado em fevereiro de 2026). <a
+href="https://matthewpinsker.substack.com/p/review-ny-times-calls-boss-lincoln">Link</a>
+(post do autor com citações extensas da resenha)
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="crítica-de-cinema-e-televisão-behemoth-o-violoncelista-que-não-consegue-se-comprometer">11.
+Crítica de cinema e televisão — <em>Behemoth!</em>: o violoncelista que
+não consegue se comprometer</h2>
+<p>Tony Gilroy, o roteirista de <em>A identidade Bourne</em> e o diretor
+de <em>Conduta de risco</em>, voltou ao cinema depois de uma década
+dedicada a <em>Andor</em> e <em>Rogue One</em> com <em>Behemoth!</em>,
+um drama de câmara sobre um violoncelista em crise de meia-idade,
+lançado nos cinemas em 4 de dezembro. Pedro Pascal interpreta Alex
+Serian, um ex-prodígio infantil, respeitado pelos colegas por suas
+performances vívidas e musculosas, mas aparentemente contente com o
+mundo sem estrelato das fileiras da orquestra — e, depois, com a posição
+ainda mais modesta de músico de estúdio. Para Peter Bradshaw, do
+<em>Guardian</em>, Gilroy entregou “uma peça de câmara elegante,
+espirituosa e luxuosamente assistível”: um relato intenso e intensamente
+simpático de como um homem suporta com estoicismo o fardo solitário da
+masculinidade, com todos os seus absurdos e indignidades. O veredito de
+Bradshaw é generoso, mas não cego: Alex parece ser um sobrevivente de
+abuso infantil, embora não veja isso dessa maneira — e nem, talvez, o
+próprio Gilroy. O filme é sentimental em alguns trechos, inverossímil em
+episódios farsescos, e sua montagem final “pode levar você a esperar que
+o filme termine cerca de 15 minutos antes do que realmente termina”.
+Mesmo assim, Bradshaw o considera “supremamente divertido” e vê nele a
+defesa prática de um formato que Hollywood abandonou: o drama adulto de
+médio orçamento. O contraponto veio no dia seguinte, no <em>A.V.
+Club</em>, que achou o filme “um riff agradável e entediante de
+<em>Tár</em>”: Alex é menos um protagonista que age do que um
+coadjuvante que suporta o que lhe acontece, e o melhor do filme é a
+trilha dos nove compositores do “Behemoth! Collective”. A divergência é
+instrutiva: Bradshaw lê a passividade de Alex como o assunto do filme,
+enquanto o <em>A.V. Club</em> a lê como uma falha de dramaturgia.</p>
+<p><strong>Acesso:</strong> a resenha de Bradshaw foi consultada por
+meio de republicação (o site do <em>Guardian</em> estava inacessível no
+momento da verificação) e de resumo fiel; a crítica do <em>A.V.
+Club</em> foi lida integralmente.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Peter Bradshaw, “Behemoth! review – Pedro Pascal
+offers splendidly low-key intensity in witty and elegant midlife-crisis
+comedy”, <em>The Guardian</em>, 3 de dezembro de 2026. <a
+href="https://www.theguardian.com/film/2026/dec/03/behemoth-review-pedro-pascal-offers-splendidly-low-key-intensity-in-witty-and-elegant-midlife-crisis-comedy">Link</a>
+· Contraponto: <em>The A.V. Club</em>, “Pedro Pascal’s music-driven
+drama Behemoth! is a pleasant, boring riff on Tár”, 4 de dezembro de
+2026. <a
+href="https://www.avclub.com/behemoth-review-tony-gilroy-pedro-pascal-olivia-wilde">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="crítica-de-artes-visuais-o-turner-prize-2026-e-as-anatomias-da-melancolia">12.
+Crítica de artes visuais — O Turner Prize 2026 e as anatomias da
+melancolia</h2>
+<p>Um girassol de aço soldado, uma arquitetura barroca de cera de
+abelha, andaimes e esqueletos, padronagens e processos de produção. É
+assim que Robert Barry, na <em>Apollo Magazine</em>, abre sua resenha da
+exposição do Turner Prize 2026, em Middlesbrough: por mais que os quatro
+indicados possam ser chamados de artistas “conceituais”, a mostra deste
+ano é intensamente física. As obras não correm nenhum risco de
+desmaterialização; quando muito, parecem ainda em construção, fazendo-se
+e refazendo-se diante dos nossos olhos. Na instalação de Simeon Barclay,
+<em>The Ruin</em>, o texto de sua performance de palavra falada aparece
+como legenda na tela, muitas vezes em negrito ou sublinhado,
+aparentemente ao acaso. O texto fala do ofício da alfaiataria — “cortar,
+costurar, desenhar” — e do papel de parede e dos tapetes que constituem
+o ambiente doméstico construído, numa ode desolada a um homem da classe
+trabalhadora aparentemente derrotado pela vida. A sala de Tanoa Sasraku
+também fala de alfaiataria. À entrada, a imensa obra <em>Mascot</em>
+(2025) apresenta um molde de terno risca-de-giz em tamanho maior que o
+natural, delineado com giz de alfaiate numa tela de cinco metros feita
+de papel de jornal. Suas obras são envelhecidas e coloridas por luz
+ultravioleta de camas de bronzeamento. Quatro delas, chamadas
+<em>Subdued Morale Patch</em> (2025), cada uma com o subtítulo de um
+conflito diferente (<em>Desert Storm</em>, <em>War on Terror</em> e
+assim por diante), são mantidas juntas por prendedores coloridos
+padronizados para se parecer com as fitas militares dadas a veteranos.
+No centro, um tabuleiro de xadrez gigante feito de pesos de papel —
+lembranças de diferentes plataformas de petróleo: cúpulas de acrílico
+contendo, cada uma, uma gota de petróleo bruto de verdade, do Kuwait, do
+Mar do Norte ou da Arábia Saudita. A sala de Marguerite Humeau também
+guarda substâncias preciosas: uma ampola de vidro com veneno de vespa
+aqui, mel de abelha ali. A instalação é dominada pela escultura
+monumental <em>ECHO: A Matriarch Engineered to Die</em> (2016): uma
+elefanta moribunda em espuma branca de poliuretano, soltando um grito
+lancinante. Kira Freije, por fim, trabalha com pele de ovelha, pele
+reconstituída e crina de cavalo em 33 esculturas de figuras de aço
+soldadas pela própria artista, com as juntas expostas, em posturas
+fragmentadas de cuidado ou contemplação. Um certo ar de luto paira sobre
+as quatro apresentações, conclui Barry — e, no entanto, o Turner Prize
+de 2026 parece mais vivo do que há anos, animado pelos prazeres da
+matéria, sustentado por um senso de maravilha diante do mundo e do que
+ele pode fazer — conosco ou sem nós.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Robert Barry, “Anatomies of melancholy: the
+Turner Prize 2026, reviewed”, <em>Apollo Magazine</em>, 9 de outubro de
+2026. <a
+href="https://apollo-magazine.com/turner-prize-2026-middlesbrough-review/">Link</a>
+· Exposição no Middlesbrough Institute of Modern Art (MIMA), de 26 de
+setembro de 2026 a 29 de março de 2027; o vencedor será anunciado em 10
+de dezembro.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="crítica-de-música-tinashe-popstar-a-condição-de-popstar-como-tema">13.
+Crítica de música — Tinashe, <em>Popstar</em>: a condição de popstar
+como tema</h2>
+<p><em>Popstar</em> é, na avaliação de Anna Gaca na <em>Pitchfork</em>,
+o melhor e mais corajoso álbum de Tinashe — “mais ambicioso, mais focado
+e sem esforço em sintonia com o espírito do tempo. É o melhor álbum pop
+do ano”. A nota é 9,0, com o selo Best New Music, e o veredito se
+confirmou no consenso crítico: 90/100 no Metacritic (“aclamação
+universal”), 5/5 na <em>NME</em>, e <em>Popstar</em> terminou o ano em
+primeiro lugar na lista dos 50 melhores álbuns de 2026 da própria
+<em>Pitchfork</em>, que também nomeou Tinashe Artista do Ano. A crítica
+lê o disco como um álbum de metanarrativa pop. Tinashe passou uma década
+de reveses na indústria — contratos, adiamentos, a luta por controle
+sobre o próprio trabalho — e agora, dona de seus masters, transforma a
+própria condição de popstar em tema. O álbum absorve a produção de Arca,
+Machinedrum e Kingdom — além de Ricky Reed e Zack Sekoff — sem perder
+acessibilidade: o pop e o R&amp;B com toques de hyperpop e dance servem
+a uma reflexão sobre o que significa ser uma cantora pop subvalorizada
+numa indústria que consome suas estrelas. Uma passagem citada pelo
+<em>Washington Square News</em> resume o argumento de fundo de Gaca:
+“Acho que esse fenômeno emergente é cinquenta por cento uma função da
+ansiedade do capitalismo tardio e cinquenta por cento da cultura de fãs”
+— a ascensão de cantoras pop subvalorizadas como fenômeno da ansiedade
+do capitalismo tardio e da cultura de stans. O disco, nessa leitura, não
+é apenas uma coleção de canções bem produzidas, mas um diagnóstico: o
+pop de 2026 se alimenta da tensão entre a precariedade da indústria e a
+devoção organizada dos fãs, e Tinashe é a artista que melhor entendeu —
+e melhor encenou — essa tensão.</p>
+<p><strong>Acesso:</strong> parcial — a página da resenha na
+<em>Pitchfork</em> não pôde ser aberta (paywall); nota, data, autora,
+veredito e citações-chave foram verificados em fontes secundárias
+convergentes (B-Side Guys, <em>Washington Square News</em>, Metacritic).
+Nenhuma ressalva específica de Gaca pôde ser recuperada sem o texto
+integral.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Anna Gaca, “Tinashe: Popstar Album Review”,
+<em>Pitchfork</em>, 30 de setembro de 2026 (nota 9,0/10; selo Best New
+Music), sobre <em>Popstar</em>, de Tinashe — oitavo álbum de estúdio,
+lançado em 25 de setembro de 2026 (Tinashe Music / Nice Life /
+Atlantic), 16 faixas. <a
+href="https://pitchfork.com/reviews/albums/tinashe-popstar/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="leituras-recomendadas-e-ideias-do-dia">14. Leituras recomendadas
+e ideias do dia</h2>
+<h3 id="leituras-recomendadas">Leituras recomendadas</h3>
+<ol type="1">
+<li><p><strong>SITG-Consulting, “OpenAI, Anthropic Cryptography
+Statement”, 6 de dezembro de 2026.</strong> <a
+href="https://www.sitg-consulting.com/post/openai-anthropic-cryptography-statement-withheld">Link</a>
+— A leitura mais lúcida sobre a declaração conjunta: o que ela diz
+importa menos do que o que ela omite — quais algoritmos, qual a
+gravidade, como foram encontradas as fraquezas e quando. E uma regra:
+“leia a conduta, não o comentário” — as empresas anteciparam sua própria
+migração em anos.</p></li>
+<li><p><strong>PYMNTS, “Amazon Enters the Open Model Race With Ergo”, 3
+de dezembro de 2026.</strong> <a
+href="https://www.pymnts.com/news/artificial-intelligence/2026/amazon-enters-the-open-model-race-with-ergo/">Link</a>
+— A Amazon, que era sobretudo a nuvem onde os modelos dos outros
+rodavam, lançou seu primeiro modelo aberto, o Ergo, com 1,1 trilhão de
+parâmetros e preço de US$ 1 por milhão de tokens — enquanto a Nvidia
+prepara o Nemotron 4 e a Anthropic atrasa seu próximo modelo.</p></li>
+<li><p><strong>Crypto Briefing, “Anthropic’s Claude models found a
+theoretical attack on NIST’s post-quantum cryptography standards”, 5 de
+dezembro de 2026.</strong> <a
+href="https://cryptobriefing.com/anthropic-claude-post-quantum-cryptography-attack/">Link</a>
+— A explicação mais clara do ataque aos reticulados descoberto por um
+modelo Claude: o que são ML-KEM e ML-DSA, por que o ataque é “galáctico”
+em escala, e por que os 21 pesquisadores do CIRG concluíram que os
+padrões se mantêm — por enquanto.</p></li>
+<li><p><strong>The Insider, “Novo ajuste fiscal inclui gatilhos
+atrelados à dívida pública”, 3 de dezembro de 2026.</strong> <a
+href="https://www.theinsider.com.br/economia/novo-ajuste-fiscal-inclui-gatilhos-atrelados-a-divida-publica">Link</a>
+— O complemento em português da matéria de Política desta edição: os
+gatilhos atrelados à dívida (83,7% do PIB em outubro) e o corte de até
+R$ 15 bilhões nas emendas.</p></li>
+</ol>
+<h3 id="ideias-do-dia">Ideias do dia</h3>
+<p><strong>Política — “O ajuste se decide na redação” (a partir da
+reportagem do <em>Valor International</em>, seção 2).</strong> A versão
+do ajuste que prevaleceu não foi a tecnicamente mais ambiciosa, nem a
+preferida pelo mercado: foi a escrita por quem segurava a caneta — o
+Planejamento, não a Fazenda. Antes de perguntar o que uma proposta
+contém, pergunte quem a redigiu.</p>
+<p><strong>Economia — “O ajuste de meio de ciclo” (a partir da análise
+do J.P. Morgan Wealth Management, seção 3).</strong> O Fed de 2026 não
+está iniciando um ciclo de aperto nem entrando em pânico: está fazendo
+um “ajuste de meio de ciclo” — subir os juros o suficiente para
+restabelecer a credibilidade anti-inflacionária sem quebrar a expansão.
+A ideia distingue três gestos que o noticiário confunde: apertar para
+conter, apertar para corrigir o rumo e apertar porque se perdeu o
+controle.</p>
+<p><strong>Cultura — “Arte e artefacto” (a partir do ensaio de Samuel
+Woodall, seção 4).</strong> Diante do mesmo objeto do passado, há duas
+perguntas legítimas e incompatíveis: o que ele pode fazer de novo (arte)
+e o que ele foi, em suas condições históricas (artefacto). Antes de
+julgar uma resposta, identifique a pergunta.</p>
+<p><strong>Sociedade e educação — “A pedagogia do erro” (a partir do
+artigo de Sayda Yadira Flores Toruño, seção 5).</strong> A universidade
+empreendedora só funciona se o erro deixar de ser punição e virar
+método: incubadoras e laboratórios de inovação dependem de uma cultura
+que valorize aprender com o fracasso.</p>
+<p><strong>Ciência e tecnologia — “Colher agora, decifrar depois” (a
+partir do boletim da NorthSight Technologies, seção 6).</strong> A
+estratégia de gravar tráfego criptografado hoje para decifrá-lo quando
+houver um computador capaz disso transforma o tempo em vulnerabilidade:
+o risco não está no que é seguro agora, mas no que precisa continuar
+secreto por dez anos.</p>
+<p><strong>Ensaio filosófico — “Vontade e representação” (a partir do
+ensaio de David Bather Woods sobre Schopenhauer, seção 8).</strong> O
+mundo nos aparece como representação, mas o conhecemos por dentro como
+vontade — e essa experiência dupla, a do próprio corpo, é a passagem
+secreta para a essência das coisas. Comece pelo que você conhece por
+dentro, não pelo que vê de fora.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="nota-de-fontes">Nota de fontes</h2>
+<p>Todas as quatorze seções desta edição partem de fontes
+identificáveis, com título, autoria, veículo, data e link direto,
+verificadas por abertura das páginas ou por resultados de busca
+convergentes. Estado de acesso: lidas integralmente — <em>Journal of
+Occurrences</em> e <em>Khaleej Times</em> (Panorama); <em>Valor
+International</em> (Política); J.P. Morgan Wealth Management (Economia);
+<em>The Intellectual Historian</em> (Cultura); <em>Revista
+Multi-Ensayos</em> (Sociedade e educação); NorthSight Technologies
+(Ciência e tecnologia); NZZ/Bruce Schneier (Entrevista); <em>Aeon</em>
+(Ensaio filosófico); TLS via Academia.edu (ficção); <em>Apollo
+Magazine</em> (artes visuais); SITG-Consulting, PYMNTS, Crypto Briefing
+e The Insider (leituras recomendadas). Acesso parcial — <em>The New York
+Times Book Review</em> (não ficção; paywall), <em>The Guardian</em>
+(cinema; resenha consultada por republicação, pois o site estava
+inacessível) e <em>Pitchfork</em> (música; paywall). Nenhuma fonte,
+veículo, autor ou obra desta edição repete os das edições de 4 e 5 de
+dezembro de 2026. Diversidade: fontes do Brasil, dos Estados Unidos, do
+Reino Unido, do Canadá, da Nicarágua, dos Emirados Árabes Unidos e da
+Suíça (original em alemão), com ao menos uma fonte originalmente nem
+anglófona nem lusófona (o artigo em espanhol da <em>Revista
+Multi-Ensayos</em>).</p>
+</body>
+</html>

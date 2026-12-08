@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutações — sexta-feira, 4 de dezembro de 2026</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+html, body {
+  /* Sem rolagem horizontal: nada nesta página foi feito para ser mais largo
+     que a coluna, e um único trecho comprido sem quebra (ex.: um segmento
+     de URL com underlines) já criava uma margem ao puxar para o lado no
+     celular. `clip` não corta conteúdo, só impede o arraste lateral. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+  /* URLs longas quebram no meio da palavra quando precisam: sem isto, um
+     segmento sem oportunidade de quebra (ex.: o trecho com underlines da
+     URL do Eisenkot, 60 caracteres) estoura a coluna estreita do celular. */
+  overflow-wrap: break-word;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 17px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo discreto da seção: "Seção N · Nome fixo" */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
+   texto (a classe vem do pré-processamento; o seletor antigo `h2 + p`
+   não serve mais e ainda atingia o primeiro parágrafo das seções sem
+   fontes e a primeira leitura da seção 12) */
+p.fontes {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+p.fontes a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Nota de fontes */
+h2:last-of-type + p,
+h2:last-of-type ~ p,
+h2:last-of-type ~ ul {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5d4f3d;
+}
+
+h2:last-of-type ~ ul {
+  padding-left: 20px;
+}
+
+h2:last-of-type ~ ul li {
+  margin-bottom: 6px;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 17px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">
+sexta-feira, 4 de dezembro de 2026 · Edição nº 1
+</p>
+<h1 id="mutações">Mutações</h1>
+<p><em>Compreender o mundo em transformação</em></p>
+<p>Primeira edição da revista diária. Nesta estreia: o colapso da COP31,
+o novo Congresso brasileiro, a economia mundial entre inflação e IA, um
+documentário sobre verdade e encenação, o trabalho na era da IA — e
+ainda Celia Paul, o princípio da razão suficiente e duas críticas
+literárias.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="panorama-a-cop31-fracassa-e-o-multilateralismo-climático-entra-em-sua-hora-mais-sombria">1.
+Panorama — A COP31 fracassa e o multilateralismo climático entra em sua
+hora mais sombria</h2>
+<p>Ninguém esperava que a 31ª Conferência das Partes fosse
+transformadora — desde o início, todos a chamavam de uma COP de
+“implementação”. Mas os reunidos em Antália, na Turquia, esperavam ao
+menos manter o impulso da energia limpa e reafirmar o compromisso
+multilateral. Em vez disso, as negociações colapsaram depois de quase 50
+horas além do prazo — a prorrogação mais longa da história — e, pela
+primeira vez desde Copenhague, em 2009, uma COP naufragou por não
+aprovar sua decisão de cobertura. Mais de 90 países — entre eles as
+Ilhas Marshall, o Reino Unido e toda a União Europeia — rejeitaram o
+rascunho final, o “Pacto de Antália”, porque ele sequer mencionava os
+combustíveis fósseis e deixava em aberto o financiamento climático. “Não
+endossaremos um pacto de Antália ou uma decisão de cobertura que sequer
+menciona os combustíveis fósseis, que são o principal motor da mudança
+climática”, disse o ministro irlandês do clima, Darragh O’Brien, na
+plenária de encerramento.</p>
+<p>A reportagem identifica três bloqueios entrelaçados. Primeiro, os
+petroestados: Arábia Saudita, Rússia e outros produtores vetaram
+qualquer reafirmação do compromisso de “afastar-se dos combustíveis
+fósseis” assumido na COP28, e também a meta de gerar 35% da energia
+mundial a partir da eletricidade até 2035, embora mais de 130 países a
+apoiassem. Segundo, o financiamento: o Fundo de Adaptação arrecadou
+apenas US$ 50 milhões, um sexto de sua meta anual, e não se chegou a uma
+meta em dólares para triplicar o financiamento de adaptação até 2035.
+Terceiro, a condução: a presidência turco-australiana concentrou quase
+toda a energia na decisão de cobertura e chegou a Antália sem promessas
+próprias de financiamento.</p>
+<p>Há nuances: não houve colapso total — vários itens foram aprovados —
+e a rejeição pode ser lida como recusa do mínimo denominador comum. O
+pano de fundo é sombrio: o mundo está à beira de ultrapassar
+permanentemente 1,5 °C de aquecimento. Como observou Ali Mohamed,
+negociador-chefe do bloco africano, “a falta de consenso não pode ser
+dissociada da geopolítica mundial, em que nacionalismo e protecionismo
+parecem subverter o multilateralismo”. A próxima COP será em Adis Abeba,
+em 2027, com a tarefa de provar que a estrutura da ONU ainda
+funciona.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Joseph Winters e Jake Bittle, “How COP31 became
+climate diplomacy’s ‘darkest moment’”, <em>Grist</em>, 23 de novembro de
+2026. <a
+href="https://grist.org/cop31/how-cop31-became-climate-diplomacys-darkest-moment/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="política-o-congresso-que-lula-encontrará-em-2027-oposição-maior-centro-decisivo">2.
+Política — O Congresso que Lula encontrará em 2027: oposição maior,
+centro decisivo</h2>
+<p>O Congresso encerra 2026 com uma agenda concentrada e com incentivo
+para concluir matérias antes da mudança de composição parlamentar. No
+centro estão o Orçamento de 2027, a alíquota de referência da
+Contribuição sobre Bens e Serviços (CBS) — aproximadamente 11,3%,
+aprovada pelo TCU em 28 de outubro e a ser fixada pelo Senado até 15 de
+dezembro — e a Medida Provisória nº 1.394/2026, em vigor desde 25 de
+setembro, que proíbe a exploração, a oferta, a intermediação e a
+publicidade de apostas de quota fixa. O Orçamento de 2027 é
+especialmente importante porque sinalizará as prioridades fiscais do
+quarto mandato de Luiz Inácio Lula da Silva, reeleito em 25 de outubro,
+e o espaço para novas políticas públicas.</p>
+<p>A tese da análise do BMA é que a legislatura que toma posse em
+fevereiro de 2027 combinará continuidade institucional com maior
+fragmentação na construção de maiorias. O PL, já o maior partido nas
+duas Casas, ampliou sua vantagem: elegeu 121 dos 513 deputados — seguido
+pelo PT, com 70; União Brasil, com 46; PSD, com 43; e PP e Republicanos,
+com 41 cada — e passará a contar com 29 dos 81 senadores, contra 10 do
+PT e 8 do MDB. Mas não dispõe de maioria automática em nenhuma das
+Casas: precisará, por exemplo, de 41 votos no Senado para eleger o
+presidente da Casa. Os atuais presidentes, Hugo Motta (Republicanos/PB)
+e Davi Alcolumbre (União Brasil/AP), articulam suas reconduções,
+enquanto o PL sinaliza candidatura própria no Senado, com Rogério
+Marinho (PL/RN), indicação confirmada pelo senador Flávio Bolsonaro,
+candidato derrotado à Presidência. A distribuição das comissões
+permanentes poderá ser tão relevante quanto a eleição das Mesas, pois é
+nesses colegiados que projetos econômicos e regulatórios podem ser
+acelerados, modificados ou bloqueados.</p>
+<p>O cenário-base é o de negociação multipartidária, com maior
+dificuldade para mudanças constitucionais ou matérias altamente
+polarizadas, mas com espaço para acordos em temas econômicos,
+tributários, regulatórios, energéticos e de infraestrutura. Entre os
+temas que poderão ganhar relevância em 2027 estão a regulação da
+inteligência artificial e das plataformas digitais, as relações de
+trabalho mediadas por aplicativos, energia, minerais críticos e a
+reforma do Judiciário. O quadro se completa com a opinião pública:
+pesquisa AtlasIntel/Bloomberg divulgada em 2 de dezembro mostra Lula com
+48% de aprovação e 49,2% de desaprovação, e 67,8% consideram necessário
+e urgente um ajuste nas contas públicas. Corrupção (57,1%) e
+criminalidade (52,3%) lideram os maiores problemas do país — o que ajuda
+a entender por que a segurança pública, com Geraldo Alckmin indicado
+para o novo ministério da área a partir de 2027, ocupa o centro da
+agenda do próximo governo.</p>
+<p><strong>Limites:</strong> análise prospectiva de um escritório de
+advocacia, escrita para clientes e investidores. Os números eleitorais e
+as pesquisas são fatos verificáveis; as leituras sobre 2027 são
+interpretações, não certezas.</p>
+<p class="fontes">
+<strong>Fonte:</strong> equipe de Relações Governamentais do BMA
+Advogados, “Congresso Nacional: perspectivas para o encerramento de 2026
+e a nova legislatura”, <em>BMA Advogados</em>, 19 de novembro de 2026.
+<a
+href="https://www.bmalaw.com.br/conteudo/relacoes-governamentais/publicacoes/congresso-nacional-perspectivas-para-o-encerramento-de-2026-e-a-nova-legislatura">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="economia-crescimento-desigual-inflação-persistente-e-o-início-de-um-ajuste-de-contas-com-a-ia">3.
+Economia — Crescimento desigual, inflação persistente e o início de um
+ajuste de contas com a IA</h2>
+<p>A economia mundial chega ao fim de 2026 com um quadro que a Amundi,
+maior gestora de ativos da Europa, resume em três temas: crescimento
+desigual, inflação teimosa e o início de uma reavaliação da inteligência
+artificial. A tese é que a atividade deve permanecer “razoavelmente
+resiliente, embora com fragilidades”, e a inflação, pegajosa — o que
+manterá os mercados concentrados nas reações dos bancos centrais, nos
+retornos dos investimentos maciços em IA e na evolução dos lucros. Os
+números revisados contam a história da divergência: os Estados Unidos
+tiveram a projeção de crescimento em 2026 levemente elevada, para 2,4%;
+a zona do euro também foi revisada para cima, mas o agregado engana — a
+Alemanha cresce com exportações e estímulo fiscal em defesa e
+infraestrutura, enquanto a França desacelera. A China teve as projeções
+elevadas, refletindo a aceleração do investimento público, e a Índia
+mantém impulso positivo.</p>
+<p>O segundo eixo é a política monetária. A Amundi espera aperto
+sincronizado: o Federal Reserve deve elevar os juros duas vezes entre
+dezembro e o fim do primeiro semestre de 2027; o Banco Central Europeu,
+duas vezes entre dezembro e fevereiro; o Banco da Inglaterra, em
+dezembro e novamente no início do ano que vem; e o Banco do Japão, o
+mais agressivo dos grandes, três vezes entre dezembro e junho de 2027. A
+inflação deve permanecer acima das metas no curto prazo. Juros reais
+altos seguem sustentando o dólar, embora as pressões sobre as finanças
+públicas americanas desafiem cada vez mais o papel da moeda.</p>
+<p>O terceiro eixo é o “ajuste de contas” com a IA. As avaliações das
+empresas de tecnologia se corrigiram apesar de lucros fortes: a maioria
+das grandes empresas americanas do setor ficou com fluxo de caixa livre
+negativo no terceiro trimestre, pressionada pelos investimentos em
+centros de dados, e a rotação para fora do setor reflete dúvidas
+crescentes sobre a monetização desses gastos. A Amundi mantém-se
+construtiva com o tema, mas passa a expressá-lo por meio de empresas
+selecionadas na Europa e no Japão. Sobre o Brasil, a gestora é positiva,
+mas “um tanto cética quanto à nova liderança política, que não é
+conhecida pela retidão fiscal”. No plano doméstico, Luiz Carlos Trabuco
+foi oficializado ministro da Fazenda em 26 de novembro; o mercado
+recebeu bem o nome, mas o “efeito Trabuco” já perdia força uma semana
+depois. O Copom manteve a Selic em 13,75% ao ano em 4 de novembro, após
+cinco cortes.</p>
+<p><strong>Leitura crítica:</strong> visão de gestora de investimentos —
+as projeções são cenários, não fatos. Seu valor está na síntese de dados
+dispersos e na franqueza com que registra a correção do entusiasmo com a
+IA.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Amundi Investment Institute, “Global Investment
+Views — December 2026”, <em>Amundi Research Center</em>, 1º de dezembro
+de 2026. <a
+href="https://research-center.amundi.com/article/global-investment-views-december-2026">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="cultura-tudo-pode-ser-visto-quando-o-documentário-desiste-de-saber-a-verdade">4.
+Cultura — “Tudo Pode Ser Visto”: quando o documentário desiste de saber
+a verdade</h2>
+<p>Um dos marcos culturais de 2026 chegou aos cinemas brasileiros como
+uma obra-surpresa: <em>Tudo Pode Ser Visto</em>, de Nathan Fielder e
+Lance Oppenheim, acompanha os últimos 34 dias de liberdade de Elizabeth
+Holmes, fundadora da Theranos, condenada a 11 anos de prisão por fraudar
+investidores. O filme estreou sem anúncio prévio em Telluride e venceu o
+prêmio de melhor filme do Círculo de Críticos de Nova York em 2026. A
+crítica de Vinicius Oliveira, publicada após a exibição na 50ª Mostra de
+São Paulo, situa o filme na linhagem do docudrama que borra a fronteira
+entre documento e ficção — <em>Jogo de Cena</em> (2007), de Eduardo
+Coutinho, e <em>Close-Up</em>, de Abbas Kiarostami. A pergunta é a mesma
+nos três: como discernir o que é verdadeiro e o que é encenado, quando a
+encenação é parte da verdade?</p>
+<p>A tese da crítica é que os diretores fazem do filme menos uma
+investigação sobre a fraude da Theranos do que um estudo sobre a disputa
+de narrativas — uma espécie de pós-verdade em forma cinematográfica.
+Fielder insere-se na rotina da casa de Holmes e de seu companheiro,
+Billy Evans, e usa o desconforto para extrair sinceridade dos dois. O
+movimento mais surpreendente, segundo Oliveira, é que Holmes acaba
+eclipsada pelo próprio Evans, cujo lado manipulador e sorrateiro o
+documentário descortina. Quando Holmes é presa e some de cena, Fielder
+traz Amanda Seyfried — que a interpretou na série <em>The Dropout</em> —
+para reencenar eventos que as câmeras não registraram, e as camadas se
+sobrepõem até diluir os limites entre documentário e ficção.</p>
+<p>O veredito é enfático — nota máxima, 5/5. Mas o argumento mais
+interessante está na conclusão: se ao final parecemos saber menos sobre
+Holmes e Evans do que quando começamos, talvez seja esse o objetivo dos
+diretores — “brincar com as noções de verdade num mundo onde mais
+importa a narrativa”. A crítica do <em>Cinema com Rapadura</em>, de 30
+de novembro, chega à mesma conclusão pela montagem: a neutralidade do
+registro é uma ilusão. <strong>Limites:</strong> as duas críticas
+convergem no entusiasmo, o que recomenda cautela — e a recepção mais
+ampla do filme ainda está por vir.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Vinicius Oliveira, “Crítica | Tudo Pode Ser
+Visto embaralha verdade e ficção e já nasce clássico”, <em>Oxente
+Pipoca</em>, 31 de outubro de 2026. <a
+href="https://www.oxentepipoca.com.br/post/crítica-tudo-pode-ser-visto-mostra-de-sp-2026">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="sociedade-ciência-educação-e-tecnologia-quando-a-inteligência-vira-bem-de-capital">5.
+Sociedade, ciência, educação e tecnologia — Quando a inteligência vira
+bem de capital</h2>
+<p>A próxima grande onda de produtividade muda mais do que o custo de
+cada bem. Essa é a tese do ensaio de Kai Baumgartner: a inteligência
+artificial alcança atividades analíticas, linguísticas e cada vez mais
+autônomas, e a robótica traduz a inteligência digital em trabalho
+físico. Com isso, ela pressiona uma arquitetura social que trata o
+emprego remunerado, ao mesmo tempo, como fonte de renda, base
+tributária, marcador de status e fonte de propósito. A questão decisiva
+não é se haverá empregos, mas a velocidade relativa de dois movimentos:
+a queda da necessidade de trabalho humano e o surgimento de nova
+demanda, novas tarefas e preços mais baixos.</p>
+<p>Os dados dão concretude ao argumento. Em 2025, a Organização
+Internacional do Trabalho classificou cerca de um quarto dos
+trabalhadores do mundo como ocupando profissões com alguma exposição à
+IA generativa. Em agosto de 2026, Erik Brynjolfsson, Bharat Chandar e
+Ruyu Chen mostraram que o emprego de jovens de 22 a 25 anos em ocupações
+muito expostas à IA estava 19% abaixo do nível que resultaria de uma
+tendência paralela — e a diferença aparecia sobretudo na redução das
+contratações, não numa onda de demissões. Mas Baumgartner insiste na
+distinção entre adoção e produtividade: segundo a Bitkom, 57% das
+empresas alemãs usam IA, contra 20% em 2024 — e praticamente nenhuma diz
+explorar todo o seu potencial —, enquanto a Oxford Economics estima que
+a contribuição adicional da IA para a produtividade europeia desde 2023
+não passou de cerca de 0,1 ponto percentual ao ano.</p>
+<p>O centro do ensaio é um modelo com três cenários para o mercado de
+trabalho entre 2028 e 2035, apresentados como testes de estresse, não
+como previsões. No cenário A, de integração gradual, as horas de
+trabalho permanecem próximas da linha de base. No cenário B, de choque
+de substituição acelerado, elas caem para 62,5% do nível de referência
+em 2035. No cenário C, de abundância, produtividade e demanda crescem
+juntas, e o ganho se converte em parte em tempo livre — um “dividendo do
+tempo de trabalho” voluntário. A lição histórica é a de Schumpeter e das
+ferrovias do século XIX: a infraestrutura pode ser produtiva para a
+economia e ainda assim destruir o capital de seus primeiros
+investidores.</p>
+<p><strong>Limites:</strong> os cenários não carregam probabilidades, e
+tudo depende do intervalo entre a substituição e o surgimento de nova
+demanda — justamente a variável que ninguém sabe estimar.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Kai Baumgartner, “When Intelligence Becomes a
+Capital Good”, <em>Baumgartner Capital</em>, 8 de novembro de 2026,
+atualizado em 21 de novembro de 2026. <a
+href="https://baumgartner.capital/en/blog/2026-11-08/when-intelligence-becomes-a-capital-good/">Link</a>
+<em>(Ensaio longo, de cerca de 29 minutos de leitura; a síntese
+baseia-se nas seções 1 a 5.)</em>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="entrevista-celia-paul-o-autorretrato-como-forma-de-escuta">6.
+Entrevista — Celia Paul: o autorretrato como forma de escuta</h2>
+<p>A pintora britânica Celia Paul é a convidada do episódio mais recente
+de <em>Private Life</em>, o podcast da <em>New York Review of Books</em>
+apresentado pelo crítico Jarrett Earnest. O motivo é seu novo livro de
+memórias, <em>Objects of Desire: An Artist in Venice</em> [Objetos de
+desejo: uma artista em Veneza], publicado em novembro de 2026 pela New
+York Review Books — o terceiro livro da autora pela editora, depois de
+<em>Self Portrait</em> (2020) e <em>Letters to Gwen John</em> (2022).
+Paul estudou na Slade School of Fine Art entre 1976 e 1981 e construiu
+uma obra centrada no autorretrato, na figura feminina e na intimidade
+doméstica. Em 2026, a Gladstone Gallery apresentou a exposição
+<em>Innervisions</em>, e uma mostra intitulada <em>Celia Paul: Objects
+of Desire</em> está em cartaz na Victoria Miro, em Veneza — a cidade
+onde se passa o livro.</p>
+<p>A conversa percorre os temas que estruturam o memorial: o
+autorretrato como prática de atenção e de escuta de si mesma; o luto;
+sua relação com Lucien Freud, com quem teve um filho e cuja sombra
+biográfica acompanhou sua recepção crítica por décadas; e a pintura
+<em>La Tempesta</em>, de Giorgione, que ocupa lugar central no livro.
+Veneza, onde Paul fez a residência artística em que escreveu parte do
+memorial, é o cenário do livro.</p>
+<p>O interesse da entrevista está no que ela revela sobre a posição de
+Paul no mundo da arte. Pintora figurativa num momento dominado pela arte
+conceitual e pela instalação, mulher que foi longamente apresentada como
+“a modelo de Freud” antes de ser reconhecida como artista por direito
+próprio, ela transformou o autorretrato — gênero historicamente
+associado à vaidade — num instrumento de investigação: pintar-se é, para
+ela, uma forma de pensar, não de se exibir. O livro de memórias é a
+extensão em prosa de um método que ela pratica há quarenta anos diante
+do espelho — e a conversa interessa também como reflexão sobre a escrita
+de si: o que uma pintora pode dizer em palavras que não disse em
+tinta.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Celia Paul em conversa com Jarrett Earnest,
+“Celia Paul on Her Memoir, Life, and Art”, podcast <em>Private
+Life</em>, <em>The New York Review of Books</em>, 18 de novembro de
+2026. <a
+href="https://www.nybooks.com/online/2026/11/18/celia-paul-on-her-memoir-life-and-art/">Link</a>
+<em>(Conversa em áudio; a síntese baseia-se na descrição e no material
+publicado na página do episódio.)</em>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="ensaio-filosófico-o-princípio-da-razão-suficiente-tornaria-o-panpsiquismo-verdadeiro">7.
+Ensaio filosófico — O princípio da razão suficiente tornaria o
+panpsiquismo verdadeiro?</h2>
+<p>Por que há algo que é ser você? A pergunta — o “problema difícil” da
+consciência, na formulação de David Chalmers — é o ponto de partida do
+ensaio de Sam Kimpton-Nye, filósofo da Universidade de Southampton. Sua
+tese é uma investigação, não uma defesa: se levarmos a sério o princípio
+da razão suficiente (PRS), a ideia de que existe uma explicação
+satisfatória para tudo, seremos conduzidos, por três rotas distintas, ao
+panpsiquismo — a tese de que a consciência é uma propriedade fundamental
+da matéria. O PRS, formulado por Leibniz — “não podemos encontrar nenhum
+fato verdadeiro ou existente sem que haja uma razão suficiente para que
+seja assim e não de outro modo” — e por Spinoza, expressa, nas palavras
+de Michael Della Rocca, o desejo de “tornar o mundo e nosso lugar nele
+inteligíveis”.</p>
+<p>A primeira rota parte da lacuna explicativa: por mais completa que
+seja a descrição física de um ser consciente, ela deixa de fora como é
+sentir por dentro — Leibniz convidava a imaginar o cérebro ampliado ao
+tamanho de um moinho, e em nenhum ponto observaríamos a experiência
+consciente. Se a consciência fosse fundamental, o problema de explicar
+como ela surge não se colocaria. A segunda rota é a da filósofa
+norueguesa Hedda Hassel Mørch: a física descreve apenas disposições —
+como a matéria se comporta — e nunca o que as propriedades são
+intrinsecamente; a única natureza intrínseca que concebemos
+positivamente é a fenomenal, como a dor, que dispõe quem a sente a
+evitá-la. A terceira rota é a de Spinoza: o PRS exige uma explicação
+para a existência de substâncias distintas, e nenhuma satisfaz; logo, há
+uma única substância, ao mesmo tempo extensa e pensante.</p>
+<p>Kimpton-Nye, porém, é cético. O PRS parece implicar o necessitarismo
+— a tese de que tudo é necessário, o que ameaça o livre-arbítrio —, e os
+filósofos “humeanos”, como David Lewis e Bas van Fraassen, rejeitam as
+explicações últimas. O veredito final é uma frase que vale guardar: uma
+explicação de tudo é uma explicação de nada. Talvez devamos, como Camus
+diante de Sísifo, abraçar a contemplação — “a luta em si em direção às
+alturas basta para encher o coração de um homem. É preciso imaginar
+Sísifo feliz”. As teorias filosóficas são melhores pensadas como
+perspectivas sobre nossos mistérios do que como dissoluções deles — e
+nenhuma das três rotas prova o panpsiquismo.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Sam Kimpton-Nye, “Does the principle of
+sufficient reason make panpsychism true?”, <em>Aeon</em>, 12 de outubro
+de 2026. <a
+href="https://aeon.co/essays/does-the-principle-of-sufficient-reason-make-panpsychism-true/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="crítica-literária-ficção-o-dia-que-não-passa">8. Crítica
+literária — ficção: o dia que não passa</h2>
+<p>A resenha de Joanna Biggs na <em>London Review of Books</em> é
+dedicada a <em>On the Calculation of Volume</em> [Sobre o cálculo do
+volume], a septologia planejada da escritora dinamarquesa Solvej Balle
+(nascida em 1962, Prêmio de Literatura do Conselho Nórdico em 2022),
+cujos quatro primeiros livros saíram em inglês pela Faber entre 2025 e
+2026. A premissa é a do filme <em>Feitiço do Tempo</em>, levada ao
+romance filosófico sério, na linhagem de Proust e Joyce: Tara Selter, de
+29 anos, fica presa no dia 18 de novembro — o dia da morte de Proust.
+Nem tudo se repete: o que Tara come não reaparece no dia seguinte,
+enquanto a comida de Thomas é reposta.</p>
+<p>Para Biggs, a grandeza do livro está em mostrar que construímos nosso
+mundo para não pensar nas realidades escaldantes do tempo — e Tara não
+precisa “aprender uma lição”, como o herói de <em>Feitiço do Tempo</em>:
+o que está em jogo é a condição existencial que todos compartilhamos.
+“Sou um monstro”, pensa Tara. “Por quanto tempo meu pequeno mundo pode
+me suportar?” À medida que os livros avançam, o minimalismo inicial — um
+dia, uma personagem, uma casa — se expande: Tara encontra Henry Dale,
+também preso num 18 de novembro, e depois Olga Periti e Ralf Kern, que
+querem usar a repetição para evitar acidentes e reparar o que está
+quebrado. Em Bremen, forma-se uma comuna, e Biggs vê aí uma virada
+marxista, no sentido do <em>18 de Brumário</em>: de uma premissa
+farsesca, o romance chega a uma reorganização da sociedade em torno do
+cuidado e do reparo. “Somos hóspedes”, escreve Tara, “e o tempo é
+emprestado”. Para um romance de ideias, ser quase mais divertido de se
+pensar do que de se ler não é defeito nenhum.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Joanna Biggs, “Bleeding in the Dishes: Solvej
+Balle’s Time Loop”, <em>London Review of Books</em>, 19 de março de
+2026. <a
+href="https://www.lrb.co.uk/the-paper/v48/n05/joanna-biggs/bleeding-in-the-dishes">Link</a>
+<em>(Publicação por assinatura.)</em>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="crítica-literária-não-ficção-a-roma-dos-90">9. Crítica literária
+— não ficção: a Roma dos 90%</h2>
+<p>O Império Romano deixou sua marca no Ocidente como modelo de poder e
+governo — mas também como repertório de oposição, de Espártaco a
+Vercingetórix. É a partir dessa dupla herança que Emma Dench,
+historiadora de Harvard, resenha dois livros que tentam contar a
+história romana a partir de baixo: <em>Surviving Rome: The Economic
+Lives of the 90 Per Cent</em>, de Kim Bowes (Princeton, 512 pp., janeiro
+de 2026), e <em>Strike: Labour, Unions and Resistance in the Roman
+Empire</em>, de Sarah E. Bond (Yale, 272 pp., fevereiro de 2026). A tese
+comum aos dois livros é que a vida econômica dos trabalhadores romanos
+foi mais complexa e estratégica do que a historiografia tradicional
+admitiu — e que as fontes para contá-la existem, desde que se olhe para
+além da literatura escrita por homens da elite. Bowes evita os termos
+“classe trabalhadora” e “camponeses” e opta pelo deliberadamente
+anacrônico “os 90%”.</p>
+<p>O mérito da resenha está na reconstrução paciente das evidências:
+tábuas de Vindolanda, na Muralha de Adriano; papiros do Egito; grafites
+de Pompeia; restos humanos que revelam o consumo de peixe e carne — e o
+custo físico do trabalho manual em corpos inclusive infantis. Os romanos
+comuns registravam tudo e mantinham múltiplos empregos. Bond conta a
+história de Roma da Tábua das Doze Leis ao complô dos ourives contra
+Justiniano, pelos temas da organização coletiva, da resistência e da
+greve. As associações voluntárias — os <em>collegia</em> — tinham
+funcionários, sede e estatutos; em Pompeia havia 45 delas à época da
+erupção do Vesúvio.</p>
+<p>Dench registra o paradoxo central de <em>Strike</em>: seu escopo é
+tão amplo que ouvimos muito pouco os próprios membros desses grupos. É
+uma limitação das fontes, não apenas do livro — e é também o que torna a
+história de Bowes, ancorada em vinhetas concretas, a mais convincente
+das duas.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Emma Dench, “How to keep count: Power to the
+Plebs”, <em>London Review of Books</em>, 5 de novembro de 2026. <a
+href="https://www.lrb.co.uk/the-paper/v48/n20/emma-dench/how-to-keep-count">Link</a>
+<em>(Publicação por assinatura.)</em>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="leituras-recomendadas-e-ideia-do-dia">10. Leituras recomendadas
+e ideia do dia</h2>
+<h3 id="leituras-recomendadas">Leituras recomendadas</h3>
+<ul>
+<li><strong>Carbon Brief, “COP31: Key outcomes agreed at the UN climate
+talks in Antalya”</strong> (novembro de 2026). A análise mais completa
+dos resultados de Antália, item por item, dentro e fora das negociações
+formais. <a
+href="https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya">Link</a></li>
+<li><strong>Ani Dasgupta, “Hollow Outcome at COP31 a Failure of
+Political Leadership”</strong>, <em>World Resources Institute</em>, 22
+de novembro de 2026. O resultado vazio foi “um fracasso da liderança
+política, não do Acordo de Paris”, diz o presidente do WRI. <a
+href="https://www.wri.org/news/statement-hollow-outcome-cop31-failure-political-leadership">Link</a></li>
+<li><strong>AtlasIntel/Bloomberg, “Lula chega a dezembro com 48% de
+aprovação e 49,2% de desaprovação”</strong>, 2 de dezembro de 2026. Os
+dados completos da pesquisa citada na seção de Política. <a
+href="https://spedtax.com.br/2026/12/02/atlasintel-bloomberg-lula-chega-a-dezembro-com-48-de-aprovacao-e-492-de-desaprovacao/">Link</a></li>
+<li><strong>Cinema com Rapadura, “Crítica | Tudo Pode Ser Visto (2026):
+a verdade que cabe na imagem”</strong>, 30 de novembro de 2026. A
+segunda crítica brasileira do documentário, complementar à da seção de
+Cultura: o foco aqui é a montagem. <a
+href="https://cinemacomrapadura.com.br/criticas/631300/critica-tudo-pode-ser-visto-2026-a-verdade-que-cabe-na-imagem/">Link</a></li>
+<li><strong>ASA, “Dezembro: à espera da equipe econômica, o efeito
+Trabuco e 2027 à porta”</strong>, <em>LinkedIn</em>, dezembro de 2026. A
+leitura de mercado sobre a transição na Fazenda, a Selic em 13,75% e o
+Federal Reserve sob Kevin Warsh. <a
+href="https://pt.linkedin.com/pulse/dezembro-%C3%A0-espera-da-equipe-econ%C3%B4mica-o-efeito-trabuco-soqnf">Link</a></li>
+<li><strong>“Um ano após a COP30, a agenda climática de Belém segue em
+debate mundial”</strong>, <em>Pará Belém</em>, dezembro de 2026. O
+balanço de um ano do legado de Belém: o desmatamento amazônico no menor
+nível desde 1988 e os compromissos do Fundo Florestas Tropicais para
+Sempre. <a
+href="https://parabelem.com.br/um-ano-apos-cop30-agenda-climatica-belem/">Link</a></li>
+</ul>
+<h3 id="ideia-do-dia-o-princípio-da-razão-suficiente">Ideia do dia — O
+princípio da razão suficiente</h3>
+<p>O <strong>princípio da razão suficiente</strong> é a exigência de que
+tudo tenha uma explicação: para cada fato, há uma razão pela qual ele é
+assim e não de outro modo. Leibniz e Spinoza fizeram dele o fundamento
+da filosofia; os céticos modernos, o seu alvo. A utilidade do conceito,
+como mostra o ensaio de Kimpton-Nye nesta edição, está menos na resposta
+que ele dá do que na pergunta que ele impõe: quando nos recusamos a
+aceitar que algo “simplesmente é assim”, somos forçados a rever nossas
+premissas mais básicas. É um instrumento para detectar onde paramos de
+perguntar — e um lembrete de que toda explicação tem um preço.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p><em>Mutações — Compreender o mundo em transformação. Edição de
+sexta-feira, 4 de dezembro de 2026. Fontes verificadas e com links
+diretos ao longo do texto. As seções 1 a 5 e as leituras recomendadas
+usam material publicado nos últimos três anos; as seções 6 a 9, material
+de qualquer época, com a data original sempre identificada.</em></p>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutações — sábado, 5 de dezembro de 2026</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+html, body {
+  /* Sem rolagem horizontal: nada nesta página foi feito para ser mais largo
+     que a coluna, e um único trecho comprido sem quebra (ex.: um segmento
+     de URL com underlines) já criava uma margem ao puxar para o lado no
+     celular. `clip` não corta conteúdo, só impede o arraste lateral. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+  /* URLs longas quebram no meio da palavra quando precisam: sem isto, um
+     segmento sem oportunidade de quebra (ex.: o trecho com underlines da
+     URL do Eisenkot, 60 caracteres) estoura a coluna estreita do celular. */
+  overflow-wrap: break-word;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 17px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo discreto da seção: "Seção N · Nome fixo" */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
+   texto (a classe vem do pré-processamento; o seletor antigo `h2 + p`
+   não serve mais e ainda atingia o primeiro parágrafo das seções sem
+   fontes e a primeira leitura da seção 12) */
+p.fontes {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+p.fontes a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Nota de fontes */
+h2:last-of-type + p,
+h2:last-of-type ~ p,
+h2:last-of-type ~ ul {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5d4f3d;
+}
+
+h2:last-of-type ~ ul {
+  padding-left: 20px;
+}
+
+h2:last-of-type ~ ul li {
+  margin-bottom: 6px;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 17px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">
+sábado, 5 de dezembro de 2026 · Edição nº 2
+</p>
+<h1 id="mutações">Mutações</h1>
+<p><em>Compreender o mundo em transformação</em></p>
+<p>Segunda edição. Neste sábado: uma explosão no coração do programa
+nuclear russo, a força internacional a caminho de Gaza, a tragédia de
+Papua, o retorno de Edmundo González à Venezuela, o debate fiscal
+brasileiro, o centenário da morte de Monet, a pobreza recorde na França
+— e ainda Elena Ferrante, o livre-arbítrio e duas críticas
+literárias.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="panorama-sarov-gaza-e-papua-três-crises-num-mesmo-dia">1.
+Panorama — Sarov, Gaza e Papua: três crises num mesmo dia</h2>
+<p>A sexta-feira, 4 de dezembro, condensou três crises de naturezas
+distintas — um acidente no programa nuclear russo, um passo concreto
+rumo à estabilização de Gaza e a violência mais mortífera em anos na
+Papua indonésia.</p>
+<p>Em Sarov, cidade fechada a cerca de 400 quilômetros a leste de
+Moscou, cinco funcionários morreram na explosão de uma carga de pólvora
+numa oficina experimental de munições convencionais do Instituto de
+Pesquisa Científica de Física Experimental (VNIIEF), o principal
+laboratório de armas nucleares da Rússia, parte da estatal Rosatom. As
+autoridades afirmaram que não houve liberação de radiação nem ameaça ao
+público. Sarov, conhecida na era soviética como Arzamas-16, foi fundada
+em 1946–1947 para construir a primeira bomba atômica soviética, testada
+em 1949; por ela passaram Kurchatov, Khariton e Sakharov, o físico que
+se tornaria dissidente e Nobel da Paz. A versão oficial — detonação
+espontânea durante trabalhos programados — está sob investigação. O que
+se pode afirmar: o acidente ocorreu numa instalação de produção
+convencional, não no ciclo nuclear.</p>
+<p>Em Doha, Nickolay Mladenov, diretor-geral do Conselho da Paz que
+supervisiona o cessar-fogo em Gaza, disse à AP que a força internacional
+de estabilização poderá entrar no território em 30 a 60 dias. O general
+americano Jasper Jeffers, que comanda a força, afirmou na véspera que
+cerca de 500 soldados poderiam ser enviados em até 60 dias, começando
+por Rafah, no sul de Gaza, em área sob controle militar israelense.
+Israel aprovou nesta semana um envio-piloto limitado, e o treinamento de
+uma polícia palestina selecionada deve começar no Egito “muito em
+breve”. É o primeiro movimento concreto desde o cessar-fogo de outubro
+de 2025, mas seguem sem resposta as perguntas decisivas: como a força
+desarmará o Hamas, quem enviará tropas e quando começará a
+reconstrução.</p>
+<p>Na Indonésia, a polícia nacional informou que ao menos 62 pessoas
+morreram e 69 ficaram feridas em dias de distúrbios na Papua, com 39
+mortes só em Wamena e mais de 11 mil deslocados. A violência irrompeu
+após o aniversário de 1º de dezembro da declaração de independência
+papuana de 1961, alimentada por um incêndio criminoso num dormitório de
+estudantes papuanos em Kendari — que matou um estudante — e por um boato
+falso de que 18 estudantes teriam sido mortos. Os números são da
+polícia; não há contagem independente, e a origem do ataque segue sem
+identificação pública. É o episódio mais mortífero na região em anos: um
+boato, numa data carregada de simbolismo, transformou protesto em
+tragédia.</p>
+<p class="fontes">
+<strong>Fontes:</strong> Reuters, “Factbox — What is Russia’s Sarov
+nuclear arms research centre, where five staff were killed?”, 4 de
+dezembro de 2026. <a
+href="https://northlandnewsradio.com/2026/12/04/factbox-what-is-russias-sarov-nuclear-arms-research-centre-where-five-staff-were-killed/">Link</a>
+· LaPresse/AP, “Board of Peace: ‘International force in Gaza within
+30-60 days’”, 4 de dezembro de 2026. <a
+href="https://lapresse.us/world/2026/12/04/middle-east-board-of-peace-international-force-in-gaza-within-30-60-days/">Link</a>
+· Jawawa/CNBC Indonesia, “Update on Unrest in Papua: Police Say 62
+Civilians Have Died”, 4 de dezembro de 2026. <a
+href="https://jawawa.id/newsitem/update-on-unrest-in-papua-police-say-62-civilians-have-died-1796370713">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="política-o-retorno-de-edmundo-gonzález-e-o-teste-da-abertura-venezuelana">2.
+Política — O retorno de Edmundo González e o teste da abertura
+venezuelana</h2>
+<p>Edmundo González Urrutia, de 77 anos, aterrissou na noite de
+quinta-feira, 3 de dezembro, no aeroporto internacional de Maiquetía,
+num voo comercial procedente de Madri, depois de mais de dois anos de
+exílio na Espanha. Recebido por María Corina Machado e por centenas de
+simpatizantes, ele anunciou o retorno com uma frase curta em sua conta
+no X: “Finalmente, vuelvo a casa”. González deixou a Venezuela em
+setembro de 2024, após as eleições presidenciais contestadas daquele
+ano, nas quais a oposição publicou mais de 80% das atas que o apontavam
+como vencedor, com cerca de 70% dos votos, contra Nicolás Maduro. O
+cenário em que ele volta é outro: Maduro foi capturado pelos Estados
+Unidos em 3 de janeiro e permanece sob custódia americana; Machado, que
+retornou do exílio em 25 de outubro, circula pelo país; e o governo
+interino de Delcy Rodríguez permitiu o retorno de dezenas de exilados e
+anunciou indultos para este mês. Mas, como observa a Bloomberg Línea, as
+estruturas repressivas que levaram tantos dirigentes a abandonar o país
+continuam vigentes — e ativistas denunciaram bloqueios da Guarda
+Nacional no acesso ao aeroporto na noite da chegada.</p>
+<p>González definiu seu papel com cautela: “Sou o custódio de um mandato
+que pertence aos venezuelanos” e, nas circunstâncias atuais, sua
+responsabilidade é contribuir para que a Venezuela avance rumo a uma
+democracia “que se consolide e perdure com o tempo”. Ele reconheceu que
+a captura de Maduro “abriu uma nova etapa”, mas advertiu que resta um
+longo caminho até a democracia. Seu primeiro compromisso público está
+marcado para hoje, sábado, 5 de dezembro: a peregrinação ao Santuário
+Nacional da Virgem de Coromoto, em Guanare, no estado de Portuguesa, ao
+lado de Machado.</p>
+<p>A questão central não é o retorno em si, mas o que ele revela sobre a
+transição: um exilado que volta sem ser detido é um sinal de abertura;
+um exilado que volta e pode fazer política é outra coisa. González,
+diplomata de carreira que assumiu a candidatura em 2024 apenas porque
+Machado estava inabilitada, volta como símbolo de um mandato que nunca
+exerceu — e sua presença recoloca, sem resolvê-la, a pergunta sobre quem
+governa a Venezuela e com que mandato.</p>
+<p><strong>Limites:</strong> a reportagem registra os fatos da chegada e
+as declarações dos envolvidos; as intenções do governo interino e o
+alcance real da abertura são interpretações, não fatos
+estabelecidos.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Bloomberg Línea, “Edmundo González aterriza en
+Venezuela tras más de dos años de exilio en España”, 4 de dezembro de
+2026. <a
+href="https://www.bloomberglinea.com/latinoamerica/venezuela/edmundo-gonzalez-aterriza-en-venezuela-tras-mas-de-dos-anos-de-exilio-en-espana/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="economia-o-ajuste-fiscal-brasileiro-e-a-aritmética-impossível-dos-juros">3.
+Economia — O ajuste fiscal brasileiro e a aritmética impossível dos
+juros</h2>
+<p>O governo Lula finaliza seu segundo pacote fiscal do ano — o Plano
+Moretti 2, em PEC e projeto de lei — depois de o presidente vetar
+qualquer mudança no salário mínimo, na Previdência, no BPC e nos pisos
+de saúde e educação. É sobre esse impasse que escreve o economista José
+Luis Oreiro, da Universidade de Brasília, em ensaio publicado nesta
+sexta-feira. Sua tese: Lula acertou ao recusar o arrocho sobre os mais
+pobres, mas os paliativos do Planejamento não resolvem a dívida — só um
+tripé institucional novo o faria.</p>
+<p>Os números de Oreiro, quase todos oficiais, desmontam duas
+narrativas. Contra o alarmismo fiscalista: em doze meses até outubro, o
+déficit primário foi de apenas R$ 53,5 bilhões (0,40% do PIB), mas os
+juros nominais engoliram R$ 1,216 trilhão (9,03% do PIB), produzindo um
+déficit nominal de 9,43% do PIB; a dívida bruta chegou a R$ 11,3
+trilhões (83,7% do PIB). Contra a tese do descontrole: o núcleo das
+obrigatórias avança de 3,5% a 4,0% reais ao ano — o estrangulamento
+nasce de enclausurar esses gastos num teto de 2,5%, agora 2,0% em
+contingenciamento; sob o sub-teto, as discricionárias seriam comprimidas
+em até 78,7% em quatro anos.</p>
+<p>O Moretti 2, por cenários, renderia de R$ 25,5 bilhões (conservador)
+a R$ 79 bilhões (otimista), com R$ 50 bilhões no base — a taxação das
+big techs, de R$ 2,5 bilhões a R$ 9 bilhões; o corte de emendas, de R$ 5
+bilhões a R$ 15 bilhões. E o Planejamento prevê dividir o ganho ao meio
+— 50% para o primário, 50% para investimentos —, de modo que o efeito
+líquido no cenário base seria de apenas R$ 25 bilhões (0,17% do PIB de
+2027), “irrisório frente aos 9,03% do PIB pagos em juros”.</p>
+<p>A saída proposta é um tripé: substituir o arcabouço fiscal por uma
+meta de resultado primário estrutural, com convergência da dívida para
+60% do PIB em quinze anos; uma Reforma Monetária — desindexação,
+extinção das Letras Financeiras do Tesouro em dois anos e meta de
+inflação em 4,0% ao ano; e uma Regra de Ouro salarial, com o mínimo
+reajustado pela meta mais a produtividade e compensação se a inflação
+superar 5,5%. A aritmética é a parte mais forte do texto: com juro real
+de 9% e crescimento de 1%, seriam necessários 6,63% do PIB de superávit
+perpétuo só para estabilizar a dívida; com juro real de 4,5% e
+crescimento de 2,5%, bastam 1,63%.</p>
+<p>Oreiro escreve como polemista — chama de “farsa” o juro real de 9% —
+e suas propostas são controversas; o próprio texto reconhece o risco
+cambial de forçar os juros para baixo. Mas o diagnóstico central,
+ancorado em dados do Banco Central, do Tesouro e da IFI, é difícil de
+descartar: com juros reais perto de 9%, Selic em 13,75% e PIB em queda
+de 0,4% no trimestre, nenhum pacote de cortes bastará — e o ajuste
+recairá sempre sobre quem tem menos poder de resistir a ele.</p>
+<p class="fontes">
+<strong>Fonte:</strong> José Luis Oreiro, “Além do Plano Moretti 2: por
+que o ajuste fiscal trava sem uma reforma monetária e um novo
+arcabouço”, <em>Substack</em>, 4 de dezembro de 2026. <a
+href="https://joseluisoreiro.substack.com/p/alem-do-plano-moretti-2-por-que-o">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="cultura-cem-anos-sem-monet-as-ninfeias-ainda-desafiam-o-olhar">4.
+Cultura — Cem anos sem Monet: as Ninfeias ainda desafiam o olhar</h2>
+<p>Hoje, 5 de dezembro, faz cem anos que Claude Monet morreu em Giverny,
+aos 86 anos. Os museus de Paris celebram o centenário de um artista
+cujas últimas pinturas — feitas em meio a luto, guerra e visão em
+declínio — continuam a desafiar a maneira como as pessoas veem. A
+reportagem da Associated Press toma como centro as oito grandes
+composições das <em>Ninfeias</em> no Musée de l’Orangerie, onde a
+exposição “Monet, Painting Time”, com cerca de 40 obras, fica em cartaz
+até 25 de janeiro.</p>
+<p>De perto, as <em>Ninfeias</em> parecem um emaranhado de pinceladas;
+de longe, emergem água, flores e reflexos. Não há horizonte para ancorar
+o olhar. Cada tela tem cerca de dois metros de altura, e juntas
+transformam o laguinho do jardim de Giverny num mundo que parece se
+estender para além da tela. “Em última análise, essas duas salas da
+Orangerie representam o ápice da carreira de Monet”, diz Claire
+Bernardi, diretora do museu.</p>
+<p>A reportagem reconstrói o contexto em que as obras nasceram: Monet
+pintava nenúfares desde o final da década de 1890, mas foi em 1914, aos
+73 anos, com a Primeira Guerra Mundial começando, que ele embarcou nas
+<em>Grandes Décorations</em>. No dia seguinte ao armistício de 1918,
+ofereceu dois painéis à França — gesto que cresceu até se tornar o
+conjunto da Orangerie, instalado em 1927, meses depois de sua morte.
+Pelo caminho, houve luto: a mulher, Alice, morreu em 1911; o filho mais
+velho, Jean, em 1914; e a catarata turvava sua visão. “Monet não pintava
+mais o que via”, diz a historiadora da arte Marianne Mathieu. Em vez
+disso, criou “uma porta de entrada, através do laguinho de Giverny, para
+o espaço e o tempo”. Para Mathieu, as <em>Ninfeias</em> oferecem “uma
+nova definição do que é uma pintura: um mundo em si mesmo”.</p>
+<p>O crítico Philippe Piguet, bisneto de Alice Hoschedé-Monet, segunda
+mulher do pintor, brincava quando criança no jardim de Giverny. E um
+dado de mercado mede a permanência: em outubro, a tela tardia
+<em>Íris</em> foi vendida por 50 milhões de euros em Paris, recorde
+francês em leilão. Aos cem anos da morte, Monet é visto como precursor
+da arte abstrata — suas telas tardias já foram expostas ao lado de
+Pollock e Rothko. “É absolutamente notável perceber que uma pintura a
+óleo sobre tela é capaz de despertar em você uma emoção, uma pergunta ou
+uma descoberta todos os dias”, diz Mathieu. A responsabilidade de hoje,
+acrescenta ela, “é tentar entender o que há de maior que Monet dentro de
+Monet”.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Associated Press, “Monet died 100 years ago. His
+‘Water Lilies’ still challenge the eye”, 4 de dezembro de 2026. <a
+href="https://www.reflector.com/news/national/monet-died-100-years-ago-his-water-lilies-still-challenge-the-eye/article_ce367f85-c679-5f2b-8fbd-f7c143ee88d0.html">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="sociedade-ciência-educação-e-tecnologia-a-pobreza-francesa-no-maior-nível-em-vinte-anos">5.
+Sociedade, ciência, educação e tecnologia — A pobreza francesa no maior
+nível em vinte anos</h2>
+<p>Cerca de 5,6 milhões de pessoas vivem na pobreza na França
+metropolitana — 8,8% da população —, o nível mais alto em vinte anos na
+sétima maior economia do mundo. O dado é do quinto Relatório sobre a
+pobreza na França, do Observatoire des inégalités, instituição
+independente, publicado em 1º de dezembro, às vésperas da eleição
+presidencial francesa. Ser pobre é viver com menos de 1.114 euros por
+mês para uma pessoa sozinha, após as prestações sociais — metade do
+nível de vida mediano. Pelo critério do Insee, que usa 60% da mediana, o
+número sobe para 9,8 milhões de pessoas, ou 15,4% da população.</p>
+<p>É uma degradação estrutural: em vinte anos, o número de pobres
+aumentou em 1,7 milhão e a taxa passou de 6,8% para 8,8%, enquanto o
+nível de vida médio dos 10% mais pobres estagnou em termos reais. A
+pobreza também dura mais: quem permanece pobre por ao menos quatro anos
+seguidos passou de 4,3% em 2008–2011 para 7,2% em 2021–2024.</p>
+<p>Os mais expostos são os jovens e as famílias monoparentais: 13% das
+crianças e 12% dos adultos jovens são pobres, taxas quase três vezes
+maiores que as dos idosos; 20% das mães e crianças em famílias
+monoparentais vivem na pobreza. O trabalho não protege completamente: há
+1,3 milhão de trabalhadores pobres no país, e 24% dos desempregados são
+pobres. Imigrantes têm 2,6 vezes mais probabilidade de serem pobres que
+os nascidos na França; pessoas com deficiência, 1,6 vez mais. Treze por
+cento dos domicílios vivem em privação material. Cerca de 1 milhão de
+pessoas não tem domicílio próprio; 350 mil estão em centros de
+acolhimento e 17 mil passam cada semana na rua.</p>
+<p>Os territórios ultramarinos são os mais pobres: 36% em La Réunion,
+53% na Guiana e 77% em Mayotte (dados de 2017). O dado mais incômodo é
+político: a pobreza bateu recorde apesar da promessa de Emmanuel Macron,
+eleito em 2017, de combatê-la. A diretora de estudos do Observatório,
+Anne Brunner, sublinha que o aumento não pode ser atribuído apenas às
+últimas administrações — é um processo de duas décadas, que atravessa
+governos de cores distintas. Num ano eleitoral, o relatório é um
+espelho: a França que se orgulha de seu modelo social convive com 5,6
+milhões de pessoas abaixo de um patamar que ela mesma definiu como o
+mínimo.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Observatoire des inégalités, “Les chiffres-clés
+sur la pauvreté en France”, 1º de dezembro de 2026. <a
+href="https://www.inegalites.fr/Les-chiffres-cles-sur-la-pauvrete-en-France">Link</a>
+<em>(Em francês; tradução da revista.)</em>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="entrevista-elena-ferrante-a-verdade-literária-e-a-frantumaglia">6.
+Entrevista — Elena Ferrante: a verdade literária e a frantumaglia</h2>
+<p>A escritora italiana Elena Ferrante quase nunca dá entrevistas — e
+esta, conduzida por seus editores Sandro e Sandra Ferri e pela filha
+deles, Eva, em Nápoles e Roma, por ocasião da conclusão de <em>História
+da menina perdida</em> (2015), é a mais extensa que ela concedeu.</p>
+<p>Tudo começa, diz ela, com a <em>frantumaglia</em> — palavra que sua
+mãe usava para designar “fragmentos de memória” de origem incerta que
+tilintam na cabeça, nem sempre confortavelmente. Uma história nasce
+quando alguns desses fragmentos se soldam, mas o processo escapa a
+qualquer relato honesto: “é como com os sonhos. Mesmo enquanto você os
+conta, sabe que está traindo-os”. <em>Um amor incômodo</em> (1992), seu
+primeiro romance, levou anos de tentativas até que a escrita assumiu o
+tom certo — e Ferrante percebeu, já no primeiro parágrafo, que as
+palavras contavam uma história que ela nunca havia tentado: um amor
+íntimo e carnal pela mãe, misturado a uma repulsão igualmente
+carnal.</p>
+<p>O centro da entrevista é a definição de sinceridade na literatura.
+Para Ferrante, a sinceridade é “o tormento e, ao mesmo tempo, o motor de
+todo projeto literário” — mas não tem nada a ver com a veracidade
+biográfica. “Não basta dizer, como fazemos cada vez mais: esses eventos
+realmente aconteceram, é a minha vida real, os nomes são os
+verdadeiros.” Se a escrita for inadequada, ela pode falsificar as
+verdades biográficas mais honestas. A verdade literária “é inteiramente
+uma questão de formulação e é diretamente proporcional à energia que se
+consegue imprimir na frase”. E quando funciona, “não há estereótipo ou
+clichê da literatura popular que resista a ela”.</p>
+<p>Ferrante fala ainda da condição de escritora num mundo de modelos
+masculinos. Aos doze, treze anos, tinha certeza de que um bom livro
+precisava ter um homem como herói — e isso a deprimia. Aos quinze,
+escrevia sobre meninas corajosas em apuros, mas queria narrar como
+Defoe, Flaubert, Tolstói ou Dostoiévski, não como Madame de La Fayette,
+Jane Austen ou as Brontë. A fase durou até os vinte e poucos anos e
+“deixou efeitos profundos”. Sobre o anonimato, ela observa que a
+ausência do rosto do autor gera má vontade e fantasias — inclusive a
+atribuição de seus livros a autores diferentes — porque os críticos “não
+têm as ferramentas técnicas, ou, mais simplesmente, a verdadeira paixão
+e sensibilidade como leitores, para preencher esse espaço com as
+obras”.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Elena Ferrante em conversa com Sandro e Sandra
+Ferri e Eva Ferri, “Elena Ferrante, The Art of Fiction No. 228”, <em>The
+Paris Review</em>, 2015. <a
+href="https://www.theparisreview.org/interviews/6370/the-art-of-fiction-no-228-elena-ferrante">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="ensaio-filosófico-escolhemos-libet-o-veto-e-a-imagem-manifesta">7.
+Ensaio filosófico — Escolhemos? Libet, o veto e a imagem manifesta</h2>
+<p>Escolhemos o que compramos no supermercado — ou nosso cérebro já
+decidiu por nós antes que percebamos? É com essa pergunta cotidiana que
+a filósofa Marianne Janack, professora do Hamilton College, abre seu
+ensaio sobre o livre-arbítrio, centrado nos experimentos do
+neurocientista Benjamin Libet, realizados no início dos anos 1980. A
+questão é antiga; Janack mostra por que ela continua sem resposta — e
+por que a ausência de resposta é, ela mesma, instrutiva.</p>
+<p>Libet pedia a voluntários que flexionassem o pulso quando quisessem e
+registrassem o momento em que decidiam fazê-lo, enquanto eletrodos
+mediam o chamado potencial de prontidão — a atividade cerebral que
+precede o movimento voluntário. Em geral, o potencial de prontidão
+antecedia a vontade relatada de agir. Daí a conclusão de Libet: “o
+início do ato livremente voluntário parece começar no cérebro
+inconscientemente, bem antes de a pessoa saber conscientemente que quer
+agir!”. Se isso valesse sem exceções, o livre-arbítrio seria uma ilusão:
+a decisão seria tomada antes de sermos conscientes dela.</p>
+<p>Mas Libet, observa Janack, não tirou essa conclusão. Ele deixou
+aberta a possibilidade do veto consciente: a função consciente poderia
+“parar ou vetar o progresso final do processo volitivo, de modo que
+nenhuma ação muscular ocorresse” — e os participantes relatavam ter
+vetado ações. O livre-arbítrio seria, então, na fórmula célebre,
+<em>free won’t</em>: não a liberdade de iniciar, mas a de impedir. Libet
+preferia falar em “não-determinismo”, e insistia que a equação entre
+experiência subjetiva e atividade cerebral é uma <em>crença</em>
+especulativa, não uma proposição provada: depende de compromissos
+filosóficos que nenhum experimento pode, por si só, confirmar ou
+refutar.</p>
+<p>Janack não poupa Libet: há, em sua saída, algo de “falha de coragem”.
+Mas o movimento mais interessante do ensaio vem depois, quando ela liga
+Libet ao nosso viés mais comum: tendemos a achar que os estudos sobre
+irracionalidade se aplicam aos outros, não a nós. Essa irracionalidade é
+a fechadura pela qual se vislumbra o que a filosofia contribui para o
+conhecimento de nós mesmos.</p>
+<p>O argumento final recorre a Wilfrid Sellars: a imagem científica do
+ser humano não pode falsificar a imagem manifesta — aquela em que somos
+seres racionais, preocupados com a verdade — porque a própria imagem
+científica depende dela. Daí o paradoxo que fecha o ensaio: a busca por
+evidências de que somos máquinas precisa pressupor que somos tomadores
+racionais de decisões, que respondem a evidências e raciocínios. Somos
+máquinas — e, no entanto, não somos máquinas. A pergunta “escolhemos?”
+não se resolve com um experimento, porque a própria tentativa de
+respondê-la já nos coloca do lado de quem escolhe.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Marianne Janack, “Do We Choose?”, <em>3 Quarks
+Daily</em>, 7 de julho de 2026. <a
+href="https://3quarksdaily.com/3quarksdaily/2026/07/do-we-choose.html">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="crítica-literária-ficção-a-ponte-de-tóibín-entre-o-isolamento-e-o-mundo">8.
+Crítica literária — ficção: a ponte de Tóibín entre o isolamento e o
+mundo</h2>
+<p>Vinte anos depois de “A Long Winter”, Colm Tóibín volta a Miquel, o
+jovem dos altos Pireneus catalães cuja mãe saiu de casa e morreu numa
+tempestade de neve. <em>The Bridge</em> — novela curta publicada pela
+Picador no Reino Unido e, em 1º de dezembro, pela Scribner nos Estados
+Unidos — retoma a história um ano depois: Miquel vive com o pai, duro e
+inflexível, numa casa isolada, contrabandeando mercadorias para
+sobreviver. A resenha de Alexandra Harris no <em>Guardian</em> situa o
+livro como um estudo de perda, traição e sobrevivência que transcende
+seu cenário histórico.</p>
+<p>O centro emocional, para Harris, é a ternura grave que cresce entre
+Miquel e Manolo, o criado maltratado do pai: na fazenda solitária,
+qualquer calor afetivo é uma espécie de contrabando trazido pela noite,
+e o amor entre homens é duplamente ilícito. Tóibín dá a Miquel uma vida
+erótica variada — encontros na cidade, depois uma relação entre
+companheiros de cela —, mas é o amor perdido por Manolo que dá forma ao
+resto.</p>
+<p>A grande alteração é a ponte do título, que liga povoados isolados há
+séculos ao país além — cães dos dois lados do vale correm enlouquecidos
+por ela, frenéticos diante da possibilidade de novos parceiros. Para o
+pai, a ponte promete oportunidade; para Miquel, desastre e exposição a
+um mundo para o qual o pai não está preparado. A travessia, em vez de
+ampliar o terreno de sua exploração juvenil, lança-o no perigo e no
+confinamento: erros, traições, apetites proibidos e má sorte levam pai e
+filho a dois anos de prisão. “A ponte permanece na mente menos como uma
+história historicamente específica de desenvolvimento do século XX do
+que como um estudo atemporal de perda, traição e sobrevivência”, escreve
+Harris.</p>
+<p>Harris destaca ainda a relação de Tóibín com a Catalunha, de cinco
+décadas: seu primeiro romance se passava em Barcelona, ele passa parte
+de cada ano nas montanhas perto de Llavorsí, e responde à exatidão e à
+seriedade da escrita catalã — em Mercè Rodoreda, por exemplo. O livro
+funciona sozinho ou em par: ler “A Long Winter” depois de <em>The
+Bridge</em> seria tão absorvente quanto ler em ordem cronológica. O
+veredito: “uma obra curta memorável em que a prosa sem sentimentalismo
+de Tóibín combina perfeitamente com os mundos austeros de pessoas que
+suportam, cada uma à sua maneira, vidas reduzidas ao essencial”.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Alexandra Harris, “The Bridge by Colm Tóibín
+review – betrayal and survival in the High Pyrenees”, <em>The
+Guardian</em>, 2 de setembro de 2026. <a
+href="https://www.edgenews.net/8255">Link</a> <em>(Texto integral
+reproduzido pela EDGE news; resenha original do Guardian.)</em>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2
+id="crítica-literária-não-ficção-um-ano-com-gilbert-white-o-primeiro-grande-escritor-da-natureza">9.
+Crítica literária — não ficção: um ano com Gilbert White, o primeiro
+grande escritor da natureza</h2>
+<p>Charlie Lee, resenhista da <em>Harper’s</em>, confessa no início de
+sua coluna de dezembro um segredo: comprou dezenas de biografias
+literárias na vida e não terminou uma sequer. Foi com cautelosa
+esperança, então, que abriu <em>A Year with Gilbert White: The First
+Great Nature Writer</em>, de Jenny Uglow (Farrar, Straus and Giroux, US$
+36; no Reino Unido, Faber, 2025) — e encontrou uma exceção que confirma
+a regra: uma biografia que renuncia a ser biografia.</p>
+<p>Gilbert White (1720–1793) foi um clérigo e naturalista que viveu
+quase toda a vida em Selborne, aldeia de Hampshire, raramente se
+afastando mais que um dia de cavalgada. Sua reputação repousa num único
+livro, <em>The Natural History and Antiquities of Selborne</em> (1789),
+escrito em prosa íntima e coloquial, que já foi descrito como o quarto
+livro mais frequentemente publicado em língua inglesa. Em vez de narrar
+a vida inteira, Uglow segue o diário privado de White dia a dia ao longo
+de 1781 — “um ano típico” —, quando ele estava na metade da escrita do
+livro. O resultado é mais um retrato instantâneo que uma narrativa
+exaustiva.</p>
+<p>White chamava sua prática de “observar atentamente” (<em>watching
+narrowly</em>): registrava temperaturas diárias e os primeiros
+avistamentos de cada animal, em frases que parecem rubricas de palco —
+“A cobra aparece: o sapo surge. As rãs desovam.” Suas perguntas eram
+ingênuas e rigorosas: as corujas próximas sempre piam na mesma
+tonalidade? (Sim: “Todas piam em si bemol”.) Observando os andorinhões,
+descobriu que as aves acasalam em voo.</p>
+<p>Lee destaca o que Uglow ensina sobre atenção: White, como Thoreau, E.
+B. White ou Annie Dillard, tem a sabedoria de quem passou a vida
+atendendo ao minúsculo e ao mundano. <em>The Natural History</em> foi
+reivindicado pelos cientistas como prova do valor do trabalho de campo e
+pelos românticos como hino à intimidade com a natureza; soldados o
+carregaram nas trincheiras da Primeira Guerra Mundial. E há uma ironia:
+White nunca saiu da aldeia — “apenas dias tranquilos em seu jardim,
+ouvindo o canto dos pássaros, contando seus pepinos e cuidando de
+Timothy, a tartaruga” — e ainda assim produziu um livro que nunca saiu
+de catálogo. “Deveríamos nos entediar mais vezes”, conclui Lee; “talvez
+começássemos a notar as coisas”.</p>
+<p class="fontes">
+<strong>Fonte:</strong> Charlie Lee, “New Books”, <em>Harper’s
+Magazine</em>, dezembro de 2026. <a
+href="https://harpers.org/archive/2026/12/new-books-charlie-lee-reviews/">Link</a>
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="leituras-recomendadas-e-ideia-do-dia">10. Leituras recomendadas
+e ideia do dia</h2>
+<h3 id="leituras-recomendadas">Leituras recomendadas</h3>
+<ul>
+<li><strong>Jennifer Crittenden e Rachel Coleman, “31% of Americans are
+volunteering – marking a 24-year high”</strong>, <em>The
+Conversation</em>, 1º de dezembro de 2026. O voluntariado formal nos EUA
+chegou a 31% em 2025 — cerca de 84 milhões de pessoas —, o maior nível
+já registrado, segundo a AmeriCorps. <a
+href="https://umaine.edu/news/2026/12/31-of-americans-are-volunteering-marking-a-24-year-high/">Link</a></li>
+<li><strong>“Mexico’s Computer Exports Reach US$163.3 Billion”</strong>,
+<em>Mexico Now</em>, 1º de dezembro de 2026. As exportações mexicanas de
+informática cresceram 207% em nove meses e ultrapassaram as automotivas;
+o México passou Taiwan como maior fornecedor de servidores de IA aos
+EUA. <a
+href="https://mexico-now.com/mexicos-computer-exports-reach-us163-3-billion/">Link</a></li>
+<li><strong>Elizabeth Grenier (ed.), “How Monet invites us to slow down
+and enjoy the moment”</strong>, <em>Europes</em>, 3 de dezembro de 2026.
+O que a filosofia de Monet — pintar o mesmo motivo dezenas de vezes, em
+cada luz — ensina sobre atenção num mundo acelerado. <a
+href="https://www.europes.run/article/298134/how-monet-invites-us-to-slow-down-and-enjoy-the-moment">Link</a></li>
+<li><strong>InfoMoney, “Com vetos de Lula, novo pacote fiscal desagrada
+ao mercado antes de ser apresentado”</strong>, 4 de dezembro de 2026.
+Dólar a R$ 5,68, corte linear de 30% nas emendas e impacto estimado
+entre R$ 50 bilhões e R$ 80 bilhões. <a
+href="https://portaldasradios.com.br/noticias/com-vetos-de-lula-novo-pacote-fiscal-desagrada-ao-mercado-antes-de-ser-apresentado-1796387144448-726">Link</a></li>
+</ul>
+<h3 id="ideia-do-dia-o-free-wont">Ideia do dia — O <em>free
+won’t</em></h3>
+<p>O <strong>free won’t</strong> — o “livre não” — é a liberdade que
+resta quando aceitamos que o cérebro inicia nossas ações antes de termos
+consciência delas: não a liberdade de começar, mas a de
+<strong>vetar</strong>. A expressão é de Benjamin Libet, cujos
+experimentos dos anos 1980 mostraram que o potencial de prontidão
+cerebral antecede a vontade consciente de agir. Como mostra o ensaio de
+Marianne Janack nesta edição, Libet não concluiu que o livre-arbítrio é
+uma ilusão: ele apostou que interromper um impulso já em curso é tudo o
+que precisamos para preservar a liberdade que importa. O conceito serve
+sempre que um determinismo — neurológico, tecnológico ou social — parece
+fechar todas as portas: mesmo quando não escolhemos o impulso, ainda
+podemos escolher não obedecê-lo.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p><em>Mutações — Compreender o mundo em transformação. Edição de
+sábado, 5 de dezembro de 2026. Fontes verificadas e com links diretos ao
+longo do texto. As seções 1 a 5 e as leituras recomendadas usam material
+publicado nos últimos três anos; as seções 6 a 9, material de qualquer
+época, com a data original sempre identificada.</em></p>
+<p><em>Nota de fontes: todas as fontes foram lidas integralmente ou em
+sua parte substantiva, salvo indicação em contrário. A resenha de
+Alexandra Harris sobre</em> The Bridge <em>foi consultada em sua
+reprodução integral na EDGE news, com atribuição explícita ao</em>
+Guardian<em>. A reportagem da Associated Press sobre Monet foi
+consultada em sua reprodução sindicalizada no</em> reflector.com<em>. A
+matéria da Bloomberg Línea sobre a Venezuela não traz assinatura
+individual. Nenhum veículo, autor ou obra desta edição repete os da
+edição de 4 de dezembro de 2026.</em></p>
+</body>
+</html>
