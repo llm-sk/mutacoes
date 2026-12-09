@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutações — 9 de dezembro de 2026</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+html, body {
+  /* Sem rolagem horizontal: nada nesta página foi feito para ser mais largo
+     que a coluna, e um único trecho comprido sem quebra (ex.: um segmento
+     de URL com underlines) já criava uma margem ao puxar para o lado no
+     celular. `clip` não corta conteúdo, só impede o arraste lateral. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+  /* URLs longas quebram no meio da palavra quando precisam: sem isto, um
+     segmento sem oportunidade de quebra (ex.: o trecho com underlines da
+     URL do Eisenkot, 60 caracteres) estoura a coluna estreita do celular. */
+  overflow-wrap: break-word;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 17px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo da seção: o nome fixo, sem numeração */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
+   texto (a classe vem do pré-processamento; o seletor antigo `h2 + p`
+   não serve mais e ainda atingia o primeiro parágrafo das seções sem
+   fontes e a primeira leitura da seção 12) */
+p.fontes {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+p.fontes a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Acervo: links das edições anteriores, no fim da página */
+.acervo {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.acervo-titulo {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  color: #9e1b1b;
+}
+
+.acervo ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.acervo li {
+  margin: 4px 0;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 17px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">
+9 de dezembro de 2026 · Edição nº 6
+</p>
+<h1 id="mutações">Mutações</h1>
+<p><em>Compreender o mundo em transformação</em></p>
+<p>Nesta edição: em Israel, Eisenkot chega ao voto de confiança com o
+governo mais frágil da história do país, e na Venezuela o mandato de
+2024 volta sem poder; o pacote fiscal brasileiro avança na Câmara e o
+mercado testa se a âncora segura; a arquitetura responde à crise
+climática com fragilidade ou com inteligência; a França descobre que
+sabe medir a pobreza e não sabe reduzi-la; a grande ciência voltou em
+2026, com o Nobel dos neutrinos e a volta à Lua — e a conta, política e
+financeira, está em julgamento; Katie Kitamura fala da leitura como ato
+criativo; Lydia Davis aprende a morrer com Marco Aurélio; a evolução
+ensina que o natural não é bom por ser natural; dois romances fazem da
+família improvisada um refúgio contra a história; três livros mostram
+como as histórias sobrevivem aos fatos; e as grandes mostras de 2026
+mapeiam, sonham e resistem diante de um mundo em ruínas.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Panorama
+</p>
+<h2
+id="israel-às-vésperas-do-voto-a-ucrânia-sem-mesa-e-o-brasil-no-relógio-do-ajuste">Israel
+às vésperas do voto, a Ucrânia sem mesa e o Brasil no relógio do
+ajuste</h2>
+<p>Gadi Eisenkot comunicou ao presidente Isaac Herzog, em 6 de dezembro,
+que formou o 38º governo de Israel: 47 cadeiras em 120 — o menor governo
+minoritário da história do país. O voto de confiança precisa ocorrer até
+14 de dezembro e é esperado para a tarde de quinta-feira. Na
+terça-feira, o deputado Chili Tropper, do Yashar, renunciou ao mandato
+em vez de votar contra um governo dependente dos partidos árabes;
+Netanyahu convocou apoiadores para um protesto diante do Knesset na
+noite desta quarta-feira e prometeu liderar “uma oposição vigorosa”. A
+seção de Política desenvolve o tema.</p>
+<p>Na Ucrânia, o porta-voz do Kremlin, Dmitri Peskov, afirmou em 7 de
+dezembro que não há planos de nova rodada trilateral Rússia–Estados
+Unidos–Ucrânia antes do fim do ano, embora seja “prematuro” falar em
+impasse. A última rodada, em Abu Dhabi, em 10 e 11 de novembro, só
+produziu um acordo de troca de prisioneiros, que Kiev diz que deve se
+concluir até 14 de dezembro.</p>
+<p>No Brasil, a Câmara aprovou na noite de 8 de dezembro, por 318 a 153,
+a urgência do PL 6.155/2026, que cria a Cide-Digital de 5% sobre as big
+techs, eleva a CSLL dos bancos de 20% para 25% e inclui a renda rural na
+base do Imposto de Renda mínimo das altas rendas. O presidente Hugo
+Motta pretende votar o mérito nesta quarta-feira. No Senado, a PEC
+26/2026 prevê teto de crescimento real das despesas abaixo de 1,8%
+quando a dívida subir em relação ao PIB. No mesmo dia, o Copom anuncia
+sua última decisão sobre a Selic em 2026. A seção de Economia desenvolve
+o tema.</p>
+<p>Na Venezuela, Edmundo González Urrutia, de 77 anos, voltou ao país na
+noite de 3 de dezembro, após 27 meses de exílio na Espanha, recebido por
+María Corina Machado em Maiquetía. Ele se define como “custódio de um
+mandato que pertence aos venezuelanos”; a ordem de prisão contra ele não
+consta como revogada. Delcy Rodríguez segue chefiando o governo interino
+e não há data oficial para novas eleições presidenciais.</p>
+<p>Nos Estados Unidos, o Federal Reserve decide hoje, às 16h no horário
+de Fortaleza, sua última reunião de 2026. Uma alta de 0,25 ponto
+percentual, para 4,00%–4,25%, é dada como praticamente certa — cerca de
+95% de probabilidade nos futuros — e o que está em jogo é o que o Fed
+dirá sobre 2027.</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Eisenkot Forms Government and Sets Up Vote
+to Unseat Netanyahu</em>. <em>TML</em>, 8 dez. 2026. Disponível em: <a
+href="https://tml.news/stories/eisenkot-forms-government-sets-vote/"
+class="uri">https://tml.news/stories/eisenkot-forms-government-sets-vote/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Eisenkot Nears Confidence Vote as Netanyahu
+Calls Protest</em>. <em>The Globuzz</em>, 8 dez. 2026. Disponível em: <a
+href="https://theglobuzz.com/2026/12/08/netanyahu-knesset-protest-tropper-resigns-eisenkot-confidence-vote-december-2026/"
+class="uri">https://theglobuzz.com/2026/12/08/netanyahu-knesset-protest-tropper-resigns-eisenkot-confidence-vote-december-2026/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>No Russia-US-Ukraine talks planned before
+year-end, Kremlin says</em>. <em>Dimsum Daily</em>, 7 dez. 2026.
+Disponível em: <a
+href="https://www.dimsumdaily.hk/no-russia-us-ukraine-talks-planned-before-year-end-kremlin-says/"
+class="uri">https://www.dimsumdaily.hk/no-russia-us-ukraine-talks-planned-before-year-end-kremlin-says/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Pacote fiscal: Câmara aprova urgência para
+taxar big techs, bancos e altas rendas do agro</em>. <em>Gazeta
+Mercantil</em>, 8 dez. 2026. Disponível em: <a
+href="https://gazetamercantil.com/pacote-fiscal-camara-urgencia-taxacao-big-techs"
+class="uri">https://gazetamercantil.com/pacote-fiscal-camara-urgencia-taxacao-big-techs</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Edmundo González regresa a Venezuela tras 27
+meses de exilio</em>. <em>El Folio</em>, 3 dez. 2026. Disponível em: <a
+href="https://elfolio.es/edmundo-gonzalez-regresa-a-venezuela-tras-27-meses-de-exilio/"
+class="uri">https://elfolio.es/edmundo-gonzalez-regresa-a-venezuela-tras-27-meses-de-exilio/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>The Hike That Is Already Priced</em>.
+<em>Divrite</em>, 9 dez. 2026. Disponível em: <a
+href="https://divrite.ai/hot/daily/2026-12-09/"
+class="uri">https://divrite.ai/hot/daily/2026-12-09/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Política
+</p>
+<h2 id="quem-governa-quando-ninguém-venceu">Quem governa quando ninguém
+venceu?</h2>
+<p><img
+src="https://en.idi.org.il/media/33509/f261202ys221-eisenkot-for-voice-index-pic.jpg"
+alt="Gadi Eisenkot" /> <em>Gadi Eisenkot. Foto: Yonatan Sindel/Flash90.
+Fonte: <a href="https://en.idi.org.il/articles/67622">Israel Democracy
+Institute</a>.</em></p>
+<p>Há transições que não coroam um vencedor: elas administram um empate.
+Em Israel e na Venezuela, a legitimidade é reivindicada a partir de
+votos que não se converteram em poder — os assentos árabes que decidem o
+governo sem participar dele; o mandato de 2024 que González “custodia”
+sem exercer. A divergência é o terreno: em Israel, a disputa é
+aritmética parlamentar e identitária; na Venezuela, é institucional.</p>
+<p>A eleição israelense de 27 de outubro foi histórica não só por
+derrubar Netanyahu, mas pela mobilização recorde dos cidadãos palestinos
+de Israel, escreve Arie Perliger, em análise na <em>The
+Conversation</em>. O comparecimento foi de cerca de 77% — contra 53% em
+2022 — e as listas árabes conquistaram um recorde de 19 cadeiras (Ra’am
+8, Lista Conjunta 11). Quase todos os partidos judaicos, porém,
+recusam-se a tratá-los como parceiros: Eisenkot aceita os votos árabes,
+mas impõe condições que só o Ra’am cumpre, e o único árabe cotado para
+um cargo é um judeu — Yoav Segalovitz, número dois do Ra’am. Para
+Perliger, essa exclusão é o fato político central: um governo sustentado
+por votos que se recusa a reconhecer será rotulado de ilegítimo pelo
+Likud desde o primeiro dia.</p>
+<p>A pesquisa do Israel Democracy Institute, feita de 29 de novembro a 3
+de dezembro com 602 judeus e 151 árabes, confirma o diagnóstico e mede o
+abismo. Um governo Eisenkot com apoio dos partidos árabes foi a opção
+mais apoiada na amostra total — mas há um abismo entre os públicos:
+entre os árabes, maioria clara a favor; entre os judeus, essa opção fica
+em último lugar. 77% dos árabes estão satisfeitos com o resultado
+eleitoral, contra 27% dos judeus.</p>
+<p>O contraponto é explícito e partidário, e deve ser lido como tal.
+Douglas Altabef, presidente do conselho do Im Tirtzu, sustenta, no site
+da Zionist Organization of America, que um governo minoritário
+dependente dos partidos árabes daria a eles um “veto” sobre a política
+externa — sobretudo a guerra contra Hamas, Hezbollah, Houthis e Irã — e
+seria um “cavalo de Troia” para desmantelar o sionismo. Defende que a
+aceitação dos árabes exige reciprocidade: aceitar viver num Estado
+judeu. Não é análise factual: é um argumento normativo de direita
+sionista</p>
+<p>Na Venezuela, o retorno não resolve nada por si só — mas testa uma
+abertura. González, diplomata aposentado de 77 anos, foi o candidato da
+Plataforma Unitária em 2024 porque Machado estava inabilitada. O CNE
+proclamou Maduro vencedor com 51,2%; a oposição publicou atas de cerca
+de 81,7% das mesas indicando 67,1% para González contra 30,4% para
+Maduro. Ele fugiu em setembro de 2024 sob ordem de prisão e recebeu
+asilo na Espanha. Volta a um país transformado: Maduro foi capturado por
+forças dos Estados Unidos em 3 de janeiro de 2026; Delcy Rodríguez
+governa como presidenta encarregada; os Estados Unidos trabalham com
+ela, não com González ou Machado. A oposição pede eleições para julho de
+2027; não há data oficial.</p>
+<p>A justaposição responde à pergunta do tema. Em Israel, o problema é
+quem pode ser parceiro de governo — e a resposta, por enquanto, é que os
+votos árabes decidem sem participar. Na Venezuela, o problema é o que
+fazer com um mandato congelado desde 2024 diante de um governo interino
+chavista.</p>
+<p class="fontes">
+<strong>Fonte:</strong> PERLIGER, Arie. <em>Israel looks set for a new
+prime minister — but the big election story is still the sidelining of
+Arabs</em>. <em>The Conversation</em>, dez. 2026. Disponível em: <a
+href="https://famagusta-gazette.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs/"
+class="uri">https://famagusta-gazette.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Plurality of Israelis Prefer an
+Eisenkot-Headed Government With Support of Arab Parties Over Alternative
+Options</em>. <em>Israel Democracy Institute</em>, dez. 2026. Disponível
+em: <a href="https://en.idi.org.il/articles/67622"
+class="uri">https://en.idi.org.il/articles/67622</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> ALTABEF, Douglas. <em>A Government Without Arab
+Parties: It’s Not Racism, It’s Zionist Self-Preservation</em>.
+<em>Zionist Organization of America</em>, 2 dez. 2026. Disponível em: <a
+href="https://zoa.org/2026/12/10456416-altabef/"
+class="uri">https://zoa.org/2026/12/10456416-altabef/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Edmundo González regresa a Venezuela tras 27
+meses de exilio</em>. <em>El Folio</em>, 3 dez. 2026. Disponível em: <a
+href="https://elfolio.es/edmundo-gonzalez-regresa-a-venezuela-tras-27-meses-de-exilio/"
+class="uri">https://elfolio.es/edmundo-gonzalez-regresa-a-venezuela-tras-27-meses-de-exilio/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Economia
+</p>
+<h2 id="o-preço-da-credibilidade">O preço da credibilidade</h2>
+<p>O Brasil busca uma âncora fiscal, o Fed sustenta uma âncora de
+inflação, e os mercados testam se as âncoras seguram. Âncora não é
+promessa, é credibilidade. A divergência está em saber se o pacote
+brasileiro cria uma âncora de verdade ou apenas a sua aparência.</p>
+<p>A tramitação é rápida. A Câmara aprovou na noite de 8 de dezembro,
+por 318 a 153, a urgência do PL 6.155/2026, e o mérito deve ser votado
+nesta quarta-feira O projeto reúne três medidas: a Cide-Digital, de 5%
+sobre as receitas brutas no Brasil das grandes plataformas digitais; a
+elevação da CSLL dos bancos de 20% para 25%; e a inclusão dos
+rendimentos da atividade rural na base do Imposto de Renda mínimo das
+pessoas físicas com renda anual acima de R$ 600 mil. A equipe econômica
+estima R$ 18 bilhões adicionais em 2027 só com o PL, num pacote de
+impacto potencial de cerca de R$ 100 bilhões no próximo exercício. No
+Senado, a PEC 26/2026, do senador Jaques Wagner, prevê limitar o
+crescimento real das despesas a menos de 1,8% ao ano quando a dívida
+subir em relação ao PIB, com cortes de 30% nas emendas parlamentares e
+nos fundos partidário e eleitoral Urgência não é aprovação, alerta a
+<em>Gazeta Mercantil</em>: parte dos recursos vai para um fundo de
+investimentos, e arrecadação e economia projetadas não equivalem a
+melhora igual no resultado primário.</p>
+<p>Os economistas ouvidos pela <em>Folha de S.Paulo</em> concordam na
+direção e divergem no alcance. O consenso: o pacote vai no sentido certo
+— o teto de 1,8% é o principal avanço —, mas é insuficiente para
+estabilizar a dívida. Sérgio Vale (MB Associados) diz que seria preciso
+um superávit primário próximo de 3% do PIB, enquanto as medidas somam
+0,5 a 0,6 ponto percentual, e questiona se o teto de 1,8% vale para a
+Previdência. Pedro Paulo Zahluth Bastos (IE/Unicamp) aprova a tributação
+de bancos, big techs e alta renda rural e a preservação do salário
+mínimo e dos pisos, mas alerta que um ajuste próximo de 1% do PIB pode
+agravar a desaceleração de 2027. Todos concordam num ponto: o risco é a
+“desidratação” da PEC no Congresso.</p>
+<p>A terceira fonte desloca o eixo. A análise da <em>Talay Insight</em>
+parte de um fato incômodo: apesar da perda de 6 mil empregos nos Estados
+Unidos em novembro, a probabilidade de alta do Fed em 9 de dezembro
+ficou acima de 94%. A tese é que a restrição não está no Fed, e sim na
+incapacidade dos outros bancos centrais de acompanhá-lo — o franco suíço
+perdeu mais de 2% na semana; o peso mexicano atingiu a mínima em 20
+meses; o real caiu 3,5% na semana e fechou a R$ 5,708, apesar da Selic
+de 13,75% — um diferencial de cerca de 1.000 pontos-base sobre o Fed —,
+porque “o colchão não funciona sem credibilidade fiscal” (dívida bruta
+de 83,7% do PIB em outubro).</p>
+<p>Juízo editorial: o pacote é um avanço de método — pela primeira vez,
+a despesa passa a ter um freio automático ligado à dívida — e uma
+frustração de alcance, porque o freio não toca naquilo que mais pesa:
+Previdência, salário mínimo, pisos constitucionais. Juro alto sem âncora
+fiscal não segura o real.</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Pacote fiscal: Câmara aprova urgência para
+taxar big techs, bancos e altas rendas do agro</em>. <em>Gazeta
+Mercantil</em>, 8 dez. 2026. Disponível em: <a
+href="https://gazetamercantil.com/pacote-fiscal-camara-urgencia-taxacao-big-techs"
+class="uri">https://gazetamercantil.com/pacote-fiscal-camara-urgencia-taxacao-big-techs</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Pacote sinaliza ajuste, mas não corrige
+desequilíbrio das contas</em>. <em>Folha de S.Paulo</em>, 8 dez. 2026.
+Disponível em: <a
+href="https://www.sindiposto.com.br/ver-noticia/id/9689"
+class="uri">https://www.sindiposto.com.br/ver-noticia/id/9689</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Currencies that cannot follow the Fed are
+paying for its hike</em>. <em>Talay Insight</em>, 6 dez. 2026.
+Disponível em: <a
+href="https://www.talayinsight.com/en/rapor/fed-artiriminin-faturasini-faizi-izleyemeyen-paralar-oduyor/"
+class="uri">https://www.talayinsight.com/en/rapor/fed-artiriminin-faturasini-faizi-izleyemeyen-paralar-oduyor/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Cultura
+</p>
+<h2
+id="fragilidade-ou-inteligência-o-que-a-arquitetura-pode-fazer-diante-da-crise-climática">Fragilidade
+ou inteligência: o que a arquitetura pode fazer diante da crise
+climática?</h2>
+<p>O Prêmio Pritzker 2026 e a Bienal de Arquitetura de Veneza respondem
+à mesma pressão — a arquitetura precisa adaptar-se a um mundo em crise
+climática e incerteza — e ambos valorizam materiais locais, reuso,
+reparo e a experiência humana do espaço, rejeitando o monumento
+espetacular como padrão. A divergência é o método: Radić responde com
+subtração — escala pequena, fragilidade, silêncio, inteligência
+material, o edifício como hóspede e não como dono do lugar; a Bienal de
+Carlo Ratti responde com adição — dados, robôs, inteligência artificial,
+750 autores, um aparato tecno-ecológico otimista.</p>
+<p>O arquiteto chileno Smiljan Radić Clarke, de 60 anos, foi anunciado
+em 12 de março de 2026 como o 55º laureado do Pritzker, prêmio de 100
+mil dólares e medalha de bronze — o segundo chileno laureado, depois de
+Alejandro Aravena (2016). O júri elogiou uma prática que expande a
+disciplina pela experimentação material, pela percepção espacial e pela
+atenção às dimensões emocionais do espaço, e afirmou que Radić
+“privilegia a fragilidade frente a qualquer pretensão infundada de
+certeza” e que seus edifícios “não falam em nome das pessoas, mas
+permitem que as pessoas encontrem a própria voz através deles”. Entre as
+obras: o Pabellón de la Serpentine Gallery de 2014, o Teatro Regional
+del Biobío em Concepción, o Restaurante Mestizo em Santiago e a
+ampliação do Museo Chileno de Arte Precolombino. Nascido em Santiago em
+1965, filho de pai croata e mãe britânica, Radić fundou o escritório em
+1995 e, em 2017, a Fundación de Arquitectura Frágil. E ele mesmo resume
+a poética: a arquitetura se situa entre formas grandes, massivas e
+duradouras e construções menores e frágeis, “fugazes como a vida de uma
+mosca”.</p>
+<p><img
+src="https://blog.fundacionlaboral.org/wp-content/uploads/2026/03/TRBB_07.jpg"
+alt="Teatro Regional del Biobío, em Concepción (Chile), de Smiljan Radić" />
+<em>Teatro Regional del Biobío, em Concepción (Chile), de Smiljan Radić.
+Fonte: <a
+href="https://blog.fundacionlaboral.org/innovacion/smiljan-radic-clarke-el-arquitecto-de-la-fragilidad-recibe-el-premio-pritzker-2026/">Fundación
+Laboral de la Construcción</a>.</em></p>
+<p>A 19ª Mostra Internacional de Arquitetura de Veneza, <em>Intelligens.
+Natural. Artificial. Collective.</em>, com curadoria de Carlo Ratti (10
+de maio a 23 de novembro de 2025), reuniu 750 projetistas e cerca de 300
+projetos selecionados por chamada aberta, todos instalados na Corderie —
+o pavilhão central dos Giardini estava fechado para reforma. Ratti
+atribui à arquitetura um papel central na adaptação à crise climática,
+“com otimismo”. A crítica da revista belga <em>A+</em> é que a mensagem
+se perde num emaranhado de dados excessivos, repetições e truques —
+truques, textos difíceis de ler e resumos gerados por IA, curtos demais
+para significar algo. Os melhores momentos estão onde colaboração,
+pessoas e processos entram em foco, sobretudo nos pavilhões nacionais:
+Kosovo, Bélgica, Espanha, Ucrânia e Líbano — neste último, um dos
+curadores foi morto por um drone israelense uma semana antes da
+abertura. O Pavilhão do Bahrein ganhou o Leão de Ouro. Os conflitos
+geopolíticos são tratados só esporadicamente, e os slogans (“não basta
+falar, é preciso agir”) soam ocos.</p>
+<p>A divergência entre as duas leituras é, ela mesma, o tema da seção.
+Radić constrói pouco, devagar, com o que o lugar oferece, e deixa o
+edifício quase desaparecer; Ratti reúne 750 vozes e um aparato
+tecnológico para dizer que a arquitetura pode salvar o clima. A pergunta
+que fica é a da <em>Fundación Laboral</em>: o que significa construir
+bem quando os melhores edifícios são os que parecem não querer
+impor-se?</p>
+<p class="fontes">
+<strong>Fonte:</strong> BARATTO, Romullo. <em>Smiljan Radić Clarke
+recibe el Premio Pritzker 2026, el artista de la arquitectura de lo no
+dicho</em>. <em>ArchDaily en Español</em>, 12 mar. 2026. Disponível em:
+<a
+href="https://www.archdaily.cl/cl/1039577/smiljan-radic-clarke-recibe-el-premio-pritzker-2026-el-artista-de-la-arquitectura-tacita"
+class="uri">https://www.archdaily.cl/cl/1039577/smiljan-radic-clarke-recibe-el-premio-pritzker-2026-el-artista-de-la-arquitectura-tacita</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Can’t see the wood for the trees</em>.
+<em>A+ Architecture in Belgium</em>, 21 maio 2025. Disponível em: <a
+href="https://a-plus.be/en/door-het-bos-de-bomen-impressies-van-de-19de-biennale-architettura/"
+class="uri">https://a-plus.be/en/door-het-bos-de-bomen-impressies-van-de-19de-biennale-architettura/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Smiljan Radić Clarke, “el arquitecto de la
+fragilidad”, recibe el Premio Pritzker 2026</em>. <em>Fundación Laboral
+de la Construcción</em>, 2026. Disponível em: <a
+href="https://blog.fundacionlaboral.org/innovacion/smiljan-radic-clarke-el-arquitecto-de-la-fragilidad-recibe-el-premio-pritzker-2026/"
+class="uri">https://blog.fundacionlaboral.org/innovacion/smiljan-radic-clarke-el-arquitecto-de-la-fragilidad-recibe-el-premio-pritzker-2026/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Sociedade e Cotidiano
+</p>
+<h2 id="a-pobreza-como-escolha-política">A pobreza como escolha
+política</h2>
+<p>A França sabe medir a pobreza e sabe o que a produz. A pergunta que o
+novo relatório do Observatoire des inégalités e o relatório da comissão
+parlamentar de inquérito deixam é por que, sabendo, ela não a reduz. A
+tese desta seção é a dos dois documentos: a pobreza francesa não é
+fatalidade econômica — é o resultado acumulado de escolhas orçamentárias
+e políticas.</p>
+<p>O 5º Relatório sobre a pobreza na França 2026–2027, do Observatoire
+des inégalités, publicado em 1º de dezembro, conta 5,6 milhões de pobres
+na França metropolitana em 2024 — 8,8% da população, pelo limiar de 50%
+da mediana: € 1.114 por mês para uma pessoa só. É o nível mais alto
+desde 1996 e 1,7 milhão a mais em vinte anos. Pelo limiar europeu do
+Insee (60%), são 9,8 milhões (15,4%). O dado mais preocupante é a
+duração: a parcela da população pobre por pelo menos quatro anos
+seguidos passou de 4,3% (2008–2011) para 7,2% (2021–2024), e o nível de
+vida dos 10% mais pobres estagnou em euros constantes por vinte anos. O
+emprego não basta: 6,9% dos assalariados e 18,4% dos independentes vivem
+abaixo do limiar; desempregados, 36,1%.</p>
+<p>O diretor do Observatoire, Louis Maurin, sustenta que nenhum governo
+desde o fim dos anos 1980 fez da erradicação da pobreza uma prioridade
+estruturante. Reconhece revalorizações de alguns mínimos sociais, mas o
+juízo é severo: a redistribuição funciona, mas ao contrário — as
+economias nas prestações dos mais modestos financiam parte das reduções
+de impostos dos mais ricos. A proteção social francesa reduz fortemente
+a pobreza: antes das prestações, o Insee estima 22,3% de pobres; depois
+da redistribuição, 15,4%. A eficácia é real.</p>
+<p><img
+src="https://terre-promise.notre-regard.com/wp-content/uploads/2026/12/pauvrete-en-france-le-rapport-qui-met-les-choix-politiques-face-a-leurs-consequences-terre-promise-678x381.jpg"
+alt="Pobreza na França" /> <em>Pobreza na França. Fonte: <a
+href="https://terre-promise.notre-regard.com/2026/12/02/pauvrete-en-france-le-rapport-qui-met-les-choix-politiques-face-a-leurs-consequences/">Terre
+Promise</a>.</em></p>
+<p>A comissão de inquérito da Assembleia Nacional sobre as causas e
+consequências do aumento da pobreza, cujo relator é o deputado
+socialista Gérard Leseul, apresentou em 2 de dezembro um relatório com
+88 recomendações. O texto abre com o dado de 15,4% de pobres — o mais
+alto em 30 anos. Destaques: elevar o Smic a € 1.700 líquidos mensais
+(contra € 1.501,94 previstos em 1º de dezembro); tornar a CSG
+progressiva (para quem ganha até € 2.700 por mês; no Smic, a alíquota
+cairia de 9,2% para 0,85%, ganho de € 125 por mês); e uma lei de
+programação plurianual com meta quantificada de redução da pobreza. O
+relatório critica as reformas da era Macron (condicionalidade do RSA,
+seguro-desemprego) e aponta os idosos como ângulo morto: falta de
+indicadores específicos e carreiras descontínuas que penalizam sobretudo
+as mulheres. O contraponto, registrado no próprio artigo: segundo o
+Executivo, o Smic a € 1.700 destruiria 230 mil empregos.</p>
+<p>A justaposição ensina o que cada documento esconde do outro. O
+Observatoire mostra que a pobreza deixou de ser um acidente e virou um
+estado — duradouro, herdado, medido com precisão. A pergunta que fica
+não é técnica: se a França sabe medir a pobreza, sabe o que a produz e
+tem propostas para reduzi-la, o que falta — dinheiro, vontade ou a
+decisão de dizer que a pobreza é, de fato, uma prioridade?</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Pauvreté en France : le rapport qui met les
+choix politiques face à leurs conséquences</em>. <em>Terre Promise</em>,
+2 dez. 2026. Disponível em: <a
+href="https://terre-promise.notre-regard.com/2026/12/02/pauvrete-en-france-le-rapport-qui-met-les-choix-politiques-face-a-leurs-consequences/"
+class="uri">https://terre-promise.notre-regard.com/2026/12/02/pauvrete-en-france-le-rapport-qui-met-les-choix-politiques-face-a-leurs-consequences/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Pauvreté record : le Smic à 1 700 euros
+préconisé par Leseul</em>. <em>Mauritius Daily Chronicle</em>, 1 dez.
+2026. Disponível em: <a
+href="http://mauritiusdailychronicle.com/2026/12/01/pauvrete-record-le-smic-a-1-700-euros-preconise-par-leseul/"
+class="uri">http://mauritiusdailychronicle.com/2026/12/01/pauvrete-record-le-smic-a-1-700-euros-preconise-par-leseul/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Ciência e tecnologia
+</p>
+<h2 id="a-grande-ciência-voltou-e-o-custo-dela-está-em-julgamento">A
+grande ciência voltou — e o custo dela está em julgamento</h2>
+<p>A grande ciência voltou em 2026 — e o seu custo, político e
+financeiro, é o que está em julgamento. O Nobel de Física e o primeiro
+voo tripulado além da órbita baixa desde 1972 entregaram em 2026 seus
+resultados mais visíveis. O IceCube é ciência de descoberta,
+comparativamente barata, e está em expansão; a Artemis é um programa de
+engenharia e política, enormemente caro, que está sendo reestruturado
+enquanto voa.</p>
+<p>O Nobel de Física 2026 foi para Francis Halzen “por contribuições
+decisivas ao Observatório de Neutrinos IceCube e à descoberta de
+neutrinos de alta energia de origem astrofísica”. O neutrino foi
+proposto por Wolfgang Pauli em 1930 e descoberto em 1956; os primeiros
+neutrinos de fora do Sistema Solar foram detectados em 1987, da
+supernova SN 1987A. Como quase não interagem com a matéria nem são
+desviados por campos, os neutrinos apontam diretamente para suas fontes.
+Halzen propôs detectar a luz Cherenkov no gelo; o IceCube, em operação
+desde 2011, com 5.160 fotomultiplicadores num quilômetro cúbico de gelo,
+detectou os dois primeiros eventos de energia na faixa de 10¹⁵ eV,
+apelidados “Ernie” e “Bert”. Nenhuma fonte pontual dominante foi
+identificada até agora. A perspectiva é o IceCube-Gen2, com volume oito
+vezes maior. O editorial observa que há uma colaboração inteira por trás
+do laureado — mais de 450 membros em 14 países — e os estatutos do Nobel
+limitam o prêmio a três pessoas.</p>
+<p><img
+src="https://media.springernature.com/w300/springer-static/image/art%3A10.1038%2Fs41567-026-03543-6/MediaObjects/41567_2026_3543_Figa_HTML.png"
+alt="O Observatório de Neutrinos IceCube, na Antártida, sob um halo solar duplo" />
+<em>O Observatório de Neutrinos IceCube, na Antártida, sob um halo solar
+duplo. Foto: Kurt Studt, IceCube/NSF. Fonte: <a
+href="https://www.nature.com/articles/s41567-026-03543-6">Nature
+Physics</a>.</em></p>
+<p>A cápsula Orion, <em>Integrity</em>, amerissou no Pacífico, na costa
+de San Diego, às 20h07 (horário do leste) de 10 de abril de 2026,
+encerrando a missão de nove dias — o retorno da NASA à exploração lunar
+tripulada. Tripulação: Reid Wiseman, Victor Glover, Christina Koch e
+Jeremy Hansen (Agência Espacial Canadense). No sobrevoo lunar de 6 de
+abril, foram os primeiros humanos a observar o lado oculto da Lua e um
+nascer da Terra a olho nu desde a Apollo 17 (1972). O perfil de
+reentrada foi alterado depois que a cápsula da Artemis I (2022) sofreu
+perda de material do escudo térmico maior que o esperado; o sistema de
+válvulas de hélio exigirá “um redesenho extenso” antes do pouso da
+Artemis IV. Próximos passos: Artemis III em meados de 2027 e retorno de
+astronautas à superfície lunar em 2028.</p>
+<p>O contraponto crítico, no <em>Kinja</em>, é que missão e programa são
+duas coisas ao mesmo tempo verdadeiras: “a missão é extraordinária. O
+programa é precário”. Os fatos, atribuídos a documentos da NASA e do
+Inspetor-Geral: a estação lunar Gateway, de US$ 5,3 bilhões, foi
+cancelada; a primeira missão de pouso foi reestruturada em voo de teste
+em órbita baixa; cada uma das quatro primeiras missões Artemis custa
+cerca de US$ 4,1 bilhões; o primeiro pouso tripulado está previsto para
+a Artemis IV, no início de 2028, dependendo dos landers comerciais,
+ambos atrasados. A correção do escudo térmico para a Artemis II foi uma
+reentrada direta e mais íngreme — mais força g sobre a tripulação.
+Glover é a primeira pessoa negra além da órbita baixa; Koch, a primeira
+mulher; Hansen, o primeiro não americano.</p>
+<p>2026 celebrou os retornos da grande ciência — e deixou em aberto a
+pergunta sobre quem paga por eles e como. O IceCube mostra que a ciência
+de descoberta pode ser barata e colaborativa; a Artemis mostra que a
+engenharia de prestígio pode ser cara e instável. A grande ciência
+voltou; falta saber se o mundo que a recebe sabe sustentá-la.</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Nobel neutrinos</em>. <em>Nature
+Physics</em>, 9 nov. 2026. Disponível em: <a
+href="https://www.nature.com/articles/s41567-026-03543-6"
+class="uri">https://www.nature.com/articles/s41567-026-03543-6</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>‘Perfect bullseye splashdown’ caps Artemis
+II lunar mission</em>. <em>Aerospace America</em>, 10 abr. 2026.
+Disponível em: <a
+href="https://aerospaceamerica.aiaa.org/perfect-bullseye-splashdown-caps-artemis-ii-lunar-mission/"
+class="uri">https://aerospaceamerica.aiaa.org/perfect-bullseye-splashdown-caps-artemis-ii-lunar-mission/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Four Astronauts Are Headed to the Moon Right
+Now. The Program That Sent Them Is Falling Apart.</em> <em>Kinja</em>, 4
+abr. 2026. Disponível em: <a
+href="https://kinja.com/science/artemis-2-moon-mission-2026"
+class="uri">https://kinja.com/science/artemis-2-moon-mission-2026</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Entrevista
+</p>
+<h2 id="katie-kitamura-ler-é-tão-generativo-quanto-escrever">Katie
+Kitamura: ler é tão generativo quanto escrever</h2>
+<p><img
+src="https://estepais.com/wp-content/uploads/2026/08/audicion-642x1024.jpg"
+alt="Capa de Audición, de Katie Kitamura (Sexto Piso, 2026)" /> <em>Capa
+de</em> Audición<em>, de Katie Kitamura (Sexto Piso, 2026). Fonte: <a
+href="https://estepais.com/cultura/literatura/entrevista-katie-kitamura-audicion/">Este
+País</a>.</em></p>
+<p>Ligada à seção de Cultura. A ocasião da entrevista, conduzida por
+Gina Velázquez para a revista mexicana <em>Este País</em>, é a
+publicação de <em>Audición</em> (Sexto Piso, 2026), tradução espanhola
+de <em>Audition</em>, finalista do Booker 2025 e do Pulitzer de Ficção
+2026. Kitamura diz que seus três romances têm narradoras sem nome que
+emprestam a voz a outros — tradutora em <em>Una separación</em>,
+intérprete em <em>Intimidades</em>, atriz em <em>Audición</em> — e que
+lhe interessa a posição subjetiva de quem está adjacente ao poder sem
+exercê-lo: cumplicidade, responsabilidade, agência. Desconfia da
+autoridade e da posição do “autor”: não quer controlar a experiência do
+leitor, e sim criar um espaço em que o leitor tenha agência.</p>
+<p>Seus livros tratam da solidão moderna e da atomização contemporânea;
+<em>Audición</em> é um livro sobre a construção da realidade e sobre
+viver num mundo em que nos apresentam uma versão da vida e nos dizem
+para não acreditar na evidência dos próprios olhos — ela fala em
+<em>gaslighting</em>. A semente do romance foi uma manchete que ela
+nunca leu além do título — “Un desconocido me dijo que era mi hijo” — e
+a resposta de uma amiga: “essa é uma descrição da maternidade”. A
+estrutura em duas metades, com um ponto de inflexão no meio, foi
+inspirada em <em>Um corpo que cai</em> (Hitchcock) e <em>Cidade dos
+sonhos</em> (David Lynch); ela abandonou uma primeira versão realista de
+30 páginas porque percebeu que a verdadeira tensão de um livro está
+entre o escritor e o livro, não entre os personagens.</p>
+<p>Sobre leitura, a frase que dá título a esta seção: “ler um livro é
+inerentemente criativo; pensar criticamente sobre ele, ainda mais” — a
+leitura é tão generativa quanto a escrita. Kitamura cita Nabokov
+(<em>Fogo pálido</em>), Vila-Matas, Cortázar, Perec e Ali Smith. Os
+direitos de adaptação foram adquiridos pela diretora Lulu Wang (<em>A
+despedida</em>). E a entrevista fecha agradecendo aos tradutores — “uma
+das colaborações mais significativas da minha vida criativa” — e dizendo
+que a maior parte dos escritores que lê não escreve em inglês.</p>
+<p class="fontes">
+<strong>Fonte:</strong> KITAMURA, Katie (em conversa com Gina
+Velázquez). <em>La lectura es tan generativa como la propia escritura:
+Entrevista con Katie Kitamura</em>. <em>Este País</em>, 2 set. 2026.
+Disponível em: <a
+href="https://estepais.com/cultura/literatura/entrevista-katie-kitamura-audicion/"
+class="uri">https://estepais.com/cultura/literatura/entrevista-katie-kitamura-audicion/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Filosofia e Humanidades
+</p>
+<h2 id="aprender-a-morrer-com-marco-aurélio">Aprender a morrer com Marco
+Aurélio</h2>
+<p>O problema do ensaio de Lydia Davis é simples de enunciar e difícil
+de aceitar: como viver — e como morrer — diante da perspectiva do fim do
+mundo e da morte pessoal. Davis parte de duas discordâncias com o ensaio
+de Geoff Mann na <em>London Review of Books</em> de 22 de janeiro de
+2026. Mann pergunta que sentido a vida teria “num futuro sem ninguém” e
+enumera respostas possíveis ao apocalipse e Davis nota que falta ali a
+resposta estoica, e que o “ninguém” de Mann pressupõe um ponto de vista
+antropocêntrico que ela já não partilha: “se a humanidade desaparecer e
+outras espécies restarem, a Terra quase certamente ficará melhor”.</p>
+<p>A tese: o estoicismo — sobretudo Marco Aurélio, nas
+<em>Meditações</em> — oferece uma disciplina da razão capaz de acomodar
+não só o medo da morte, mas até o pavor do apocalipse: aceitar o que não
+controlamos, viver o presente e preparar-se para partir, tratando a
+morte como mais um ato da vida.</p>
+<p>O percurso começa por acaso. Diante de uma tarefa tediosa e
+repetitiva, Davis escolhe ouvir um episódio do podcast <em>Hidden
+Brain</em> com o filósofo Massimo Pigliucci, falando do estoicismo —
+depois das mortes recentes na família, ela quer aceitar a morte com
+equanimidade. O único livro que encontra em casa pertenceu ao pai: um
+exemplar amarelado de <em>Essential Works of Stoicism</em>, seleção
+editada por Moses Hadas, com anotações a lápis do pai — entre elas, a
+palavra grega <em>ataraxia</em>, que Hadas define como
+“imperturbabilidade”. Depois, Davis passa à tradução de Robin Hard e a
+<em>The Practising Stoic</em> (2018), de Ward Farnsworth.</p>
+<p>Os preceitos para a vida cotidiana são práticos: aceitar as pessoas,
+não se perturbar com a opinião alheia, examinar-se antes de criticar,
+gentileza e cortesia segundo Sêneca, serviço público, antecipar
+problemas, despir as coisas até sua essência, contentar-se com o simples
+— o limite da riqueza, segundo Sêneca: “ter o essencial, ter o
+bastante”. Sobre a morte: ela é um “externo”, fora do nosso controle; há
+simetria entre o antes do nascimento e o depois da morte; e a brevidade
+da vida é uma perspectiva contra os aborrecimentos. Marco Aurélio
+desnuda as coisas até a essência: um ser humano é “hoje uma gota de
+muco, e amanhã uma múmia ou um monte de cinzas”.</p>
+<p>Davis não esconde as resistências — e são elas que fazem o ensaio.
+Não consegue aceitar a proposição de Marco Aurélio de que só importa a
+qualidade, não a duração, da vida: “o que difere um bebê que vive três
+dias de um Nestor que vive três gerações?” O luto pelos entes queridos
+resiste à doutrina, ilustrado pela frase da irmã de Lucia Berlin: “Nunca
+mais verei burros”. O fecho é uma planta: a erva japonesa
+<em>stiltgrass</em>, espécie anual invasora que morre a cada estação e
+garante a continuação da espécie com economia perfeita O modelo de
+pragmatismo diante da morte: “poderíamos deixar de lado tanto o
+pessimismo quanto o otimismo sobre o futuro e ser tão pragmáticos e
+previdentes quanto a <em>stiltgrass</em> é por natureza”.</p>
+<p class="fontes">
+<strong>Fonte:</strong> DAVIS, Lydia. <em>Dying, or Doing Something
+Else: Marcus Aurelius and Me</em>. <em>London Review of Books</em>, v.
+48, n. 21, 26 nov. 2026. Disponível em: <a
+href="https://www.lrb.co.uk/the-paper/v48/n21/lydia-davis/dying-or-doing-something-else"
+class="uri">https://www.lrb.co.uk/the-paper/v48/n21/lydia-davis/dying-or-doing-something-else</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Natureza e Realidade
+</p>
+<h2 id="o-natural-não-é-bom-por-ser-natural">O natural não é bom por ser
+natural</h2>
+<p>O problema do ensaio de David P. Barash é uma crença comum a
+antivacinas e a militantes anti-transgênicos: a de que o natural é bom e
+o artificial é mau — e sua inversa, “o que é natural é bom”. As raízes
+estão em Rousseau e no “bom selvagem”. A tese: a seleção natural é um
+processo cego, amoral e desprovido de direção ética; a evolução é uma
+coisa maravilhosa para se <em>aprender sobre</em> e terrível para se
+<em>aprender com</em>. A natureza não é guia moral: o progresso ético
+exige combater o processo cósmico, não imitá-lo.</p>
+<p>O percurso começa pela falácia naturalista no senso comum — o erro de
+derivar o “deve” do “é”. Varíola, gangrena, acne, furacões, terremotos e
+covid-19 são todos “genuinamente naturais”, como notou Ogden Nash:
+“Smallpox is natural. Vaccine ain’t.” Barash define a seleção natural de
+forma operacional, como uma razão: o numerador é o sucesso dos genes em
+projetar cópias no futuro; o denominador, o sucesso dos alelos
+alternativos. Mas os estudos de comportamento animal revelaram um
+catálogo de condutas que diminuem o denominador dos outros: predação,
+parasitismo, infanticídio, estupro, engano, nepotismo, siblicídio,
+matricídio e canibalismo.</p>
+<p>O infanticídio é o exemplo mais duro. Quando um macho dominante morre
+ou é deposto, seu substituto mata sistematicamente os filhotes em
+amamentação — leões, langures e chimpanzés É claramente adaptativo para
+o assassino: ele não tem interesse evolutivo no destino de filhotes que
+não são seus e, além disso, as mães deixam de lactar e tornam-se
+disponíveis para acasalar com o assassino dos filhos. Darwin lamentou,
+em carta a Asa Gray, o que chamou de obras “desajeitadas, desperdiçadas,
+tolas e horrivelmente cruéis da natureza”.</p>
+<p>Há uma tradição que tentou derivar a ética da evolução: o darwinismo
+social, de Herbert Spencer — atraente para os primeiros barões ladrões,
+como John D. Rockefeller. A doutrina declinou, em parte porque, como
+argumentou Stephen Jay Gould, ciência e moralidade são “magistérios não
+sobrepostos” — domínios distintos. É a resposta de Thomas Huxley, o
+“buldogue de Darwin”, na conferência “Evolution and Ethics” (Oxford,
+1893): a conduta eticamente melhor “se opõe àquela que leva ao sucesso
+na luta cósmica pela existência” e “o progresso ético da sociedade
+depende não de imitar o processo cósmico, ainda menos de fugir dele, mas
+de combatê-lo”.</p>
+<p>A objeção antecipada — como combater a evolução se somos seus
+produtos? — é respondida com a trajetória humana de egoísmo decrescente
+e altruísmo crescente. George Eliot, em <em>Middlemarch</em>, notou que
+“nascemos todos em estupidez moral”. Somos capazes de dizer “não” à
+nossa herança evolutiva; as maiores realizações humanas — ópera,
+violino, segunda língua, romance — são antinaturais. “Beba quando não
+tiver sede. Faça amor quando não quiser — é isso que nos distingue das
+bestas”, aconselha <em>As Bodas de Fígaro</em>, de Mozart.</p>
+<p>A ética não pode ser lida na biologia; compreender a evolução ajuda a
+entender — e a resistir a — tendências como ganância, nepotismo e
+violência. O próprio texto reconhece suas limitações: a pesquisa recente
+documenta reconciliação e cooperação entre animais, e o ensaio é uma
+síntese argumentativa de literatura conhecida — não apresenta dados
+novos; a tese de Huxley é uma exortação, não um programa científico.</p>
+<p class="fontes">
+<strong>Fonte:</strong> BARASH, David P. <em>Just Because It’s Natural
+Doesn’t Mean It’s Good</em>. <em>Nautilus</em>, 19 ago. 2020. Disponível
+em: <a
+href="https://nautil.us/just-because-its-natural-doesnt-mean-its-good-237933"
+class="uri">https://nautil.us/just-because-its-natural-doesnt-mean-its-good-237933</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Ficção
+</p>
+<h2 id="a-história-como-pesadelo-e-a-família-improvisada-como-refúgio">A
+história como pesadelo e a família improvisada como refúgio</h2>
+<p>Os dois romances começam no mesmo lugar: pessoas desenraizadas pela
+violência da história que reconstroem laços de família. A convergência é
+o refúgio; a divergência é a forma da história. Cialente é íntima,
+doméstica e feminina — a Milão do pós-guerra, a solidariedade entre
+mulheres; Barry é épico e picaresco — a violência da expansão americana,
+a escravidão e seu rescaldo.</p>
+<p><em>A Very Cold Winter</em>, de Fausta Cialente (original italiano de
+1966; tradução de Julia Nelsen, Transit Books, janeiro de 2026), abre em
+meados de novembro de 1946: Camilla, abandonada pelo marido Dario, vive
+com os três filhos num sótão gelado de Milão, com a família ampliada —
+Regina, Arrigo e Milena, Enzo. A tragédia: Alba morre atropelada no
+nevoeiro ao voltar para casa. Caroline Moorehead, na <em>New York Review
+of Books</em>, faz o retrato biográfico de Cialente (1898–1994): uma
+escritora de “precisão física” e frases longas, cuja ficção é cheia de
+um senso preciso e íntimo de lugar, e cujas personagens são mulheres
+desenraizadas, incertas sobre suas identidades, “viciadas em fugir”.
+<em>Natalia</em> (1930) foi censurada por Mussolini — que exigiu mudar a
+descrição da batalha de Caporetto de “derrota” para “retirada” e remover
+passagens sobre a amizade lésbica central; Cialente recusou, e o livro
+foi banido. E o sótão de Camilla — que ela chama de “albergo dei
+poveri”, albergue dos pobres — é o refúgio improvisado: Regina, que se
+sente “como um daqueles prédios em ruínas, com a fachada ainda de pé,
+mas vazia por dentro”; Lalla, de 14 anos, que sonha em ser
+escritora.</p>
+<p><em>The Newer World</em>, de Sebastian Barry (Faber &amp; Faber,
+2026), é o terceiro volume da sequência iniciada com <em>Days Without
+End</em> (2016) e <em>A Thousand Moons</em> (2020). O narrador, Tennyson
+Bouguereau, ex-escravizado, fala por volta de 1900, montando um “assalto
+ao que aconteceu” ao longo de sessenta anos. Greg Londe, no <em>Irish
+Times</em>, observa que o romance abre com uma balada de assassinato
+perto de Paris, no Tennessee, e que, em vez da vingança esperada,
+acontece “um massacre estranho e pacífico” nas salas de concerto do
+mundo: Tennyson junta-se a uma versão sem nome dos Fisk Jubilee Singers,
+o coro negro que começou a se apresentar perto do fim da Reconstrução.
+Depois da emancipação, diz Tennyson, “eles queriam nos preocupar”; “isso
+lhes agradava, tirar de volta”. Londe vê Tennyson como uma “bela criação
+literária”, mas questiona se lhe foi negada agência própria — perto das
+velhas mentiras sobre o fracasso da Reconstrução, de que os sonhos de
+liberdade foram dados e revogados pelos brancos. No fim, Tennyson busca
+um lar no exército como refúgio. Como ele mesmo diz: “cantar baixinho é
+uma grande arte”.</p>
+<p>A justaposição responde à pergunta do tema: o que salva quem a
+história desenraizou? Em Cialente, a resposta é a família improvisada do
+sótão — mulheres que se sustentam no frio, sem sonhos realizados, mas
+com a solidariedade que se forma na precariedade. Em Barry, a resposta é
+o coro — o canto que transforma a violência em memória cantada, e a
+memória em refúgio. Nos dois casos, a salvação não é um prêmio pela
+resistência individual, mas o efeito de alguém ter ficado ao lado</p>
+<p class="fontes">
+<strong>Fonte:</strong> MOOREHEAD, Caroline. <em>Home and Away</em>.
+<em>The New York Review of Books</em>, 3 dez. 2026. Disponível em: <a
+href="https://www.nybooks.com/articles/2026/12/03/home-and-away-a-very-cold-winter-cialente/"
+class="uri">https://www.nybooks.com/articles/2026/12/03/home-and-away-a-very-cold-winter-cialente/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> LONDE, Greg. <em>The Newer World by Sebastian
+Barry: Giving voice to slavery and its aftermath</em>. <em>The Irish
+Times</em>, 15 set. 2026. Disponível em: <a
+href="https://irishtimes-irishtimes-prod.cdn.arcpublishing.com/culture/books/review/2026/09/15/the-newer-world-by-sebastian-barry-giving-voice-to-slavery-and-its-aftermath/"
+class="uri">https://irishtimes-irishtimes-prod.cdn.arcpublishing.com/culture/books/review/2026/09/15/the-newer-world-by-sebastian-barry-giving-voice-to-slavery-and-its-aftermath/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Não Ficção
+</p>
+<h2 id="as-histórias-que-sobrevivem-aos-fatos">As histórias que
+sobrevivem aos fatos</h2>
+<p>Os três livros mostram como narrativas convincentes sobrevivem aos
+fatos. A divergência é o papel da invenção: Beckert desmistifica um
+sistema — o capitalismo; Marshall expõe uma fraude — Castaneda; Lutz
+precisa imaginar para preencher o silêncio documental — Brontë. A
+invenção como mito, como fraude e como necessidade. A convergência é a
+pergunta que os três deixam: quando a imaginação deixa de ser ferramenta
+e vira fraude — e quem decide?</p>
+<p>Dinyar Patel, na <em>History Today</em>, resenha <em>Capitalism: A
+Global History</em>, de Sven Beckert (Allen Lane, 1.344 páginas, £ 50).
+A pergunta motriz: como a lógica do capital passou de poucos espaços a
+determinar quase tudo? A tese: o capitalismo não foi inevitável e os
+capitalistas sozinhos não o fizeram — “precisaram de aliados: o Estado”.
+Nasceu global, nas conexões entre lugares e de origem rural: açúcar,
+algodão, café, o “capitalismo de guerra”. A escravidão atlântica foi
+central para a Revolução Industrial, na linha de Eric Williams; o último
+terço do século XIX foi o ponto de inflexão. Patel conclui que o livro
+“deve ser lido por qualquer pessoa curiosa sobre a dinâmica mais
+poderosa que moldou o mundo moderno”.</p>
+<p>Franklin Freeman, no <em>Washington Independent Review of Books</em>,
+resenha <em>American Trickster: The Hidden Lives of Carlos
+Castaneda</em>, de Ru Marshall (OR Books, 5 de maio de 2026, 658
+páginas, US$ 30). Castaneda nasceu César Carlos Salvador Arana em
+Cajamarca, no Peru, no Natal de 1925 — não em 1935 —, mentiroso
+inveterado; os livros sobre Dom Juan eram romances de fantasia e plágio.
+Construiu um culto com técnicas de controle — <em>love-bombing</em>,
+isolamento, demolição do ego — e enganou professores da UCLA (Harold
+Garfinkel) e críticos. Freeman considera o livro avassalador e
+provocador; o capítulo final é um alerta sobre a necessidade humana de
+pertencer e a fragmentação da realidade na internet.</p>
+<p><img
+src="https://www.washingtonindependentreviewofbooks.com/assets/uploads/americantrickster.jpg"
+alt="Capa de American Trickster, de Ru Marshall (OR Books, 2026)" />
+<em>Capa de</em> American Trickster<em>, de Ru Marshall (OR Books,
+2026). Fonte: <a
+href="https://www.washingtonindependentreviewofbooks.com/bookreview/american-trickster-the-hidden-lives-of-carlos-castaneda">Washington
+Independent Review of Books</a>.</em></p>
+<p>Emily Van Duyne, no <em>Rumpus</em>, resenha <em>This Dark Night:
+Emily Brontë, A Life</em>, de Deborah Lutz (W. W. Norton, 5 de maio de
+2026, 384 páginas; edição britânica Bloomsbury, 325 páginas, £ 20).
+Lutz, ciente de que Emily é fundamentalmente incognoscível, faz história
+social e doméstica, história natural dos moors e história material da
+escrita Refuta a imagem das Brontë como meninas tristes isoladas:
+Haworth era industrial e movimentada, e o pai deu às filhas a mesma
+educação radical que ao filho. O corpo de Catherine preservado pela
+turfa é a explicação material para a cena do desenterro. A conclusão: a
+biografia é “uma biografia da terra sob os pés de Emily”.</p>
+<p>A justaposição diz algo que nenhum dos três livros diz sozinho.
+Beckert mostra um sistema que se naturalizou como inevitável; Marshall
+mostra um homem que fabricou um sistema de crença; Lutz mostra uma
+biógrafa que precisa imaginar com responsabilidade onde os documentos
+terminam. O mito, a fraude e a imaginação necessária são três formas de
+a história sobreviver aos fatos — e a diferença entre elas não está na
+invenção em si, mas no que se faz com ela: Beckert desmonta, Marshall
+desmascara, Lutz reconstrói.</p>
+<p class="fontes">
+<strong>Fonte:</strong> PATEL, Dinyar. <em>‘Capitalism: A Global
+History’ by Sven Beckert review</em>. <em>History Today</em>, 6 jul.
+2026. Disponível em: <a
+href="https://www.historytoday.com/archive/review/capitalism-global-history-sven-beckert-review"
+class="uri">https://www.historytoday.com/archive/review/capitalism-global-history-sven-beckert-review</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> FREEMAN, Franklin. <em>American Trickster: The
+Hidden Lives of Carlos Castaneda</em>. <em>Washington Independent Review
+of Books</em>, 31 jul. 2026. Disponível em: <a
+href="https://www.washingtonindependentreviewofbooks.com/bookreview/american-trickster-the-hidden-lives-of-carlos-castaneda"
+class="uri">https://www.washingtonindependentreviewofbooks.com/bookreview/american-trickster-the-hidden-lives-of-carlos-castaneda</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> VAN DUYNE, Emily. <em>‘This Dark Night: Emily
+Brontë, A Life’ by Deborah Lutz</em>. <em>The Rumpus</em>, 31 jul. 2026.
+Disponível em: <a
+href="https://therumpus.net/2026/07/31/this-dark-night-emily-bronte-a-life-by-deborah-lutz/?ref=hyperallergic.com"
+class="uri">https://therumpus.net/2026/07/31/this-dark-night-emily-bronte-a-life-by-deborah-lutz/?ref=hyperallergic.com</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Artes
+</p>
+<h2 id="as-grandes-mostras-de-2026-diante-de-um-mundo-em-ruínas">As
+grandes mostras de 2026 diante de um mundo em ruínas</h2>
+<p>Três grandes mostras coletivas de 2026 diagnosticam instituições
+quebradas, deslocamento e violência. A convergência é o diagnóstico; a
+divergência é a resposta: crítica cartográfica do poder em Veneza,
+confronto urbano e improvisado em Nova York, economia poética e sonho em
+Lyon. As três são de artes visuais — o meio da rotação desta edição — e
+as três fazem a mesma pergunta por caminhos diferentes: o que uma grande
+mostra pode fazer quando o mundo que ela mapeia está em ruínas?</p>
+<p>Em Veneza, <em>A Necessary Fiction: Maps, Art, and Models of Our
+World</em>, na Abbazia di San Gregorio (6 de maio a 22 de novembro de
+2026, curadoria de Sara Almutlaq e Aurora Fonda, com Zaira Carrer e
+Amina Diab como curadoras associadas, 30 artistas, apresentada pelo
+Ministério da Cultura da Arábia Saudita), parte de uma tese: a
+cartografia não documenta o mundo — molda como ele é visto e navegado.
+Rita Selvaggio, na <em>Frieze</em>, descreve as peças que sustentam a
+tese: Reena Saini Kallat, <em>Woven Chronicle</em> (2011–em curso),
+mapa-múndi com fios elétricos como arame farpado sobre rotas de
+migração; mapas europeus da Península Arábica, de Gastaldi (1548) a
+Tallis (1851), e a persistência da <em>Arabia Deserta</em> contra um
+queimador de incenso do 3º milênio a.C.; Monira Al Qadiri, <em>The
+Children of Smokeless Fire</em> (2026), na fachada; Eva e Franco Mattes,
+<em>My Little Big Data</em> (2019). A tese final: dependemos de mapas
+para saber onde estamos, embora o que vemos dependa de quem desenha o
+mapa.</p>
+<p><img
+src="https://static.frieze.com/frieze/files/article/inline/gerardus-mercator-celestial-globe-1551.jpg"
+alt="Globo celeste de Gerardus Mercator (1551), na mostra A Necessary Fiction, em Veneza" />
+<em>Globo celeste de Gerardus Mercator (1551), na mostra</em> A
+Necessary Fiction<em>, em Veneza. Fonte: <a
+href="https://www.frieze.com/article/necessary-fiction-2026-review">Frieze</a>.</em></p>
+<p>Em Nova York, a <em>Greater New York 2026</em>, no MoMA PS1 (16 de
+abril a 17 de agosto de 2026, 53 artistas e coletivos), é, na leitura de
+Wendy Vogel, também na <em>Frieze</em>, de humor “desleixado, político e
+paranoico”. As instituições quebradas aparecem em obra após obra: Mary
+Helena Clark, <em>Engram Set</em> (2026, Casa da Moeda dos Estados
+Unidos); André Magaña, telas LED danificadas pelo clima; Arlan Huang,
+<em>Reliquaries: Orientalism in a Jar</em> (1991–97); Dean Millien,
+<em>The Cats and the Rats</em> (2026, papel-alumínio); Nickola
+Pottinger, “duppies” com polpa de papel de documentos de família,
+dentes, cabelo e incenso. A fotografia é o meio mais forte — Win
+McCarthy (vigilância), Kameelah Janan Rasheed, <em>Escape Orbit</em>
+(2026). O momento mais elegíaco é Dean Majd, com as séries
+<em>Birthmark</em> e <em>Separation</em> (2018–26), incluindo o retrato
+de Mahmoud Khalil (2025). Red Canary Song, <em>Touch the Heart</em>
+(2026); Kenneth Tam, <em>I’M STAYING HOPEFUL AND STRONG (For Bilal and
+Salah)</em> (2026).</p>
+<p>Em Lyon, a 18ª Bienal, <em>To pass from one dream to another</em>,
+com curadoria de Catherine Nichols (19 de setembro a 13 de dezembro de
+2026, 119–120 artistas, vários locais), parte da “economia poética” de
+Robert Filliou — a arte torna a vida mais interessante que a arte — e
+das <em>traboules</em> de Lyon, as passagens secretas entre ruas. Louise
+Darblay, na <em>ArtReview</em>, percorre os locais: em Les Grandes
+Locos, Laure Prouvost, <em>Hovering Caress Amère</em> (2022–2026); Selma
+Selman, <em>Flowers of Life</em> (2024–26, ferros de agarrar); Joël
+Andrianomearisoa, <em>Tady Mitady Tadidy</em> (2026); Lara Almarcegui,
+<em>La Montagne de feu</em> (2026, 260 m³ de xisto vermelho). No
+macLYON, as histórias coloniais: Thu-Van Tran (pigmentos e o legado do
+Agente Laranja), Luke Willis Thompson, <em>Te Moana-nui-a-Kiwa</em>
+(2024–26, o mais potente da mostra). No Musée des Tissus, Lucia
+Kagramanyan, <em>Oror. Women’s song for the future</em> (2026), e
+Angelica Mesiti, <em>Future Perfect Continuous</em> (2022). A avaliação:
+a visão curatorial se dilui na quantidade, mas muitas obras fazem a vida
+— e a arte — um pouco mais interessante.</p>
+<p>A justaposição responde à pergunta do tema. Veneza critica o mapa —
+e, com ele, a autoridade de quem desenha o mundo. Nova York confronta a
+instituição quebrada com humor desleixado e paranoia — e encontra elegia
+no retrato de um homem detido. Lyon sonha — e aposta que a economia
+poética ainda torna a vida mais interessante que a arte. Três respostas
+diferentes para o mesmo diagnóstico: mapear, confrontar, sonhar. E o que
+as três mostram juntas é que, em 2026, a grande mostra deixou de fingir
+que explica o mundo — e passou a perguntar como viver nele.</p>
+<p class="fontes">
+<strong>Fonte:</strong> SELVAGGIO, Rita. <em>‘A Necessary Fiction’
+Challenges the Authority of Maps</em>. <em>Frieze</em>, 3 set. 2026.
+Disponível em: <a
+href="https://www.frieze.com/article/necessary-fiction-2026-review"
+class="uri">https://www.frieze.com/article/necessary-fiction-2026-review</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> VOGEL, Wendy. <em>Scrappy, Political and
+Paranoid: ‘Greater New York 2026’</em>. <em>Frieze</em>, n. 261, maio
+2026. Disponível em: <a
+href="https://www.frieze.com/article/greater-new-york-2026-review"
+class="uri">https://www.frieze.com/article/greater-new-york-2026-review</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> DARBLAY, Louise. <em>18th Biennale de Lyon: A
+Poetic Economy?</em> <em>ArtReview</em>, 25 nov. 2026. Disponível em: <a
+href="https://artreview.com/biennale-de-lyon-2026-to-pass-from-one-dream-to-another-review-louise-darblay/?utm_medium=Social&amp;utm_source=Threads#Echobox=1796035633-1"
+class="uri">https://artreview.com/biennale-de-lyon-2026-to-pass-from-one-dream-to-another-review-louise-darblay/?utm_medium=Social&amp;utm_source=Threads#Echobox=1796035633-1</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Leituras recomendadas
+</p>
+<h2 id="leituras-recomendadas">Leituras recomendadas</h2>
+<ol type="1">
+<li><p>AKILAN, Ambihai. <em>Deciding who belongs is not a state’s
+prerogative</em>. <em>Aeon</em>, 7 dez. 2026. Disponível em: <a
+href="https://aeon.co/essays/deciding-who-belongs-is-not-a-states-prerogative"
+class="uri">https://aeon.co/essays/deciding-who-belongs-is-not-a-states-prerogative</a>.
+Refugiados rohingya detidos desde dezembro de 2024 na base aérea de
+Keppapulavu, no Sri Lanka, sobre terra de massacre tâmil A tese: o
+Estado é o principal fiador de direitos e, ao mesmo tempo, o que produz
+a vulnerabilidade dos refugiados</p></li>
+<li><p>ARBESMAN, Samuel. <em>Programming existed before code. It will
+survive AI too</em>. <em>Aeon</em>, 1 dez. 2026. Disponível em: <a
+href="https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too"
+class="uri">https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too</a>.
+Programar nunca foi escrever código — é fechar o vão entre a intenção
+humana e o comportamento da máquina; a história da programação é a
+história de uma intenção que muda de sintaxe. O risco real: abdicar da
+decisão sobre o que o software deve ser.</p></li>
+<li><p>WOLDENBERG, José. <em>En defensa del voto, del INE autónomo y de
+la democracia</em>. <em>Nexos</em>, 6 dez. 2026. Disponível em: <a
+href="https://www.nexos.com.mx/en-defensa-del-voto-del-ine-autonomo-y-de-la-democracia/"
+class="uri">https://www.nexos.com.mx/en-defensa-del-voto-del-ine-autonomo-y-de-la-democracia/</a>.
+Discurso em marcha em defesa da democracia mexicana: o INE e o Tribunal
+Eleitoral devem atuar com independência e corrigir a distorção da
+representação na Câmara — coalizão com 54% dos votos e 74% dos
+deputados.</p></li>
+</ol>
+<p><img
+src="https://www.nexos.com.mx/wp-content/uploads/2026/12/urna.jpg"
+alt="Urna eleitoral" /> <em>Urna eleitoral. Fonte: <a
+href="https://www.nexos.com.mx/en-defensa-del-voto-del-ine-autonomo-y-de-la-democracia/">Nexos</a>.</em></p>
+<ol start="4" type="1">
+<li><p>SKAŁA-PIĘKOŚ, Paweł. <em>A Republic of Tenants in a World of
+Sovereigns</em>. <em>3 Quarks Daily</em>, 8 dez. 2026. Disponível em: <a
+href="https://3quarksdaily.com/3quarksdaily/2026/12/a-republic-of-tenants-in-a-world-of-sovereigns.html#more-316729"
+class="uri">https://3quarksdaily.com/3quarksdaily/2026/12/a-republic-of-tenants-in-a-world-of-sovereigns.html#more-316729</a>.
+O “inquilino” como figura da cidadania, a partir de Edmund Burke:
+guardar as instituições, dar voz igual aos vivos, não esgotar a casa
+herdada. O limite pode ser permanente — mas quem o guarda tem de poder
+ser removido.</p></li>
+<li><p>JOGALEKAR, Ashutosh. <em>The Man Who Made the Metal: Frank
+Spedding, the Ames Project, and the Overlooked Chemistry of the Atomic
+Age</em>. <em>3 Quarks Daily</em>, nov. 2026. Disponível em: <a
+href="https://3quarksdaily.com/3quarksdaily/2026/11/the-man-who-made-the-metal-frank-spedding-the-ames-project-and-the-overlooked-chemistry-of-the-atomic-age.html"
+class="uri">https://3quarksdaily.com/3quarksdaily/2026/11/the-man-who-made-the-metal-frank-spedding-the-ames-project-and-the-overlooked-chemistry-of-the-atomic-age.html</a>.
+Frank Spedding e o Projeto Ames, a fábrica universitária improvisada que
+produziu o urânio metálico puro da Chicago Pile-1 de Fermi: a física
+célebre do Projeto Manhattan dependeu de química e logística pouco
+glamourosas.</p></li>
+</ol>
+<div class="estrelas" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+<nav class="acervo">
+  <p class="acervo-titulo">Edições anteriores</p>
+  <ul>
+  <li><a href="2026-12-08-mutacoes.html">Nº 5 · 8 de dezembro de 2026</a></li>
+  <li><a href="2026-12-07-mutacoes.html">Nº 4 · 7 de dezembro de 2026</a></li>
+  <li><a href="2026-12-06-mutacoes.html">Nº 3 · 6 de dezembro de 2026</a></li>
+  <li><a href="2026-12-05-mutacoes.html">Nº 2 · 5 de dezembro de 2026</a></li>
+  <li><a href="2026-12-04-mutacoes.html">Nº 1 · 4 de dezembro de 2026</a></li>
+  <li class="acervo-todas"><a href="arquivo.html">Ver todas as edições</a></li>
+  </ul>
+</nav>
+</body>
+</html>
