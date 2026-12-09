@@ -30,7 +30,7 @@
   <style>
 /* Mutações — folha de estilo da edição em HTML.
    Identidade editorial: sóbria, precisa, elegante.
-   Coluna estreita, texto serifado, títulos informativos.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
    Imagens com no máximo 600 px, conforme a CONFIG.md.
    Tom: sépia (fundo #f4ecd8, texto #433422).
    Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
@@ -112,13 +112,24 @@ h1 + p + p {
   padding-top: 20px;
 }
 
+/* Rótulo da seção: o nome fixo, sem numeração */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
 /* Título informativo da seção */
 h2 {
   font-size: 27px;
   line-height: 1.2;
   font-weight: 700;
   text-align: left;
-  margin: 32px auto 16px;
+  margin: 0 auto 16px;
 }
 
 /* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
@@ -281,7 +292,7 @@ e as críticas da semana, de Daisy Johnson a Ian McKellen como Lear.</p>
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="panorama">1. Panorama</h2>
+<h2 id="panorama">Panorama</h2>
 <p>Israel está a um passo de trocar de governo. No domingo, 6 de
 dezembro, Gadi Eisenkot informou o presidente Isaac Herzog que conseguiu
 formar uma coalizão — quatro partidos sionistas, 47 cadeiras: seu
@@ -336,7 +347,7 @@ consultadas. Sem imagem obtida.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="política">2. Política</h2>
+<h2 id="política">Política</h2>
 <p><img
 src="https://conjur.com.br/wp-content/uploads/2026/09/55518473396_a96418b687_o-300x200.jpg"
 alt="Estátua da Justiça em frente ao Supremo Tribunal Federal" />
@@ -391,7 +402,7 @@ Acesso integral.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="economia">3. Economia</h2>
+<h2 id="economia">Economia</h2>
 <p>O governo brasileiro anuncia nesta segunda-feira, 7 de dezembro, às
 15h, um novo pacote fiscal. A apresentação será feita por Bruno Moretti,
 secretário-executivo da Fazenda, Dario Durigan, secretário do Tesouro, e
@@ -435,7 +446,7 @@ imagem obtida.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="cultura">4. Cultura</h2>
+<h2 id="cultura">Cultura</h2>
 <p>A Corte de Apelação de Florença condenou a Netflix a pagar € 420 mil
 à Galleria dell’Accademia por uma piada sobre o pênis do Davi de
 Michelangelo em <em>6 Underground</em> (2019), filme de Michael Bay com
@@ -487,7 +498,7 @@ imagem obtida.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="sociedade-e-educação">5. Sociedade e educação</h2>
+<h2 id="sociedade-e-educação">Sociedade e educação</h2>
 <p>A Meta informou que removeu 1.536.000 contas de menores de 16 anos na
 Austrália no primeiro ano da proibição de redes sociais para
 adolescentes — 1.059.000 no Instagram e 477.000 no Facebook. O número
@@ -532,7 +543,7 @@ Acesso integral. Sem imagem obtida.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="ciência-e-tecnologia">6. Ciência e tecnologia</h2>
+<h2 id="ciência-e-tecnologia">Ciência e tecnologia</h2>
 <p>Em Campinas, no Centro Nacional de Pesquisa em Energia e Materiais
 (CNPEM), o Brasil ergue o Projeto Orion — um laboratório de
 biossegurança nível 4, o primeiro da América Latina e o primeiro do
@@ -583,7 +594,7 @@ Sem imagem obtida.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="entrevista">7. Entrevista</h2>
+<h2 id="entrevista">Entrevista</h2>
 <p>Isabella Weber, economista da Universidade de Massachusetts Amherst e
 autora de <em>Anti-Fascist Economics</em>, defende no Radio Davos uma
 tese simples e incômoda: governos democráticos que não enfrentam a crise
@@ -644,7 +655,7 @@ Economia.</strong>
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="ensaio-filosófico">8. Ensaio filosófico</h2>
+<h2 id="ensaio-filosófico">Ensaio filosófico</h2>
 <p><img
 src="https://substackcdn.com/image/fetch/$s_!oySR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F036bc146-9150-4848-ba39-9578e4e25a8d_1626x1316.jpeg"
 alt="Ilustração da Hypnerotomachia Poliphili (1499)" /> <em>Ilustração
@@ -698,7 +709,7 @@ texto integral está atrás do link “Read more”, para harpers.org.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-literária-ficção">9. Crítica literária: ficção</h2>
+<h2 id="crítica-literária-ficção">Crítica literária: ficção</h2>
 <p>O novo romance de Daisy Johnson, <em>Long Wave</em> (Riverhead, 24 de
 novembro de 2026, 304 pp., US$ 28), acompanha três gerações de mulheres
 — Edith, sua filha Ruth e a filha de Ruth, Ori — ligadas por uma ilha
@@ -748,8 +759,7 @@ obtida.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-literária-não-ficção">10. Crítica literária: não
-ficção</h2>
+<h2 id="crítica-literária-não-ficção">Crítica literária: não ficção</h2>
 <p><img
 src="https://www.australianbookreview.com.au/images/ABR_Digitising_2026/December_2026/Book_Covers/Muskism_by_Quinn_Slobodian_and_Ben_Tarnoff.jpg"
 alt="Capa de Muskism, de Quinn Slobodian e Ben Tarnoff" /> <em>Capa
@@ -805,7 +815,7 @@ Acesso integral ao texto.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-de-cinema-e-televisão">11. Crítica de cinema e
+<h2 id="crítica-de-cinema-e-televisão">Crítica de cinema e
 televisão</h2>
 <p><img
 src="https://www.slashfilm.com/img/gallery/the-debut-review-jesse-eisenbergs-suburban-black-swan-is-wonderfully-weird/intro-1796648885.jpg"
@@ -852,7 +862,7 @@ Acesso integral; autoria não identificada na cópia consultada.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-de-artes-visuais">12. Crítica de artes visuais</h2>
+<h2 id="crítica-de-artes-visuais">Crítica de artes visuais</h2>
 <p><img
 src="https://storage.ghost.io/c/51/f8/51f871d8-b6be-4a73-b958-0ca4fff0110a/content/images/size/w640/format/webp/2026/11/IMG_7.jpg"
 alt="Julio Le Parc, “Blue Sphere”, 2001/22" /> <em>Julio Le Parc, “Blue
@@ -901,7 +911,7 @@ class="uri">https://www.tate.org.uk/whats-on/tate-modern/julio-le-parc?ref=hyper
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-de-artes-cênicas">13. Crítica de artes cênicas</h2>
+<h2 id="crítica-de-artes-cênicas">Crítica de artes cênicas</h2>
 <p><img
 src="https://images.ctfassets.net/6pezt69ih962/Aj5NKei7jLQV25T3kcgUN/9d8ef6c32909198a1251315bdf4987a1/Lear__The_Yard_Theatre._Ian_McKellen._Credit__Marc_Brenner__7_.jpg"
 alt="Ian McKellen em Lear, no Yard Theatre" /> <em>Ian McKellen em</em>
@@ -952,8 +962,8 @@ pois o site do Guardian estava inacessível.
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="leituras-recomendadas-e-ideias-do-dia">14. Leituras recomendadas
-e ideias do dia</h2>
+<h2 id="leituras-recomendadas-e-ideias-do-dia">Leituras recomendadas e
+ideias do dia</h2>
 <h3 id="leituras-recomendadas">Leituras recomendadas</h3>
 <p><strong>1. Anatol Lieven e Pavel Devyatkin, “The Peace Process as
 Seen from Moscow”, <em>Le Monde diplomatique</em>, dezembro de

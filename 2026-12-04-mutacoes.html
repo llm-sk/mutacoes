@@ -30,7 +30,7 @@
   <style>
 /* Mutações — folha de estilo da edição em HTML.
    Identidade editorial: sóbria, precisa, elegante.
-   Coluna estreita, texto serifado, títulos informativos.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
    Imagens com no máximo 600 px, conforme a CONFIG.md.
    Tom: sépia (fundo #f4ecd8, texto #433422).
    Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
@@ -112,13 +112,24 @@ h1 + p + p {
   padding-top: 20px;
 }
 
+/* Rótulo da seção: o nome fixo, sem numeração */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
 /* Título informativo da seção */
 h2 {
   font-size: 27px;
   line-height: 1.2;
   font-weight: 700;
   text-align: left;
-  margin: 32px auto 16px;
+  margin: 0 auto 16px;
 }
 
 /* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
@@ -279,9 +290,9 @@ literárias.</p>
 </svg>
 </div>
 <h2
-id="panorama-a-cop31-fracassa-e-o-multilateralismo-climático-entra-em-sua-hora-mais-sombria">1.
-Panorama — A COP31 fracassa e o multilateralismo climático entra em sua
-hora mais sombria</h2>
+id="panorama-a-cop31-fracassa-e-o-multilateralismo-climático-entra-em-sua-hora-mais-sombria">Panorama
+— A COP31 fracassa e o multilateralismo climático entra em sua hora mais
+sombria</h2>
 <p>Ninguém esperava que a 31ª Conferência das Partes fosse
 transformadora — desde o início, todos a chamavam de uma COP de
 “implementação”. Mas os reunidos em Antália, na Turquia, esperavam ao
@@ -335,9 +346,9 @@ href="https://grist.org/cop31/how-cop31-became-climate-diplomacys-darkest-moment
 </svg>
 </div>
 <h2
-id="política-o-congresso-que-lula-encontrará-em-2027-oposição-maior-centro-decisivo">2.
-Política — O Congresso que Lula encontrará em 2027: oposição maior,
-centro decisivo</h2>
+id="política-o-congresso-que-lula-encontrará-em-2027-oposição-maior-centro-decisivo">Política
+— O Congresso que Lula encontrará em 2027: oposição maior, centro
+decisivo</h2>
 <p>O Congresso encerra 2026 com uma agenda concentrada e com incentivo
 para concluir matérias antes da mudança de composição parlamentar. No
 centro estão o Orçamento de 2027, a alíquota de referência da
@@ -403,9 +414,9 @@ href="https://www.bmalaw.com.br/conteudo/relacoes-governamentais/publicacoes/con
 </svg>
 </div>
 <h2
-id="economia-crescimento-desigual-inflação-persistente-e-o-início-de-um-ajuste-de-contas-com-a-ia">3.
-Economia — Crescimento desigual, inflação persistente e o início de um
-ajuste de contas com a IA</h2>
+id="economia-crescimento-desigual-inflação-persistente-e-o-início-de-um-ajuste-de-contas-com-a-ia">Economia
+— Crescimento desigual, inflação persistente e o início de um ajuste de
+contas com a IA</h2>
 <p>A economia mundial chega ao fim de 2026 com um quadro que a Amundi,
 maior gestora de ativos da Europa, resume em três temas: crescimento
 desigual, inflação teimosa e o início de uma reavaliação da inteligência
@@ -465,9 +476,9 @@ href="https://research-center.amundi.com/article/global-investment-views-decembe
 </svg>
 </div>
 <h2
-id="cultura-tudo-pode-ser-visto-quando-o-documentário-desiste-de-saber-a-verdade">4.
-Cultura — “Tudo Pode Ser Visto”: quando o documentário desiste de saber
-a verdade</h2>
+id="cultura-tudo-pode-ser-visto-quando-o-documentário-desiste-de-saber-a-verdade">Cultura
+— “Tudo Pode Ser Visto”: quando o documentário desiste de saber a
+verdade</h2>
 <p>Um dos marcos culturais de 2026 chegou aos cinemas brasileiros como
 uma obra-surpresa: <em>Tudo Pode Ser Visto</em>, de Nathan Fielder e
 Lance Oppenheim, acompanha os últimos 34 dias de liberdade de Elizabeth
@@ -518,9 +529,9 @@ href="https://www.oxentepipoca.com.br/post/crítica-tudo-pode-ser-visto-mostra-d
 </svg>
 </div>
 <h2
-id="sociedade-ciência-educação-e-tecnologia-quando-a-inteligência-vira-bem-de-capital">5.
-Sociedade, ciência, educação e tecnologia — Quando a inteligência vira
-bem de capital</h2>
+id="sociedade-ciência-educação-e-tecnologia-quando-a-inteligência-vira-bem-de-capital">Sociedade,
+ciência, educação e tecnologia — Quando a inteligência vira bem de
+capital</h2>
 <p>A próxima grande onda de produtividade muda mais do que o custo de
 cada bem. Essa é a tese do ensaio de Kai Baumgartner: a inteligência
 artificial alcança atividades analíticas, linguísticas e cada vez mais
@@ -577,8 +588,9 @@ baseia-se nas seções 1 a 5.)</em>
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="entrevista-celia-paul-o-autorretrato-como-forma-de-escuta">6.
-Entrevista — Celia Paul: o autorretrato como forma de escuta</h2>
+<h2
+id="entrevista-celia-paul-o-autorretrato-como-forma-de-escuta">Entrevista
+— Celia Paul: o autorretrato como forma de escuta</h2>
 <p>A pintora britânica Celia Paul é a convidada do episódio mais recente
 de <em>Private Life</em>, o podcast da <em>New York Review of Books</em>
 apresentado pelo crítico Jarrett Earnest. O motivo é seu novo livro de
@@ -631,9 +643,9 @@ publicado na página do episódio.)</em>
 </svg>
 </div>
 <h2
-id="ensaio-filosófico-o-princípio-da-razão-suficiente-tornaria-o-panpsiquismo-verdadeiro">7.
-Ensaio filosófico — O princípio da razão suficiente tornaria o
-panpsiquismo verdadeiro?</h2>
+id="ensaio-filosófico-o-princípio-da-razão-suficiente-tornaria-o-panpsiquismo-verdadeiro">Ensaio
+filosófico — O princípio da razão suficiente tornaria o panpsiquismo
+verdadeiro?</h2>
 <p>Por que há algo que é ser você? A pergunta — o “problema difícil” da
 consciência, na formulação de David Chalmers — é o ponto de partida do
 ensaio de Sam Kimpton-Nye, filósofo da Universidade de Southampton. Sua
@@ -686,8 +698,8 @@ href="https://aeon.co/essays/does-the-principle-of-sufficient-reason-make-panpsy
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-literária-ficção-o-dia-que-não-passa">8. Crítica
-literária — ficção: o dia que não passa</h2>
+<h2 id="crítica-literária-ficção-o-dia-que-não-passa">Crítica literária
+— ficção: o dia que não passa</h2>
 <p>A resenha de Joanna Biggs na <em>London Review of Books</em> é
 dedicada a <em>On the Calculation of Volume</em> [Sobre o cálculo do
 volume], a septologia planejada da escritora dinamarquesa Solvej Balle
@@ -731,8 +743,8 @@ href="https://www.lrb.co.uk/the-paper/v48/n05/joanna-biggs/bleeding-in-the-dishe
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-literária-não-ficção-a-roma-dos-90">9. Crítica literária
-— não ficção: a Roma dos 90%</h2>
+<h2 id="crítica-literária-não-ficção-a-roma-dos-90">Crítica literária —
+não ficção: a Roma dos 90%</h2>
 <p>O Império Romano deixou sua marca no Ocidente como modelo de poder e
 governo — mas também como repertório de oposição, de Espártaco a
 Vercingetórix. É a partir dessa dupla herança que Emma Dench,
@@ -779,8 +791,8 @@ href="https://www.lrb.co.uk/the-paper/v48/n20/emma-dench/how-to-keep-count">Link
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="leituras-recomendadas-e-ideia-do-dia">10. Leituras recomendadas
-e ideia do dia</h2>
+<h2 id="leituras-recomendadas-e-ideia-do-dia">Leituras recomendadas e
+ideia do dia</h2>
 <h3 id="leituras-recomendadas">Leituras recomendadas</h3>
 <ul>
 <li><strong>Carbon Brief, “COP31: Key outcomes agreed at the UN climate

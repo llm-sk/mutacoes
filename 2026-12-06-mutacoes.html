@@ -30,7 +30,7 @@
   <style>
 /* Mutações — folha de estilo da edição em HTML.
    Identidade editorial: sóbria, precisa, elegante.
-   Coluna estreita, texto serifado, títulos informativos.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
    Imagens com no máximo 600 px, conforme a CONFIG.md.
    Tom: sépia (fundo #f4ecd8, texto #433422).
    Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
@@ -112,13 +112,24 @@ h1 + p + p {
   padding-top: 20px;
 }
 
+/* Rótulo da seção: o nome fixo, sem numeração */
+p.secao {
+  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
 /* Título informativo da seção */
 h2 {
   font-size: 27px;
   line-height: 1.2;
   font-weight: 700;
   text-align: left;
-  margin: 32px auto 16px;
+  margin: 0 auto 16px;
 }
 
 /* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
@@ -279,7 +290,7 @@ partidário, <em>Behemoth!</em>, o Turner Prize e Tinashe.</p>
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="panorama-o-golfo-em-chamas">1. Panorama — O Golfo em chamas</h2>
+<h2 id="panorama-o-golfo-em-chamas">Panorama — O Golfo em chamas</h2>
 <p>O sábado foi dominado pela escalada no Golfo. A Marinha da Guarda
 Revolucionária do Irã afirmou que cinco petroleiros foram atingidos por
 explosões e incêndios na parte oriental do estreito de Ormuz,
@@ -333,8 +344,9 @@ href="https://khaleejtimes-beta2-web.quintype.io/world/mena/us-israel-iran-saudi
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="política-o-ajuste-fiscal-que-lula-aceita-e-o-que-ele-veta">2.
-Política — O ajuste fiscal que Lula aceita — e o que ele veta</h2>
+<h2
+id="política-o-ajuste-fiscal-que-lula-aceita-e-o-que-ele-veta">Política
+— O ajuste fiscal que Lula aceita — e o que ele veta</h2>
 <p>O governo Lula descartou incluir na PEC do segundo ajuste fiscal
 qualquer mudança nas regras de crescimento dos pisos de saúde e
 educação, da Previdência, do BPC e da política de valorização do salário
@@ -389,9 +401,8 @@ href="https://murray.adv.br/en/government-drops-wage-and-benefit-reforms-from-fi
 </svg>
 </div>
 <h2
-id="economia-o-fed-vai-subir-os-juros.-a-dúvida-é-de-quanto-e-até-quando">3.
-Economia — O Fed vai subir os juros. A dúvida é de quanto — e até
-quando</h2>
+id="economia-o-fed-vai-subir-os-juros.-a-dúvida-é-de-quanto-e-até-quando">Economia
+— O Fed vai subir os juros. A dúvida é de quanto — e até quando</h2>
 <p>A pergunta que domina a reunião do Federal Reserve de 8 e 9 de
 dezembro já não é se o banco central americano vai subir os juros, mas
 de quanto — e com que velocidade. O Fed subiu os juros em 0,25 ponto em
@@ -445,8 +456,8 @@ href="https://JPM.COM/insights/markets-and-economy/economy/will-the-federal-rese
 </svg>
 </div>
 <h2
-id="cultura-arte-e-artefacto-duas-maneiras-de-perguntar-ao-passado">4.
-Cultura — Arte e artefacto: duas maneiras de perguntar ao passado</h2>
+id="cultura-arte-e-artefacto-duas-maneiras-de-perguntar-ao-passado">Cultura
+— Arte e artefacto: duas maneiras de perguntar ao passado</h2>
 <p>O que fazemos quando encontramos o passado — tentamos reconstruí-lo
 historicamente ou criar algo novo a partir dele? A pergunta, que o
 historiador intelectual Samuel Woodall coloca no centro de seu ensaio,
@@ -497,9 +508,9 @@ href="https://theintellectualhistorian.com/2026/11/30/art-artefact-past-not-scri
 </svg>
 </div>
 <h2
-id="sociedade-e-educação-a-universidade-empreendedora-pode-ser-mais-que-uma-fábrica-de-empresas">5.
-Sociedade e educação — A universidade empreendedora pode ser mais que
-uma fábrica de empresas?</h2>
+id="sociedade-e-educação-a-universidade-empreendedora-pode-ser-mais-que-uma-fábrica-de-empresas">Sociedade
+e educação — A universidade empreendedora pode ser mais que uma fábrica
+de empresas?</h2>
 <p>A universidade empreendedora pode ser mais que uma fábrica de
 empresas? A pergunta orienta o artigo da pesquisadora nicaraguense Sayda
 Yadira Flores Toruño, publicado na <em>Revista Multi-Ensayos</em>, da
@@ -558,8 +569,8 @@ https://doi.org/10.5377/multiensayos.v12i24.23566)
 </svg>
 </div>
 <h2
-id="ciência-e-tecnologia-a-ia-encontrou-falhas-na-criptografia.-o-que-isso-significa-e-o-que-não-significa">6.
-Ciência e tecnologia — A IA encontrou falhas na criptografia. O que isso
+id="ciência-e-tecnologia-a-ia-encontrou-falhas-na-criptografia.-o-que-isso-significa-e-o-que-não-significa">Ciência
+e tecnologia — A IA encontrou falhas na criptografia. O que isso
 significa — e o que não significa</h2>
 <p>Em três dias, entre 30 de novembro e 2 de dezembro, duas coisas
 aconteceram — e a maior parte das manchetes as misturou. É esse o ponto
@@ -619,8 +630,9 @@ href="https://northsight.ca/insights/did-ai-break-rsa-encryption/">Link</a>
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="entrevista-bruce-schneier-tenham-um-bom-detector-de-bobagens">7.
-Entrevista — Bruce Schneier: “Tenham um bom detector de bobagens”</h2>
+<h2
+id="entrevista-bruce-schneier-tenham-um-bom-detector-de-bobagens">Entrevista
+— Bruce Schneier: “Tenham um bom detector de bobagens”</h2>
 <p><strong>Entrevistado:</strong> Bruce Schneier, criptologista,
 professor em Harvard e membro do conselho da Electronic Frontier
 Foundation. <strong>Entrevistadora:</strong> Marie-Astrid Langer.
@@ -687,9 +699,8 @@ bom detector de bobagens.”</p>
 </svg>
 </div>
 <h2
-id="ensaio-filosófico-schopenhauer-o-mundo-como-vontade-e-representação">8.
-Ensaio filosófico — Schopenhauer: o mundo como vontade e
-representação</h2>
+id="ensaio-filosófico-schopenhauer-o-mundo-como-vontade-e-representação">Ensaio
+filosófico — Schopenhauer: o mundo como vontade e representação</h2>
 <p>No outono de 1865, Friedrich Nietzsche, aos 21 anos, recém-chegado a
 Leipzig para estudar filologia clássica, vivia sem princípios
 fundamentais, sem esperança e sem uma única memória agradável — o
@@ -751,7 +762,7 @@ href="https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-represe
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-literária-ficção-o-ghostwriter-de-agripa">9. Crítica
+<h2 id="crítica-literária-ficção-o-ghostwriter-de-agripa">Crítica
 literária: ficção — O ghostwriter de Agripa</h2>
 <p>Robert Harris se especializou em ser o ghostwriter de obras antigas
 perdidas. Na trilogia Cícero (2006–15), narrada por Tiro, secretário de
@@ -802,8 +813,8 @@ href="https://www.academia.edu/175561067/Agrippa_by_Robert_Harris_Book_review_Th
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="crítica-literária-não-ficção-lincoln-o-chefe-partidário">10.
-Crítica literária: não ficção — Lincoln, o chefe partidário</h2>
+<h2 id="crítica-literária-não-ficção-lincoln-o-chefe-partidário">Crítica
+literária: não ficção — Lincoln, o chefe partidário</h2>
 <p>A tese de <em>Boss Lincoln</em>, de Matthew Pinsker, é que Abraham
 Lincoln se tornou o Grande Emancipador precisamente porque antes
 aprendeu o ofício de chefe partidário pragmático. É essa a tese que
@@ -854,9 +865,9 @@ href="https://matthewpinsker.substack.com/p/review-ny-times-calls-boss-lincoln">
 </svg>
 </div>
 <h2
-id="crítica-de-cinema-e-televisão-behemoth-o-violoncelista-que-não-consegue-se-comprometer">11.
-Crítica de cinema e televisão — <em>Behemoth!</em>: o violoncelista que
-não consegue se comprometer</h2>
+id="crítica-de-cinema-e-televisão-behemoth-o-violoncelista-que-não-consegue-se-comprometer">Crítica
+de cinema e televisão — <em>Behemoth!</em>: o violoncelista que não
+consegue se comprometer</h2>
 <p>Tony Gilroy, o roteirista de <em>A identidade Bourne</em> e o diretor
 de <em>Conduta de risco</em>, voltou ao cinema depois de uma década
 dedicada a <em>Andor</em> e <em>Rogue One</em> com <em>Behemoth!</em>,
@@ -910,9 +921,8 @@ href="https://www.avclub.com/behemoth-review-tony-gilroy-pedro-pascal-olivia-wil
 </svg>
 </div>
 <h2
-id="crítica-de-artes-visuais-o-turner-prize-2026-e-as-anatomias-da-melancolia">12.
-Crítica de artes visuais — O Turner Prize 2026 e as anatomias da
-melancolia</h2>
+id="crítica-de-artes-visuais-o-turner-prize-2026-e-as-anatomias-da-melancolia">Crítica
+de artes visuais — O Turner Prize 2026 e as anatomias da melancolia</h2>
 <p>Um girassol de aço soldado, uma arquitetura barroca de cera de
 abelha, andaimes e esqueletos, padronagens e processos de produção. É
 assim que Robert Barry, na <em>Apollo Magazine</em>, abre sua resenha da
@@ -973,9 +983,9 @@ de dezembro.
 </svg>
 </div>
 <h2
-id="crítica-de-música-tinashe-popstar-a-condição-de-popstar-como-tema">13.
-Crítica de música — Tinashe, <em>Popstar</em>: a condição de popstar
-como tema</h2>
+id="crítica-de-música-tinashe-popstar-a-condição-de-popstar-como-tema">Crítica
+de música — Tinashe, <em>Popstar</em>: a condição de popstar como
+tema</h2>
 <p><em>Popstar</em> é, na avaliação de Anna Gaca na <em>Pitchfork</em>,
 o melhor e mais corajoso álbum de Tinashe — “mais ambicioso, mais focado
 e sem esforço em sintonia com o espírito do tempo. É o melhor álbum pop
@@ -1026,8 +1036,8 @@ href="https://pitchfork.com/reviews/albums/tinashe-popstar/">Link</a>
 <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
 </svg>
 </div>
-<h2 id="leituras-recomendadas-e-ideias-do-dia">14. Leituras recomendadas
-e ideias do dia</h2>
+<h2 id="leituras-recomendadas-e-ideias-do-dia">Leituras recomendadas e
+ideias do dia</h2>
 <h3 id="leituras-recomendadas">Leituras recomendadas</h3>
 <ol type="1">
 <li><p><strong>SITG-Consulting, “OpenAI, Anthropic Cryptography
