@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <title>Acervo — Mutações</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/400.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/700.css');
+
 /* Mutações — folha de estilo da edição em HTML.
    Identidade editorial: sóbria, precisa, elegante.
    Coluna estreita, texto serifado, rótulos de seção discretos.
    Imagens com no máximo 600 px, conforme a CONFIG.md.
    Tom: sépia (fundo #f4ecd8, texto #433422).
+   Tipografia (decisão de 2026-12-10): Newsreader para o texto,
+   Geist Sans para os parágrafos das fontes, Inter para os rótulos
+   (cabeçalho, rótulos de seção e acervo). As fontes web vêm por @import
+   no topo deste arquivo (Google Fonts: Newsreader e Inter; Fontsource
+   via jsDelivr: Geist Sans); sem conexão, valem os fallbacks
+   (Georgia para o texto, sans de sistema para fontes e rótulos).
+   O Gmail não carrega fontes web: no e-mail vale o fallback.
    Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
    grandes e pretos, rótulos de editoria em versalete com acento vermelho,
    links azuis, régua forte no cabeçalho.
@@ -26,7 +37,7 @@ body {
   margin: 0;
   background: #f4ecd8;
   color: #433422;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
   font-size: 18px;
   line-height: 1.7;
   padding: 0 16px;
@@ -49,7 +60,7 @@ body > * {
 
 /* Data e número da edição, em versalete, no canto direito, acima da régua */
 p.cabecalho {
-  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   font-size: 13px;
   font-variant: small-caps;
   letter-spacing: 0.1em;
@@ -90,7 +101,7 @@ h1 + p + p {
 
 /* Rótulo da seção: o nome fixo, sem numeração */
 p.secao {
-  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -113,6 +124,7 @@ h2 {
    não serve mais e ainda atingia o primeiro parágrafo das seções sem
    fontes e a primeira leitura da seção 12) */
 p.fontes {
+  font-family: 'Geist Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.6;
   color: #6f6250;
@@ -201,13 +213,14 @@ p strong {
 
 /* Acervo: links das edições anteriores, no fim da página */
 .acervo {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   text-align: center;
   font-size: 15px;
   line-height: 1.6;
 }
 
 .acervo-titulo {
-  font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   font-size: 13px;
   font-weight: bold;
   font-variant: small-caps;
