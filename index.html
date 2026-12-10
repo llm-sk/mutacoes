@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutações — 10 de dezembro de 2026</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/400.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/700.css');
+
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Tipografia (decisão de 2026-12-10): Newsreader para o texto,
+   Geist Sans para os parágrafos das fontes, Inter para os rótulos
+   (cabeçalho, rótulos de seção e acervo). As fontes web vêm por @import
+   no topo deste arquivo (Google Fonts: Newsreader e Inter; Fontsource
+   via jsDelivr: Geist Sans); sem conexão, valem os fallbacks
+   (Georgia para o texto, sans de sistema para fontes e rótulos).
+   O Gmail não carrega fontes web: no e-mail vale o fallback.
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+html, body {
+  /* Sem rolagem horizontal: nada nesta página foi feito para ser mais largo
+     que a coluna, e um único trecho comprido sem quebra (ex.: um segmento
+     de URL com underlines) já criava uma margem ao puxar para o lado no
+     celular. `clip` não corta conteúdo, só impede o arraste lateral. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+  /* URLs longas quebram no meio da palavra quando precisam: sem isto, um
+     segmento sem oportunidade de quebra (ex.: o trecho com underlines da
+     URL do Eisenkot, 60 caracteres) estoura a coluna estreita do celular. */
+  overflow-wrap: break-word;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 18px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo da seção: o nome fixo, sem numeração */
+p.secao {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
+   texto (a classe vem do pré-processamento; o seletor antigo `h2 + p`
+   não serve mais e ainda atingia o primeiro parágrafo das seções sem
+   fontes e a primeira leitura da seção 12) */
+p.fontes {
+  font-family: 'Geist Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+p.fontes a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Acervo: links das edições anteriores, no fim da página */
+.acervo {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.acervo-titulo {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  color: #9e1b1b;
+}
+
+.acervo ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.acervo li {
+  margin: 4px 0;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 18px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">
+10 de dezembro de 2026 · Edição nº 7
+</p>
+<h1 id="mutações">Mutações</h1>
+<p><em>Compreender o mundo em transformação</em></p>
+<p>Nesta edição: na Alemanha, a extrema direita assume um governo
+estadual com votos emprestados no sigilo; em Israel, o voto de confiança
+que pode encerrar o mandato de Netanyahu está marcado para depois do
+fechamento desta edição; no Brasil, o pacote fiscal foi aprovado na
+Câmara e os juros não cederam nem aqui nem nos Estados Unidos; os museus
+discutem quem decide o que fica e o que volta; três direitos chegam
+cercados de condições; o oceano esconde um sumidouro de carbono maior do
+que se imaginava; Carlos Vainer diz que o governo negocia sem fazer
+embate político; Nina da Hora pergunta se o mundo cabe num número; a
+prova da Hipótese de Riemann existe — e ninguém a compreende; três
+romances calam o que as famílias não dizem; três livros contam o que
+sobrevive ao fim dos impérios; e três discos de retorno testam o que
+voltar quer dizer.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Panorama
+</p>
+<h2 id="decidir-sem-maioria-e-com-que-legitimidade">Decidir sem maioria
+— e com que legitimidade</h2>
+<p>A pergunta do dia não é quem venceu, e sim o que legitima quem decide
+sem ter vencido. Na Saxônia-Anhalt, Ulrich Siegmund, da AfD, foi eleito
+primeiro-ministro estadual com 44 votos num parlamento em que seu
+partido tem 39 cadeiras: ao menos cinco parlamentares de outras legendas
+votaram nele, em votação secreta, e ninguém sabe quem são. Em Israel, o
+voto de confiança que pode encerrar o mandato de Benjamin Netanyahu está
+marcado para as 17h30 locais, 12h30 em Brasília — depois do fechamento
+desta edição — e a maioria de 62 votos que o Soufan Center atribui a
+Gadi Eisenkot é contestada por dissidentes do próprio campo. A seção de
+Política desenvolve os dois casos.</p>
+<p>No Brasil, a Câmara concluiu na noite de quarta-feira a votação do
+pacote fiscal do governo, e os bancos centrais decidiram no mesmo dia: o
+Copom manteve a Selic em 13,75% pela segunda reunião seguida, e o
+Federal Reserve subiu o juro americano para 4,00%–4,25%, sinalizando
+mais duas altas em 2027. O ajuste chega pela receita, não pelo gasto; o
+juro sobe lá e pausa aqui — e a decisão de Washington é um dos motivos
+da pausa de Brasília. A seção de Economia desenvolve o tema.</p>
+<p>A mesma pergunta atravessa o resto da edição por outros caminhos. A
+seção de Cultura pergunta quem decide o que fica no museu — e quem conta
+a história — em Londres, na África do Sul e no Rio. A seção de Sociedade
+e Cotidiano mostra três direitos que chegam cercados de condições: as
+vagas nas federais, a pílula abortiva na Coreia do Sul, a baixa por
+menopausa na Espanha. A seção de Ciência e tecnologia mapeia as
+florestas do mar e o carbono que o oceano esconde — e o que o
+aquecimento ameaça.</p>
+<p>Governos formados com votos que não são seus, ajustes negociados sem
+embate político, direitos anunciados e mediados: o dia é uma sucessão de
+decisões cuja legitimidade não está no anúncio, e sim no que vem depois
+dele. A entrevista com Carlos Vainer, ligada à seção de Política, diz
+isso sem rodeios — o dramático não é negociar, é recusar o embate
+político. O resto da edição mede o preço dessa recusa em cada campo.</p>
+<p class="fontes">
+<strong>Fonte:</strong> MENDES, Valéria. <em>Extrema direita conquista
+governo estadual na Alemanha pela primeira vez desde 1945</em>.
+<em>Gazeta do Paraná</em>, 8 dez. 2026. Disponível em: <a
+href="https://gazetadoparana.com.br/global/extrema-direita-conquista-governo-estadual-na-alemanha-pela-primeira-vez-desde-1945"
+class="uri">https://gazetadoparana.com.br/global/extrema-direita-conquista-governo-estadual-na-alemanha-pela-primeira-vez-desde-1945</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Fractious Israeli Coalition Is Poised to
+Sideline Netanyahu</em>. <em>The Soufan Center</em>, 10 dez. 2026.
+Disponível em: <a
+href="https://thesoufancenter.org/intelbrief-2026-december-10/"
+class="uri">https://thesoufancenter.org/intelbrief-2026-december-10/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>U.S. Fed hikes interest rate to tame
+persistent inflation</em>. <em>China Economic Net</em> (Xinhua), 9 dez.
+2026. Disponível em: <a
+href="http://en.ce.cn/main/latest/202612/t20261210_3325923.shtml"
+class="uri">http://en.ce.cn/main/latest/202612/t20261210_3325923.shtml</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Política
+</p>
+<h2 id="quem-manda-quando-ninguém-tem-maioria">Quem manda quando ninguém
+tem maioria?</h2>
+<p>Dois governos nascem sem que ninguém tenha vencido de fato. Na
+Saxônia-Anhalt, Ulrich Siegmund, da AfD, já foi eleito primeiro-ministro
+estadual com 44 votos num parlamento em que seu partido tem 39 cadeiras:
+ao menos cinco parlamentares de outras legendas votaram nele, em votação
+secreta, e ninguém sabe quem são. Em Israel, o voto de confiança que
+pode encerrar o mandato de Benjamin Netanyahu está marcado para as 17h30
+locais, 12h30 em Brasília — depois do fechamento desta edição. A
+pergunta é a mesma nos dois casos: o que legitima um governo quando
+ninguém tem maioria?</p>
+<p>Jan-Werner Müller, no blog da <em>London Review of Books</em>,
+desconfia da metáfora que organiza o noticiário europeu: a da “onda”
+populista, ou do “tsunami”, na expressão de Nigel Farage. Müller
+sustenta que não há evidência de grandes deslocamentos da opinião sobre
+refugiados ou sobre a União Europeia e que a extrema direita, com cerca
+de um quarto dos votos no continente, cresce sobretudo pela mobilização
+de quem antes não votava e pelo derrotismo da centro-direita, que copia
+a sua retórica ou entra em coalizão com ela. Quando a centro-direita
+imita, os eleitores preferem o original.</p>
+<p>A eleição de Siegmund parece confirmar a narrativa da onda — e ao
+mesmo tempo desmenti-la. É a primeira vez desde 1945 que uma legenda de
+extrema direita assume um governo estadual alemão. Mas a aritmética não
+é a de uma maré: a AfD teve 43,8% dos votos em setembro e 39 cadeiras;
+Siegmund precisava de 42 votos e obteve 44, na segunda votação, depois
+de faltar um voto na primeira. O governo nasceu de votos que não são
+seus, emprestados no sigilo. O chanceler Merz reconheceu o resultado;
+Siegmund rejeitou o rótulo de extrema direita e prometeu governar
+democraticamente. Milhares protestaram em Magdeburgo.</p>
+<p>Em Israel, a aritmética é ainda mais frágil. Gadi Eisenkot contava
+com a promessa de abstenção da Lista Conjunta, de dez cadeiras, e fechou
+na quarta-feira um acordo entre o seu Yashar e o Judaísmo Unido da Torá,
+de sete cadeiras — o que, segundo o Soufan Center, daria 62 votos,
+maioria sem apoio árabe. Mas a contagem é contestada: ao menos dois
+deputados do UTJ podem não votar pela confiança, e um deputado do
+Yashar, Elyasaf Peretz, anunciou voto contrário. A coalizão reúne
+direita, centro e esquerda unidas apenas por tirar Netanyahu — e
+divididas sobre trabalhar com as listas árabes e sobre a isenção de
+serviço militar para estudantes de seminário exigida pelo UTJ.</p>
+<p>Não é a onda que decide, e sim a soma de votos emprestados,
+abstenções negociadas e dissidências contidas. Em Magdeburgo, o cordão
+sanitário rompeu-se no sigilo de uma votação secreta; em Jerusalém, o
+governo que pode nascer hoje depende de uma maioria de 62 votos que
+talvez não exista. A legitimidade, nos dois casos, não vem de um mandato
+claro, mas de uma aritmética contada e recontada. Juízo editorial: um
+governo formado por votos que não são seus pode ser legítimo; o que não
+pode é fingir que foi eleito por uma maioria que não tem.</p>
+<p class="fontes">
+<strong>Fonte:</strong> MÜLLER, Jan-Werner. <em>No Wave</em>. <em>London
+Review of Books</em>, 4 dez. 2026. Disponível em: <a
+href="https://www.lrb.co.uk/blog/2026/december/no-wave"
+class="uri">https://www.lrb.co.uk/blog/2026/december/no-wave</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> MENDES, Valéria. <em>Extrema direita conquista
+governo estadual na Alemanha pela primeira vez desde 1945</em>.
+<em>Gazeta do Paraná</em>, 8 dez. 2026. Disponível em: <a
+href="https://gazetadoparana.com.br/global/extrema-direita-conquista-governo-estadual-na-alemanha-pela-primeira-vez-desde-1945"
+class="uri">https://gazetadoparana.com.br/global/extrema-direita-conquista-governo-estadual-na-alemanha-pela-primeira-vez-desde-1945</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Fractious Israeli Coalition Is Poised to
+Sideline Netanyahu</em>. <em>The Soufan Center</em>, 10 dez. 2026.
+Disponível em: <a
+href="https://thesoufancenter.org/intelbrief-2026-december-10/"
+class="uri">https://thesoufancenter.org/intelbrief-2026-december-10/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Economia
+</p>
+<h2 id="o-ajuste-pela-receita-e-o-juro-que-não-cede">O ajuste pela
+receita e o juro que não cede</h2>
+<p>Na mesma quarta-feira, 9 de dezembro, três decisões desenharam o
+quadro que 2027 vai herdar: a Câmara aprovou o pacote fiscal do governo,
+o Copom manteve a Selic em 13,75% pela segunda reunião seguida e o
+Federal Reserve subiu o juro americano para 4,00%–4,25%. As três apontam
+na mesma direção — aperto monetário e ajuste fiscal avançando juntos —
+mas por canais diferentes e em ritmos diferentes. O ajuste brasileiro
+chega pela receita, não pelo gasto; o juro americano sobe enquanto o
+brasileiro pausa; e a decisão de Washington é, ela mesma, um dos motivos
+da pausa de Brasília.</p>
+<p>O plenário da Câmara concluiu a votação do PL 6.155/2026 por volta
+das 23h30 de quarta-feira: texto-base aprovado por 361 votos a 122, na
+forma do substitutivo do relator Claudio Cajado (PP-BA), e o texto segue
+para o Senado. As medidas centrais: Cide-Digital de 5% sobre a receita
+bruta no Brasil das grandes empresas de tecnologia; CSLL dos bancos de
+20% para 25% a partir de abril de 2027; IR de 5% para pessoas físicas
+sobre LCI, CRI, LCA e CRA; retenção da Receita sobre repasses ao Sistema
+S dobrada de 3,5% para 7%; e absorção do Imposto Seletivo, a partir de 2
+de fevereiro de 2027. Retirados do texto, sob pressão de bancadas: o IR
+mínimo de 10% sobre produtores rurais com renda acima de R$ 600 mil por
+ano e a legalização dos cigarros eletrônicos. A expectativa de
+arrecadação é de cerca de R$ 18 bilhões em 2027.</p>
+<p>O Copom, na última reunião de 2026, decidiu por unanimidade manter a
+Selic em 13,75% ao ano, sem dar pistas sobre os próximos passos. O
+comunicado fala em taxa “substancialmente contracionista”, “expectativas
+de inflação mais elevadas” e “desaceleração da atividade econômica
+doméstica mais acentuada” — um cenário que demanda “serenidade e
+cautela”. Entre os motivos: tensões cambiais, a guerra no Oriente Médio
+e o El Niño. E a ligação com Washington é expressa: as perspectivas
+cambiais “pioraram com a alta dos juros básicos nos Estados Unidos”. O
+IPCA-15 de novembro ficou em 0,22%, mas o acumulado em doze meses subiu
+para 4,64%, acima do teto da meta de 4,5%.</p>
+<p>O Fed elevou a faixa dos juros em 0,25 ponto percentual, para
+4,00%–4,25%, por 12 votos a 0 — alta amplamente antecipada, a segunda em
+três meses. O comunicado mantém que a atividade se expande “a um ritmo
+forte”, mas “a inflação permanece elevada”; o núcleo do PCE subiu 3,3%
+em outubro, o maior desde novembro de 2023. O dot plot projeta mediana
+de 4,6% para o fim de 2027, ante 4,1% em setembro — mais duas altas em
+2027. A decisão veio apesar da pressão intensificada do presidente
+Donald Trump por juros menores.</p>
+<p>O que 2027 herdou de 9 de dezembro é um ajuste em duas velocidades: o
+Brasil arrecada mais sem cortar o gasto — a PEC dos gastos, cuja votação
+no Senado seria retomada às 10h de hoje, ainda não tinha desfecho quando
+esta edição fechou —, enquanto os dois bancos centrais apertam por
+inflação acima da meta, cada um no seu tempo. Juízo editorial: o pacote
+é um ajuste negociado sem embate político sobre o gasto; o juro que não
+cede é o preço da inflação que também não cede.</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Câmara aprova projeto de pacote fiscal do
+governo</em>. <em>Agência Brasil</em>, 10 dez. 2026. Disponível em: <a
+href="https://www.jornalribeirao.com.br/brasil-e-mundo/2026/12/26295-camara-aprova-projeto-de-pacote-fiscal-do-governo.html"
+class="uri">https://www.jornalribeirao.com.br/brasil-e-mundo/2026/12/26295-camara-aprova-projeto-de-pacote-fiscal-do-governo.html</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> MÁXIMO, Wellton. <em>Copom mantém Selic em
+13,75% ao ano pela segunda vez seguida</em>. <em>Agência Brasil</em>, 9
+dez. 2026. Disponível em: <a
+href="https://revistamanauara.com.br/copom-mantem-selic-em-13-75-ao-ano-pela-segunda-vez-seguida/"
+class="uri">https://revistamanauara.com.br/copom-mantem-selic-em-13-75-ao-ano-pela-segunda-vez-seguida/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>U.S. Fed hikes interest rate to tame
+persistent inflation</em>. <em>China Economic Net</em> (Xinhua), 9 dez.
+2026. Disponível em: <a
+href="http://en.ce.cn/main/latest/202612/t20261210_3325923.shtml"
+class="uri">http://en.ce.cn/main/latest/202612/t20261210_3325923.shtml</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Cultura
+</p>
+<h2 id="quem-decide-o-que-fica-no-museu-e-quem-conta-a-história">Quem
+decide o que fica no museu — e quem conta a história?</h2>
+<p>Em Londres, em Pretória e no Rio, a mesma pergunta atravessa os
+museus nesta semana: quem tem autoridade para decidir o que permanece
+exposto e o que volta para casa? O museu aparece nas três fontes não
+como depósito neutro, mas como lugar de disputa sobre memória, posse e
+narrativa. A divergência está nas respostas: no Reino Unido, a decisão é
+jurídica e ainda incerta; na África do Sul, o Estado audita a si mesmo e
+cobra devoluções da Europa ao mesmo tempo em que devolve o que herdou;
+no Brasil, a disputa se dá dentro da instituição, com a arte
+multiplicando as versões de um mesmo arquivo judicial.</p>
+<p>No Reino Unido, a secretária de Cultura Lisa Nandy ordenou a revisão
+da Charities Act 2022, que hoje permite à maioria dos museus transferir
+objetos por obrigação moral, mas exclui dezesseis instituições nacionais
+— entre elas o British Museum — dessa possibilidade para itens
+contestados. O Department for Culture, Media and Sport confirmou que a
+lei será revista “na sua totalidade”, com decisão esperada para o início
+de 2027. Levantar a exclusão também contornaria a British Museum Act
+1963, que impede o museu de se desfazer de itens do acervo. A Grécia
+reivindica a devolução permanente das Esculturas do Partenon; o museu
+alega que Elgin tinha permissão escrita otomana. Nada foi decidido: o
+corpo da matéria usa sempre “poderia”.</p>
+<p>Na África do Sul, o presidente Cyril Ramaphosa defende, em sua carta
+semanal, que a devolução do patrimônio africano roubado é “uma questão
+de justiça, de restauração da dignidade”, não um ato de generosidade.
+Afirma que a África do Sul herdou coleções de tesouros culturais e
+restos ancestrais adquiridos por seus antecessores coloniais e do
+apartheid e está comprometida a devolvê-los. Cita a devolução, em 2026,
+de uma escultura em pedra-sabão do pássaro Hungwe ao Zimbábue. Uma
+segunda página oficial corrobora os números: auditorias ordenadas em
+outubro de 2026; o Ditsong identificou cerca de 260 restos humanos
+recolhidos de forma antiética.</p>
+<p>No Rio de Janeiro, o Museu da Justiça inaugurou em 4 de dezembro, até
+5 de março de 2027, a exposição “Um desastre, três (ou quatro) versões”,
+com curadoria de Lisette Lagnado, cerca de quarenta obras de quinze
+artistas, a maioria inédita e criada para a mostra, no terceiro andar do
+antigo Palácio da Justiça. A pesquisa parte de três casos — o processo
+de Inês Etienne Romeu, a morte de Juscelino Kubitschek e a Chacina da
+Candelária — para investigar arte, justiça, memória e política antes e
+depois da Constituição de 1988. A curadora afirma que o acervo
+documental é ambíguo e exige complementação por outras memórias, “de
+corpos subservientes não ‘catalogados’, a fim de não reproduzir a
+tecnologia do arquivo”.</p>
+<p>Três maneiras de acertar as contas com o passado, e três lugares
+diferentes para a decisão: o conselho de curadores em Londres, o Estado
+que se audita em Pretória, a arte que reescreve o arquivo no Rio. Em
+nenhum dos casos a história se resolve por decreto: em Londres, a lei
+pode mudar e ainda assim nada devolver; na África do Sul, devolver é
+apresentado como justiça, mas depende de auditorias e negociações; no
+Brasil, a multiplicação das versões é a própria resposta. Juízo
+editorial: o museu deixou de ser o lugar onde o passado descansa e
+passou a ser o lugar onde ele é julgado.</p>
+<p><img
+src="https://www.revistamuseu.com.br/site/images/revista-museu/noticias/not_2026/not_2026_12/museu_RJ_3.jpg"
+alt="Vista da exposição “Um desastre, três (ou quatro) versões”, com obra de Márcia Falcão no Tribunal Pleno do Museu da Justiça, no Rio de Janeiro" />
+<em>Vista da exposição “Um desastre, três (ou quatro) versões”, com obra
+de Márcia Falcão no Tribunal Pleno. Foto: Luis Alvarenga — Cedae. Fonte:
+<a
+href="https://www.revistamuseu.com.br/site/br/noticias/nacionais/27606-03-12-2026-exposicao-coloca-em-dialogo-arte-historia-e-justica-sob-a-otica-da-constituicao-cidada.html">Revista
+Museu</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>UK Reviews Law That Stops British Museum
+Returning Parthenon Sculptures</em>. <em>Greek City Times</em>, 10 dez.
+2026. Disponível em: <a
+href="https://greekcitytimes.gr/greek-news/uk-review-charities-act-british-museum-parthenon-sculptures/"
+class="uri">https://greekcitytimes.gr/greek-news/uk-review-charities-act-british-museum-parthenon-sculptures/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> RAMAPHOSA, Cyril. <em>Africa must work together
+to bring its heritage home</em>. <em>The Presidency</em>, 7 dez. 2026.
+Disponível em: <a href="https://www.thepresidency.gov.za/node/10649"
+class="uri">https://www.thepresidency.gov.za/node/10649</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Exposição coloca em diálogo arte, história e
+justiça sob a ótica da Constituição Cidadã</em>. <em>Revista Museu</em>,
+3 dez. 2026. Disponível em: <a
+href="https://www.revistamuseu.com.br/site/br/noticias/nacionais/27606-03-12-2026-exposicao-coloca-em-dialogo-arte-historia-e-justica-sob-a-otica-da-constituicao-cidada.html"
+class="uri">https://www.revistamuseu.com.br/site/br/noticias/nacionais/27606-03-12-2026-exposicao-coloca-em-dialogo-arte-historia-e-justica-sob-a-otica-da-constituicao-cidada.html</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Sociedade e Cotidiano
+</p>
+<h2 id="o-reconhecimento-chega-mas-com-condições">O reconhecimento
+chega, mas com condições</h2>
+<p>Três decisões de dezembro reconhecem uma demanda da vida cotidiana —
+o acesso à universidade pública no Brasil, a autonomia reprodutiva na
+Coreia do Sul e a saúde da mulher trabalhadora na Espanha — mas cada uma
+vem cercada de condições que adiam ou limitam o efeito. Nas três, uma
+instituição amplia o acesso a algo antes negado ou ignorado, respondendo
+a uma demanda antiga e coletiva. A pergunta que a justaposição responde
+é outra: quem decide quando um direito sai do papel e entra na vida
+cotidiana?</p>
+<p>No Brasil, o Ministério da Educação destinou 13.522 vagas de
+servidores às universidades federais, em portarias publicadas no Diário
+Oficial da União de quarta-feira, 9 de dezembro: 9.991 para técnicos
+administrativos e 3.531 para professores. A distribuição consta das
+Portarias nº 844 e nº 845, assinadas pelo ministro Leonardo Barchini; a
+destinação dos códigos permite a cada universidade abrir seu concurso,
+no seu próprio cronograma. No ranking das portarias, a UTFPR lidera com
+430 vagas, seguida da UFPE, com 390, e da UFRJ, com 344. É uma decisão
+de expansão, mas a condição está no próprio desenho: as vagas serão
+preenchidas por concursos organizados por cada universidade, e ainda não
+há editais nem datas de inscrição.</p>
+<p>Na Coreia do Sul, o Ministério da Segurança Alimentar e de
+Medicamentos aprovou o Mifegymiso, medicamento oral para interrupção da
+gravidez, autorizando a Hyundai Pharm a importá-lo e vendê-lo. São dois
+fármacos em sequência: mifepristona e misoprostol. A Hyundai Pharm pediu
+aprovação em 2021 e em 2023 e retirou os dois pedidos antes de um
+terceiro, em dezembro de 2024. Aprovada primeiro na França, em 1988,
+está autorizada em cerca de cem países. A aprovação chega sete anos
+depois da decisão do Tribunal Constitucional que descriminalizou o
+aborto — um atraso que é, em si, parte da história: o direito
+reconhecido só agora ganha o instrumento que o torna praticável no
+cotidiano.</p>
+<p>Na Espanha, desde 1º de dezembro entrou em vigor o Real Decreto-lei
+31/2026, de 20 de outubro, que cria duas novas situações especiais de
+incapacidade temporal: a patologia limitante por transtorno menopáusico
+secundário codificado — com assistência do serviço público de saúde e
+impedimento para o trabalho — e as lesões provocadas por cônjuge ou
+ex-cônjuge, em casos de violência de gênero. Em ambos os casos não se
+exige período mínimo de cotização e o subsídio começa no dia seguinte à
+baixa. Mas a condição é precisa: o direito existe para a patologia
+codificada por médico do serviço público, não para a menopausa em
+si.</p>
+<p>Três reconhecimentos, três mediações: o concurso que ainda não
+existe, o medicamento que demorou sete anos, o código que decide o que é
+doença. Em nenhum dos casos o Estado nega a demanda; em todos, ele a
+devolve com condições — e são as condições, mais do que o anúncio, que
+decidem quando o direito entra na vida cotidiana. Juízo editorial: o que
+transforma um direito anunciado em direito vivido é o que vem depois do
+anúncio — o edital, a prescrição, o código.</p>
+<p><img
+src="https://maisminas.com.br/wp-content/uploads/2026/12/fachada-ministerio-da-educacao-mec-1024x681.webp"
+alt="Fachada do Ministério da Educação, em Brasília" /> <em>Fachada do
+Ministério da Educação, em Brasília. Foto: Senado Federal/Wikimedia
+Commons (CC BY 2.0). Fonte: <a
+href="https://maisminas.com.br/educacao/governo-federal-publica-portarias-distribuindo-13-522-vagas-para-universidades-federais-veja-o-ranking-por-universidade/">Mais
+Minas</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Governo federal publica portarias
+distribuindo 13.522 vagas para universidades federais; veja o ranking
+por universidade</em>. <em>Mais Minas</em>, 9 dez. 2026. Disponível em:
+<a
+href="https://maisminas.com.br/educacao/governo-federal-publica-portarias-distribuindo-13-522-vagas-para-universidades-federais-veja-o-ranking-por-universidade/"
+class="uri">https://maisminas.com.br/educacao/governo-federal-publica-portarias-distribuindo-13-522-vagas-para-universidades-federais-veja-o-ranking-por-universidade/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> JANG, Gu-seul. <em>South Korea approves abortion
+pill Mifegymiso for import and sale</em>. <em>Korea JoongAng Daily</em>,
+9 dez. 2026. Disponível em: <a
+href="https://www.koreajoongangdaily.com/korea/korea-approves-abortion-pill-mifegymiso/13013926"
+class="uri">https://www.koreajoongangdaily.com/korea/korea-approves-abortion-pill-mifegymiso/13013926</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> FERNÁNDEZ, Marta. <em>Ya ha entrado en vigor: la
+Seguridad Social modifica el cálculo de las bajas médicas y reconoce una
+nueva incapacidad por trastornos menopáusicos</em>. <em>Europa
+Press</em>, 1 dez. 2026. Disponível em: <a
+href="https://vozdemadrid.com/ya-ha-entrado-en-vigor-la-seguridad-social-modifica-el-calculo-de-las-bajas-medicas-y-reconoce-una-nueva-incapacidad-por-trastornos-menopausicos/"
+class="uri">https://vozdemadrid.com/ya-ha-entrado-en-vigor-la-seguridad-social-modifica-el-calculo-de-las-bajas-medicas-y-reconoce-una-nueva-incapacidad-por-trastornos-menopausicos/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Ciência e tecnologia
+</p>
+<h2 id="o-carbono-que-o-oceano-esconde-e-o-que-o-aquecimento-ameaça">O
+carbono que o oceano esconde — e o que o aquecimento ameaça</h2>
+<p>Há florestas no mar que a ciência mal começou a medir — e já há
+florestas no mar que o aquecimento está desfazendo. Três estudos tratam
+as algas marinhas como atores importantes e subestimados do ciclo do
+carbono e da biodiversidade: uma floresta tropical recém-mapeada no
+Brasil, o sargaço flutuante do Atlântico levando muito mais carbono ao
+fundo do mar do que se pensava, e as florestas de kelp temperadas como
+habitat estruturante até o nível microbiano. A divergência é o sentido
+do movimento — descoberta de um lado, colapso do outro. Uma incerteza
+comum: quanto do carbono capturado fica de fato sequestrado por longo
+prazo.</p>
+<p>Pesquisadores brasileiros identificaram a maior floresta marinha
+tropical do mundo, no Banco dos Abrolhos, entre o sul da Bahia e o norte
+do Espírito Santo: cerca de 14,5 mil quilômetros quadrados — doze vezes
+o município do Rio de Janeiro —, podendo chegar a mais de 20 mil.
+Parceria entre UFRJ, UFES e PUC-Rio, publicada na <em>Current
+Biology</em>, o mapeamento levou quase dez anos, com 81 estações
+submersas monitoradas desde 2016. A produtividade primária líquida é de
+cerca de 500 mil toneladas de carbono por ano; cerca de 50 mil toneladas
+seriam sequestradas anualmente, sobretudo pelo transporte de fragmentos
+de algas para águas profundas, onde podem permanecer por milhares ou
+milhões de anos.</p>
+<p>No Atlântico, uma equipe internacional liderada por Linda
+Amaral-Zettler, do instituto neerlandês NIOZ, mediu o sargaço do Grande
+Cinturão Atlântico de Sargassum da superfície ao fundo do mar, numa
+expedição de um mês no navio <em>Pelagia</em>, em 2024; os resultados
+foram publicados no <em>PNAS</em> em 30 de novembro de 2026. A biomassa
+flutuante média é de 3,3 a 5,5 toneladas por quilômetro quadrado. A mais
+de 4 quilômetros de profundidade, o sargaço apareceu em todas as fotos
+do fundo — antes, em uma de cada sete —, com média estimada de 17
+toneladas por quilômetro quadrado. Em carbono: cerca de 380 miligramas
+por metro quadrado, mais de três vezes o normal no fundo do mar na
+região. Mas os valores valem para as partes mais densas do cinturão, o
+carbono quase cai pela metade na descida e não se sabe por quanto tempo
+o restante permanece no fundo.</p>
+<p>Na costa do Maine, nos Estados Unidos, o movimento é o inverso: as
+florestas de kelp estão sendo tomadas por tapetes de algas baixas à
+medida que o oceano aquece — e a mudança altera o ecossistema até o
+nível microbiano. Em seis locais, a equipe do Bigelow Laboratory
+combinou mergulhos, metagenômica e metabolômica: recifes de kelp e de
+turf têm microrganismos diferentes, produzindo e usando conjuntos
+distintos de compostos químicos. A perda do kelp já afetava
+biodiversidade, ciclagem de nutrientes e cadeias alimentares; agora se
+mostra que ela reverbera até as escalas microbianas.</p>
+<p>Descoberta, ampliação e colapso: o oceano esconde um sumidouro de
+carbono maior do que se imaginava e, ao mesmo tempo, perde as florestas
+que o sustentam. Juízo editorial: proteger esses ecossistemas é proteger
+um serviço que a contabilidade climática ainda não sabe precificar — e
+que o aquecimento já está cobrando.</p>
+<p><img
+src="https://imagens.ebc.com.br/3VLBxON4wW55TL0zDtNRR1-45D4=/754x0/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/07/2o7a1219.jpg?itok=vED8C08Z"
+alt="Conjunto de algas fica no Banco dos Abrolhos, entre Bahia e Espírito Santo" />
+<em>Conjunto de algas no Banco dos Abrolhos, entre Bahia e Espírito
+Santo. Foto: Ricardo Gomes/Instituto Mar Urbano. Fonte: <a
+href="https://www.ecycle.com.br/cientistas-mapeiam-maior-floresta-marinha-tropical-do-mundo-no-brasil/">eCycle</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Cientistas mapeiam a maior floresta marinha
+tropical do mundo no litoral do Brasil</em>. <em>ClimaInfo</em>, 7 dez.
+2026. Disponível em: <a
+href="https://climainfo.org.br/2026/12/07/cientistas-mapeiam-a-maior-floresta-marinha-tropical-do-mundo-no-litoral-do-brasil/"
+class="uri">https://climainfo.org.br/2026/12/07/cientistas-mapeiam-a-maior-floresta-marinha-tropical-do-mundo-no-litoral-do-brasil/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Zinkend Sargassum brengt aanzienlijke
+hoeveelheden koolstof naar de diepzeebodem</em>. <em>NIOZ</em>, 30 nov.
+2026. Disponível em: <a
+href="https://www.nioz.nl/nl/nieuws-en-blogs/nieuws/zinkend-sargassum-brengt-aanzienlijke-hoeveelheden-koolstof-naar-de"
+class="uri">https://www.nioz.nl/nl/nieuws-en-blogs/nieuws/zinkend-sargassum-brengt-aanzienlijke-hoeveelheden-koolstof-naar-de</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Kelp Forest Loss Reverberates Down to
+Microbial Level</em>. <em>Bigelow Laboratory for Ocean Sciences</em>, 31
+ago. 2026. Disponível em: <a
+href="https://www.bigelow.org/news/articles/2026-08-31.html"
+class="uri">https://www.bigelow.org/news/articles/2026-08-31.html</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Entrevista
+</p>
+<h2
+id="carlos-vainer-o-mau-passo-inicial-de-um-governo-que-negocia-sem-embate">Carlos
+Vainer: o mau passo inicial de um governo que negocia sem embate</h2>
+<p><img
+src="https://www.ihu.unisinos.br/images/ihu/2026/11/25-11_ajuste_fiscal_foto_vinicius_loures_camara_dos_deputados.jpg"
+alt="Carlos Vainer falando ao microfone" /> <em>Carlos Vainer. Foto:
+Vinicius Loures/Câmara dos Deputados. Fonte: <a
+href="https://ihu.unisinos.br/673781-30-dias-pos-reeleicao-o-dramatico-desse-estado-da-politica-eleitoral-nao-e-que-ele-negocia-e-que-se-recusa-a-fazer-qualquer-embate-politico-entrevista-especial-com-carlos-vainer">Instituto
+Humanitas Unisinos – IHU</a>.</em></p>
+<p>Ligada à seção de Política. Patrícia Fachin entrevista Carlos Vainer
+— economista, sociólogo e professor emérito da UFRJ — para o Instituto
+Humanitas Unisinos – IHU (25 nov. 2026), trinta dias depois da reeleição
+de Lula e dois dias depois de a Câmara aprovar o ajuste fiscal. A
+pergunta que organiza a conversa é a do fio do dia: um governo eleito
+sem maioria pode governar negociando tudo — e com que legitimidade?</p>
+<p>Vainer começa pelas formas e pelo conteúdo do pacote. Nas formas,
+Lula descumpre a promessa de “ouvir as ruas”: a medida foi enviada em
+regime de urgência, negociada com Davi Alcolumbre, sem discussão pública
+— “um velho modo de governar”. No conteúdo, o governo adere à “cartilha
+da austeridade fiscal” e penaliza o “calote da dívida social” para
+preservar o pagamento da dívida financeira. É o “mau passo inicial” do
+quarto mandato.</p>
+<p>Há duas explicações — e talvez um pouco de cada uma. A primeira é o
+realismo pragmático: a governabilidade se conquista com concessões ao
+centro e à direita. Mas o centrão, adverte Vainer, “não é de centro”:
+são redes de patronagem e clientela que privatizam o Estado “por
+dentro”. A segunda é a convicção neoliberal — o ministro da Fazenda
+chama de “tolice” a proposta de André Lara Resende de baixar os juros.
+Os juros brasileiros são “escandalosos”; Lara Resende, um dos pais do
+Real, “tem toda a razão” em pedir juros minimamente aceitáveis.</p>
+<p>A frase-título resume o diagnóstico: “O dramático desse estado da
+política eleitoral não é que ele negocia; é que se recusa a fazer
+qualquer embate político.” O exemplo é o presidente declarar-se
+favorável à redução da maioridade penal para 16 anos — um valor
+progressista oferecido à extrema-direita. O pacote escamoteia o
+essencial: corta a base dos 18% da saúde, aperta o teto do arcabouço e
+corta 10% dos subsídios de forma linear, “coisa de conta de verdureiro
+da esquina”, sobre R$ 600 bilhões nunca avaliados. A taxação das grandes
+fortunas ficou fora “por medo de não passar”.</p>
+<p>A segunda metade alarga o quadro. Os social-democratas aceitaram a
+“maldição profética” de Thatcher — “não há alternativa” — e, sem
+alternativa, a extrema-direita cresceu no mundo inteiro: “não é uma
+jabuticaba”. Daí a distinção central: as esquerdas de Estado penetraram
+no aparelho de Estado e perderam a capacidade de “ler o sentimento do
+povo”; as esquerdas sociais, no tecido social, mantêm vitalidade de
+resistência — 2013, o segundo turno de 2026, o fim da escala 6x1. A
+saída não virá do aparelho de Estado: está no resgate da fraternidade —
+o terceiro termo de <em>Liberté, Égalité, Fraternité</em>, negligenciado
+— e no “agir em comum”, como taxar os mais ricos por iniciativa popular:
+“90% da população brasileira vai assinar”. Vainer fecha como “pessimista
+otimista”: aos 78, diz que a Revolução é possível — “e já estou
+satisfeito”.</p>
+<p class="fontes">
+<strong>Fonte:</strong> VAINER, Carlos. <em>30 dias pós-reeleição: “O
+dramático desse estado da política eleitoral não é que ele negocia; é
+que se recusa a fazer qualquer embate político”. Entrevista especial com
+Carlos Vainer</em>. <em>Instituto Humanitas Unisinos – IHU</em>, 25 nov.
+2026. Disponível em: <a
+href="https://ihu.unisinos.br/673781-30-dias-pos-reeleicao-o-dramatico-desse-estado-da-politica-eleitoral-nao-e-que-ele-negocia-e-que-se-recusa-a-fazer-qualquer-embate-politico-entrevista-especial-com-carlos-vainer"
+class="uri">https://ihu.unisinos.br/673781-30-dias-pos-reeleicao-o-dramatico-desse-estado-da-politica-eleitoral-nao-e-que-ele-negocia-e-que-se-recusa-a-fazer-qualquer-embate-politico-entrevista-especial-com-carlos-vainer</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Filosofia e Humanidades
+</p>
+<h2 id="o-mundo-cabe-num-número">O mundo cabe num número?</h2>
+<p><img
+src="https://revistaserrote.com.br/wp-content/uploads/2026/10/funcao-de-perda_giselle-beiguelman-4-769x1024.jpg"
+alt="Imagem de Giselle Beiguelman que acompanha o ensaio “Função de perda”, de Nina da Hora, na serrote nº 53" />
+<em>Imagem de Giselle Beiguelman que acompanha o ensaio “Função de
+perda”. Fonte: <a
+href="https://revistaserrote.com.br/2026/10/funcao-de-perda/">serrote</a>.</em></p>
+<p>O problema do ensaio de Nina da Hora é o que acontece quando o mundo
+precisa virar número — e quando um país inteiro, o Brasil, entra nessa
+tradução “pela porta dos fundos”, como território, recurso e dado, nunca
+como tradutor. A tese: a tradução do mundo em número é uma escolha, não
+uma inevitabilidade. A “função de perda” — a medida do erro que o modelo
+de aprendizado de máquina minimiza ao aprender — define o que existe
+para o sistema, e o que não altera a conta desaparece sem deixar rastro.
+Quando o descartado são corpos, gestos, territórios e modos de vida,
+isso deixa de ser problema técnico e vira apagamento.</p>
+<p>O percurso começa numa cena concreta. Da Hora, pesquisadora de visão
+computacional, encontra um <em>data center</em> de inteligência
+artificial perto de casa e percebe que a abstração matemática ganhou
+corpo — concreto, água, energia. A tradução em número é uma das maiores
+aventuras intelectuais humanas, lembra ela, evocando Descartes e os
+astrônomos; mas toda tradução perde algo, e a tradutora honesta escolhe
+conscientemente o que perder. A função de perda não tem gaveta para o
+resto: o que não entra na conta simplesmente não existe para o
+modelo.</p>
+<p>Os conjuntos de imagens que treinam os modelos são majoritariamente
+dos Estados Unidos e da Europa Ocidental, com categorias de um
+dicionário em inglês: uma tapioqueira “não aparece de forma alguma”;
+pedir a imagem de uma mulher brasileira devolve sensualidade como
+configuração de fábrica. Não se trata apenas de viés, um erro
+corrigível: trata-se de definir o que existe. Da Hora mobiliza Sueli
+Carneiro e o epistemicídio — a destruição de saberes e de sujeitos — e
+Denise Ferreira da Silva, com a distinção entre sujeitos transparentes,
+que decidem, e sujeitos afetáveis, sobre os quais se decide. A pesquisa
+de Joy Buolamwini e Timnit Gebru (2018) sobre o reconhecimento facial é
+o antecedente empírico dessa crítica.</p>
+<p>Os <em>data centers</em> dão corpo material à tradução: a nuvem é um
+galpão em Hortolândia que bebe água da bacia do Jaguari. O Brasil entra
+com a matéria — água, energia, terra, dados, rostos — e o sentido é
+fabricado em outro lugar. Nick Couldry e Ulises Mejias chamam esse
+arranjo de colonialismo de dados. O arranjo é velho — exportar o bruto,
+importar o elaborado —, mas a novidade é o produto: importamos uma
+imagem de nós mesmos. Falta discutir, diz a autora, a soberania do
+imaginário.</p>
+<p>A resposta fácil seria traduzir-nos melhor, com mais imagens nossas
+nos conjuntos de treinamento. Da Hora recusa essa saída porque ela
+aceita a premissa de que tudo deve ser legível para a máquina. Contra
+ela, mobiliza a opacidade de Édouard Glissant — o direito de não virar
+transparência — e as “epistemologias insubmissas” de Angela Figueiredo.
+A inteligência artificial não é só um problema de viés corrigível, mas
+de ontologia — do que passa a existir; e a disputa não é só por dados,
+energia e regulação, mas pelo imaginário. O ensaio não esconde suas
+resistências: a autora desconfia de aproximações fáceis entre violência
+histórica e técnica — “custei a aceitar a analogia” do epistemicídio. Um
+ensaio, diz ela, “deve terminar onde o pensamento ainda treme”: fecha
+com uma pergunta aberta — “que outros números são possíveis?” — sem
+programa. É um fecho honesto: a conta que a máquina faz nunca é só uma
+conta — é uma decisão sobre o que conta.</p>
+<p class="fontes">
+<strong>Fonte:</strong> HORA, Nina da. <em>Função de perda</em>.
+<em>serrote</em>, 30 out. 2026. Disponível em: <a
+href="https://revistaserrote.com.br/2026/10/funcao-de-perda/"
+class="uri">https://revistaserrote.com.br/2026/10/funcao-de-perda/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Natureza e Realidade
+</p>
+<h2 id="a-prova-que-ninguém-compreende">A prova que ninguém
+compreende</h2>
+<p>O problema é o mais famoso da matemática. A Hipótese de Riemann,
+formulada por Bernhard Riemann em 1859, diz respeito à distribuição dos
+números primos — aqueles divisíveis apenas por 1 e por si mesmos. Na
+formulação usual, ela afirma algo sobre a função zeta, uma função
+matemática definida sobre os números complexos: todos os seus zeros não
+triviais têm parte real exatamente igual a ½. Ben Green, matemático de
+Oxford, oferece uma formulação equivalente e intuitiva: é difícil
+distinguir a sequência determinística gerada pela paridade do número de
+fatores primos de <em>n, n+1, n+2…</em> de uma sequência de lançamentos
+de moeda. A hipótese é um dos sete Millennium Problems do Clay
+Mathematics Institute.</p>
+<p>Por volta das 14h GMT de sexta-feira, 20 de novembro, Levent Alpöge
+publicou em seu site um documento de quatro páginas afirmando ter
+descoberto, “trabalhando com Claude”, uma prova da Hipótese de Riemann.
+As duas primeiras páginas são comentários pessoais; as duas últimas, um
+esboço “largamente ininteligível mesmo para especialistas”. Uma nota de
+rodapé ligava a 14 arquivos com 17 milhões de linhas de código em Lean —
+uma linguagem de verificação formal, em que cada passo de um argumento é
+checado por máquina. É preciso dizer com precisão o que isso significa:
+trata-se de uma prova anunciada e verificada por máquina, não de um
+resultado assentado nem compreendido. Um preprint não revisado contesta
+que a derivação certificada em Lean constitua uma prova nos sentidos
+usuais da palavra — e a contestação reforça a qualificação.</p>
+<p>Por que o anúncio não foi descartado como os e-mails não solicitados
+de sempre, que chegam aos matemáticos com supostas provas de problemas
+famosos? Green dá duas razões: Alpöge já anunciara em julho um
+contraexemplo à Conjectura Jacobiana e, em agosto, novos tipos de esfera
+de seis dimensões; e o código em Lean dá uma garantia “praticamente de
+ferro” de uma prova correta, estabelecida em horas por vários
+especialistas independentes.</p>
+<p>A tese do ensaio é a tensão que sustenta todo o texto: “Embora agora
+tenhamos uma prova da Hipótese de Riemann, estamos longe de uma
+compreensão matemática da situação.” Green acredita que nenhum
+matemático humano poderia sequer dar uma palestra coerente sobre a
+estratégia geral da prova. A prova usa apenas tipos conhecidos de
+matemática, mas reunidos de forma exótica e complicada, num leque enorme
+e difícil. A inteligência artificial parece curiosamente inútil para o
+que falta — intuições e explicações úteis a um interlocutor humano.
+Green espera compreensão plena em um ou dois anos, numa monografia de
+centenas de páginas — resultado “respeitável mas insatisfatório”, pois
+um enunciado tão natural merece uma explicação à altura. Ou surgem
+simplificações e novas teorias unificadoras, ou a prova permanece
+“antinatural”.</p>
+<p>As implicações vão além da matemática. Saber apenas que a Hipótese de
+Riemann é verdadeira muda quase nada no mundo — todos já acreditavam
+nisso. O que se quer é a compreensão dos primos. Enquanto a compreensão
+é destilada lentamente, novas provas em código Lean surgem num ritmo
+muito mais rápido, sem que nenhum humano entenda seu funcionamento.
+Green alerta para o risco de a compreensão humana da matemática diminuir
+dramaticamente no longo prazo, para o futuro da carreira de
+pesquisadores jovens e, mais amplamente, para a segurança: a matemática
+é a linguagem da criptografia que sustenta boa parte da nossa segurança,
+e modelos de inteligência artificial operam num nível e numa velocidade
+muito além dos maiores especialistas. Se a era das “provas antinaturais”
+chegou, a pergunta que fica não é se a Hipótese de Riemann é verdadeira
+— é o que uma prova vale quando ninguém a entende.</p>
+<p class="fontes">
+<strong>Fonte:</strong> GREEN, Ben. <em>Unnatural Maths</em>. <em>London
+Review of Books</em>, 1 dez. 2026. Disponível em: <a
+href="https://www.lrb.co.uk/blog/2026/december/unnatural-maths"
+class="uri">https://www.lrb.co.uk/blog/2026/december/unnatural-maths</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Ficção
+</p>
+<h2 id="o-que-as-famílias-calam">O que as famílias calam</h2>
+<p>Três romances de 2026 são construídos sobre o que não se diz dentro
+de uma família — e sobre o que se herda sem ser dito. Em Kingston,
+homens gays ensaiam uma peça até serem atacados por uma turba; numa ilha
+presbiteriana, um pai violento esconde por décadas o próprio desejo;
+entre Cachoeira e Salvador, três gerações de mulheres reconstituem
+histórias que só chegaram pela memória de quem ouviu contar. O silêncio
+é o material de que a família é feita.</p>
+<p>Em <em>The Disappearers</em>, de Marlon James, o silêncio aparece
+primeiro como mentira. Segundo Brendan McCall, na <em>The Gay &amp;
+Lesbian Review</em>, vários narradores mentem ou omitem, e a memória é
+elástica. O livro abre em 1988 com o diário do adolescente Eddy Porteus,
+em Kingston, e acompanha homens gays que ensaiam <em>Fortune and Men’s
+Eyes</em>, de John Herbert, até o ensaio ser interrompido por um ataque
+homofóbico, com um morto e vários feridos. Depois, a narrativa passa
+pela cabeça dos agressores, e os sobreviventes buscam “desaparecer” do
+trauma pela religião, pelo exílio ou pela vingança. McCall o lê como um
+romance confrontador e ao mesmo tempo prazeroso.</p>
+<p>Em <em>John of John</em>, de Douglas Stuart, o silêncio é a palavra
+engolida. Segundo Francesco P. Rahe, na <em>Los Angeles Review of
+Books</em>, Cal, de 22 anos, gay assumido, volta relutante a Falabay, na
+Ilha de Harris: a avó talvez esteja doente. O pai, John, é homofóbico e
+violento — e, em segredo, é ele próprio gay, num caso de décadas com o
+amigo Innes, que desfez seu casamento. Para Rahe, o silêncio pode ser
+arma, autopreservação e até amor. John confessa tudo a uma terapeuta — e
+o desfecho ainda termina com um raio de esperança.</p>
+<p>Em <em>Ressalga</em>, de Bethânia Pires Amaro, o silêncio é
+genealogia. Na resenha de Ney Anderson, na <em>Revista Pernambuco</em>,
+o romance acompanha três gerações — Janaína, a avó, Graça, a mãe, e
+Flora, a filha e narradora — entre Cachoeira e Salvador, dos anos 1950
+ao presente. Janaína, abandonada na infância, some numa enchente, sem
+que o corpo seja encontrado; Graça vai para Salvador, vira a Graça
+Preta, dona de um cabaré, e também desaparece; Flora, já idosa, volta a
+Salvador para recuperar os rastros da mãe. O rio Paraguaçu é passagem,
+ameaça, memória e destino; Flora reconstitui o que ouviu da mãe, entre
+realidade e mito. O desfecho é o perdão: recontar é compreender.</p>
+<p>Nos três, o desaparecimento é central: homens que “desaparecem” entre
+outros homens; um pai que some dentro de si; mãe e avó que somem nas
+águas e na cidade. Nos três, a narração é filtrada e pouco confiável. A
+divergência está no tom: James é maximalista e explícito na violência e
+no sexo; Stuart é contido, e o silêncio aqui pode ser também cuidado;
+Amaro tem o rio como elemento estruturador e o perdão como ponto de
+chegada. Muda o dono do silêncio: homens gays sob repressão religiosa;
+mulheres sob opressão de classe e gênero.</p>
+<p>Juízo editorial: o silêncio familiar não é ausência de história, e
+sim a sua forma mais duradoura. A frase da narradora de
+<em>Ressalga</em>, citada por Anderson, resume o mecanismo dos três: “os
+fatos não existem, só memória. Tudo são interpretações”. O que as
+famílias calam não desaparece: volta como violência, como silêncio ou
+como lenda.</p>
+<p><img
+src="https://cdn.glreview.org/wp-content/uploads/2026/10/Disappearers-329x500.jpg"
+alt="Capa de The Disappearers, de Marlon James (Riverhead, 2026)" />
+<em>Capa de</em> The Disappearers<em>, de Marlon James (Riverhead,
+2026). Fonte: <a
+href="https://glreview.org/marlon-james-looks-behind-the-facade/">The
+Gay &amp; Lesbian Review</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> McCALL, Brendan. <em>Marlon James Looks Behind
+the Façade</em>. <em>The Gay &amp; Lesbian Review</em>, 28 out. 2026.
+Disponível em: <a
+href="https://glreview.org/marlon-james-looks-behind-the-facade/"
+class="uri">https://glreview.org/marlon-james-looks-behind-the-facade/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> RAHE, Francesco P. <em>When Speaking Fails</em>.
+<em>Los Angeles Review of Books</em>, 12 out. 2026. Disponível em: <a
+href="https://lareviewofbooks.org/article/douglas-stuart-john-of-john-novel-scotland-gaelic/"
+class="uri">https://lareviewofbooks.org/article/douglas-stuart-john-of-john-novel-scotland-gaelic/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> ANDERSON, Ney. <em>Travessias, tragédias e
+silêncios</em>. <em>Revista Pernambuco</em>, 27 set. 2026. Disponível
+em: <a
+href="https://pernambucorevista.com.br/artigos/travessias-tragedias-e-silencios"
+class="uri">https://pernambucorevista.com.br/artigos/travessias-tragedias-e-silencios</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Não Ficção
+</p>
+<h2 id="o-que-sobrevive-ao-fim-dos-impérios">O que sobrevive ao fim dos
+impérios</h2>
+<p>Os impérios não terminam quando caem. Três livros de não ficção de
+2026 tratam da vida póstuma dos impérios: as ideias republicanas de
+Roma, reutilizadas por gerações que nunca viveram sob Roma; o
+colonialismo britânico, que sobrevive como herança familiar e trauma; a
+fronteira criada por uma guerra de 1848, que continua a organizar um
+século de migrações, expulsões e retornos. O juízo sobre essa
+sobrevivência muda: criativa para uma, um peso para outra, um ciclo que
+se repete num lugar para a terceira.</p>
+<p>Em <em>In Rome’s Long Shadow</em>, de Jamie Gianoutsos, a tese,
+segundo Pratinav Anil no <em>Guardian</em>, é que a maior conquista de
+Roma foi a posteridade: ela deu às gerações seguintes o vocabulário com
+que disputar liberdade e poder. Da Itália renascentista ao Haiti
+revolucionário: Maquiavel e o cidadão armado; Lucrécia e a queda dos
+Tarquínios; Babeuf, que se rebatizou Graco; Toussaint Louverture, o
+“Espártaco negro” de 1796; Catharine Macaulay, que justificou a execução
+de Carlos I. Anil elogia o livro, mas ressalva que Gianoutsos ignora a
+Liga Espártaco de 1919 e que seu entusiasmo assume às vezes “um tom
+rosado”: a liberdade romana convivia com a escravidão.</p>
+<p>Em <em>Chasing Freedom</em>, de Simukai Chigudu, a sobrevivência do
+império é um peso, não um arsenal. Na resenha de Franklin Nelson no
+<em>Times Literary Supplement</em>, Chigudu é da primeira geração de
+zimbabuanos que nunca viveu sob domínio colonial — os “bornfree” —, mas
+não é livre. O pai foi preso e torturado; a mãe amadureceu sob Idi Amin.
+Aos 16 anos, na Inglaterra, disse a si mesmo para “continuar correndo,
+custe o que custar”. Em 2015, em Oxford, juntou-se ao Rhodes Must Fall.
+Chigudu escreve que o acerto de contas “não seria um evento único, mas
+uma erosão lenta, uma maré contra um penhasco”.</p>
+<p>Em <em>El Paso</em>, de Jazmine Ulloa, a herança não está numa ideia
+nem numa vida, mas num lugar. Na resenha de Julia Preston na <em>New
+York Review of Books</em>, Ulloa, nascida em El Paso, quer devolver à
+cidade o lugar que lhe cabe na história americana: uma porta de entrada
+tão consequente quanto Ellis Island — e mais duradoura. O livro conta um
+século de convulsões migratórias através de cinco famílias, de 1848 a
+2019. Preston critica a ligação causal entre o golpe da CIA de 1954 na
+Guatemala e os fluxos sessenta anos depois, que carece de fontes. Com
+Trump 2.0, a fronteira está mais quieta, mas El Paso abriga Camp East
+Montana, o maior centro de detenção do país.</p>
+<p>A divergência dá à seção o seu movimento. Gianoutsos é otimista: a
+posteridade de Roma é criativa — radicais, feministas e abolicionistas
+sequestram heróis clássicos para causas que os romanos abominariam.
+Chigudu é ambivalente: a herança é um peso — nascido “livre”, ele
+descobre que a liberdade formal não libertou nem a sua família nem a si
+mesmo. Ulloa é coletiva e geográfica: a herança está num lugar, e a sua
+história é de ciclos que se repetem — atrair e expulsar, acolher e
+deportar. Três escalas: a ideia, a vida, o lugar.</p>
+<p>Juízo editorial: o que sobrevive ao fim dos impérios não é o império
+— é o que ele deixou nas mãos dos outros. Roma sobrevive porque seus
+inimigos aprenderam a sua língua; o colonialismo, porque a liberdade
+formal não desfez a casa que construiu nas famílias; a fronteira, porque
+continua a decidir quem entra e quem é expulso. Se o império não termina
+quando cai, a liberdade também não começa quando é declarada.</p>
+<p><img
+src="https://app.the-tls.com/wp-content/uploads/sites/952/2026/09/18677/d35186413dc87f14ff76f333d40a983b-8-e1789383301935-768x432.jpg"
+alt="Protesto Rhodes Must Fall em Oxford, 2020" /> <em>Protesto Rhodes
+Must Fall em Oxford, 2020. Foto: Adrian Dennis/AFP via Getty Images.
+Fonte: <a href="https://app.the-tls.com/219459/content.html">The Times
+Literary Supplement</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> ANIL, Pratinav. <em>In Rome’s Long Shadow by
+Jamie Gianoutsos review – the surprising afterlife of an empire</em>.
+<em>The Guardian</em>, 8 dez. 2026. Disponível em: <a
+href="https://www.theguardian.com/books/2026/dec/08/in-romes-long-shadow-by-jamie-gianoutsos-review-the-surprising-afterlife-of-an-empire"
+class="uri">https://www.theguardian.com/books/2026/dec/08/in-romes-long-shadow-by-jamie-gianoutsos-review-the-surprising-afterlife-of-an-empire</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> NELSON, Franklin. <em>‘Keep on running’</em>.
+<em>The Times Literary Supplement</em>, set. 2026. Disponível em: <a
+href="https://app.the-tls.com/219459/content.html"
+class="uri">https://app.the-tls.com/219459/content.html</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> PRESTON, Julia. <em>The New Ellis Island</em>.
+<em>The New York Review of Books</em>, 23 jul. 2026. Disponível em: <a
+href="https://www.nybooks.com/articles/2026/07/23/the-new-ellis-island-el-paso-jazmine-ulloa/"
+class="uri">https://www.nybooks.com/articles/2026/07/23/the-new-ellis-island-el-paso-jazmine-ulloa/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Artes
+</p>
+<h2 id="o-retorno-como-prova">O retorno como prova</h2>
+<p>O que separa um retorno que reencontra a banda de um retorno que só a
+repete? Três discos de dezembro são discos de volta depois de uma longa
+ausência, e cada resenha mede o disco novo contra o passado da banda. O
+Morphine resgata sessões arquivadas de 27 anos atrás; o Europe volta
+nove anos depois de <em>Walk the Earth</em>; o Crossfade retorna após um
+longo intervalo marcado por fracasso comercial. Os vereditos se opõem —
+e é na oposição que a pergunta se responde.</p>
+<p><em>Cocoon</em>, do Morphine, é o retorno mais improvável dos três,
+porque é um retorno de quem já não está aqui. O disco reúne oito canções
+de sessões com Paul Q. Kolderie e Sean Slade que foram engavetadas —
+Christopher Anthony, no <em>The Fire Note</em>, interpreta que a
+gravadora não ouviu um single nelas; depois delas, Mark Sandman mudou de
+rumo e o que saiu foi o póstumo <em>The Night</em>, de 2000. Sandman
+morreu de ataque cardíaco no palco em 1999, há 27 anos. Os arranjos mais
+luminosos mostram um lado do Morphine nunca ouvido: piano e saxofone se
+entrelaçam em “Tomorrow”, “Wig” é um funk quase no estilo Prince, e a
+faixa-título é uma das melhores canções de amor da banda. Dana Colley
+gravou novas partes de saxofone em 2026 — o disco é híbrido, e as
+emendas invisíveis são juízo do resenhista. Avaliação: 4 de 5. Veredito:
+“<em>Cocoon</em> é um presente inesperado” e “uma nota final perfeita”.
+O retorno funciona porque o que volta não é a fórmula — é o que a
+fórmula tinha escondido.</p>
+<p><em>Come This Madness</em>, do Europe, é o retorno da maturidade.
+Nove anos depois de <em>Walk the Earth</em> (2017), o Europe entrega,
+segundo a resenha do <em>Mundo Metal</em>, “um dos registros mais
+inspirados, diversificados e coesos de toda a sua fase moderna”, sem
+tentar repetir o passado nem soar como “exercício barato de nostalgia
+oitentista”. A produção é de Tom Dalgety, a mixagem de Mike Fraser, com
+participações de Tobias Forge e Mikael Åkerfeldt. Joey Tempest evita
+malabarismos vocais e John Norum alterna riffs cortantes e solos
+melódicos. As letras abordam “o caos moderno da sociedade, a
+intolerância e as tensões de um mundo fraturado”. O veredito: o Europe
+“encontrou o ponto de equilíbrio ideal entre sua herança melódica dos
+anos 1980 e o peso sofisticado das últimas décadas”. Lançado em 25 de
+setembro de 2026 — data confirmada por outras resenhas do disco, My
+Global Mind e Fireworks Magazine —, tem 11 faixas e cerca de 41 minutos.
+Aqui o retorno não depende de um arquivo: depende do tempo — nove anos
+de intervalo e um vocalista que aceita os limites da própria voz. A
+maturidade, em vez da nostalgia, permite à banda reencontrar a si mesma
+sem se repetir.</p>
+<p><em>We All Bleed</em>, do Crossfade, é o retorno que fracassa
+justamente onde os outros dois acertam. Um longo intervalo separa
+<em>Falling Away</em> de <em>We All Bleed</em>, e a espera pesa sobre
+cada faixa, segundo a crítica do <em>Purkas</em>. O Crossfade retorna
+com novo selo e com a sombra de uma banda que viveu a ascensão de um
+single radiofônico e depois a queda de uma rescisão de contrato; o
+cantor reconheceu a dúvida após o fracasso, e essa confissão permeia o
+disco. O álbum permanece fiel à fórmula: guitarras saturadas, refrões de
+rádio, voz áspera entre versos sussurrados e explosões vocais. Mas a
+fórmula, que funcionava pela surpresa no primeiro álbum, parece aplicada
+com menos inspiração: busca-se em vão o momento em que a tensão das
+estrofes vira detonação. A produção muito polida remove as arestas que
+dariam caráter às faixas. O disco não carece de qualidades, mas “a
+ausência de notas falsas se torna quase um defeito: nada se destaca,
+nada surpreende”. Conclusão do crítico: <em>We All Bleed</em> “documenta
+sobretudo uma jornada pessoal mais do que propõe uma renovação
+musical”.</p>
+<p>A justaposição responde à pergunta inicial. O Morphine reencontra a
+banda porque o arquivo inédito revela o que a história oficial tinha
+deixado de fora; o Europe reencontra a banda porque a maturidade lhe
+permite equilibrar herança e peso sem cair na nostalgia; o Crossfade
+repete a banda porque domina o ofício e reinterpreta a própria partitura
+“com aplicação em vez de reinventá-la”. Nos três, o passado é a medida —
+mas só nos dois primeiros ele é matéria viva: no terceiro, é molde.
+Juízo editorial: o retorno só vale como prova quando a banda volta com
+algo que o passado não continha. Quando volta apenas com o ofício
+intacto, o disco documenta a sobrevivência, não a renovação.</p>
+<p><img
+src="https://thefirenote.com/wp-content/uploads/2026/12/morphine-cocoon.avif"
+alt="Capa do álbum Cocoon, do Morphine" /> <em>Capa do álbum</em>
+Cocoon<em>, do Morphine (Partisan Records, 2026). Fonte: <a
+href="https://thefirenote.com/reviews/morphine-cocoon-album-review/">The
+Fire Note</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> ANTHONY, Christopher. <em>Morphine: Cocoon
+[Album Review]</em>. <em>The Fire Note</em>, 8 dez. 2026. Disponível em:
+<a href="https://thefirenote.com/reviews/morphine-cocoon-album-review/"
+class="uri">https://thefirenote.com/reviews/morphine-cocoon-album-review/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Resenha: Europe – “Come This Madness”
+(2026)</em>. <em>Mundo Metal</em>, 9 dez. 2026. Disponível em: <a
+href="https://www.mundometalbr.com/resenha-europe-come-this-madness-2026/"
+class="uri">https://www.mundometalbr.com/resenha-europe-come-this-madness-2026/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Crossfade: We All Bleed, crítica do
+álbum</em>. <em>Purkas</em>, 6 dez. 2026. Disponível em: <a
+href="https://purkas.com/?p=997145"
+class="uri">https://purkas.com/?p=997145</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="leituras-recomendadas">Leituras recomendadas</h2>
+<ol type="1">
+<li><p>FALCÃO SILVA, Maria Luiza. <em>Depois da eleição de 2026: o que
+está em jogo na democracia brasileira</em>. <em>Terapia Política</em>, 5
+dez. 2026. Disponível em: <a
+href="https://terapiapolitica.com.br/depois-da-eleicao-de-2026-o-que-esta-em-jogo-na-democracia-brasileira/"
+class="uri">https://terapiapolitica.com.br/depois-da-eleicao-de-2026-o-que-esta-em-jogo-na-democracia-brasileira/</a>.
+O espelho brasileiro do fio do dia: o que acontece quando o derrotado
+não reconhece a derrota — e por que vencer a eleição não basta para
+consolidar a democracia. A autora organiza os desafios do pós-eleição em
+cinco frentes, da legitimidade do resultado à desinformação, e conclui
+que a democracia só estará consolidada quando nenhum derrotado puder se
+colocar acima do voto.</p></li>
+<li><p>BARRAGÁN, Pedro. <em>El declive del imperio norteamericano</em>.
+<em>Público</em>, 6 dez. 2026. Disponível em: <a
+href="https://africando.org/ong/prensa-para-pensar/el-declive-del-imperio-norteamericano-pedro-barragan/"
+class="uri">https://africando.org/ong/prensa-para-pensar/el-declive-del-imperio-norteamericano-pedro-barragan/</a>.
+A tese é que a maior vulnerabilidade do poder norte-americano é a sua
+própria fortaleza financeira: a financeirização turbinada pela bolha da
+IA e o fracasso da guerra comercial contra a China — cujas exportações
+cresceram, segundo o autor, 50,5% em iuanes entre 2020 e 2025 — estariam
+acelerando justamente a autonomia tecnológica chinesa. A conclusão não é
+o desmoronamento imediato do império, mas o declive histórico da sua
+hegemonia, rumo a um mundo multipolar.</p></li>
+<li><p>ISAACS, Al. <em>I Lost My Parents Three Times</em>. <em>Severance
+Magazine</em>, 4 dez. 2026. Disponível em: <a
+href="https://severancemag.com/i-lost-my-parents-three-times/"
+class="uri">https://severancemag.com/i-lost-my-parents-three-times/</a>.
+O que um segredo de família faz com a memória: quando tudo o que se
+lembra passa a ser relido sob suspeita. Isaacs perdeu os pais três vezes
+— pela demência, pela revelação da adoção e pela morte — e a pergunta
+que fica não tem resposta possível: como perdoar quem já não pode
+explicar o que fez. Amor e traição não se excluem, conclui o autor — e o
+segredo termina com ele.</p></li>
+<li><p>GALBRAITH, James K. <em>What Can the Last Great Crash Say About
+the Next One? Oil, AI, and the Perils of Technological Revolution</em>.
+<em>Institute for New Economic Thinking</em>, 28 out. 2026. Disponível
+em: <a
+href="https://www.ineteconomics.org/perspectives/blog/what-can-the-last-great-crash-say-about-the-next-one-oil-ai-and-the-perils-of-technological-revolution"
+class="uri">https://www.ineteconomics.org/perspectives/blog/what-can-the-last-great-crash-say-about-the-next-one-oil-ai-and-the-perils-of-technological-revolution</a>.
+Galbraith propõe — como tese sua, controversa, não como consenso — que o
+petróleo barato foi o gatilho do crash de 1929, ao tornar obsoleta a
+economia do carvão antes que a nova infraestrutura existisse; e aplica a
+lição ao presente: o perigo não é a IA falhar, é dar certo do jeito
+errado. A metáfora da “bolha”, argumenta, compara crises mas não explica
+causa e efeito.</p></li>
+</ol>
+<div class="estrelas" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+<nav class="acervo">
+  <p class="acervo-titulo">Edições anteriores</p>
+  <ul>
+  <li><a href="2026-12-10-mutacoes.html">Nº 7 · 10 de dezembro de 2026</a></li>
+  <li><a href="2026-12-09-mutacoes.html">Nº 6 · 9 de dezembro de 2026</a></li>
+  <li><a href="2026-12-08-mutacoes.html">Nº 5 · 8 de dezembro de 2026</a></li>
+  <li><a href="2026-12-07-mutacoes.html">Nº 4 · 7 de dezembro de 2026</a></li>
+  <li><a href="2026-12-06-mutacoes.html">Nº 3 · 6 de dezembro de 2026</a></li>
+  <li><a href="2026-12-05-mutacoes.html">Nº 2 · 5 de dezembro de 2026</a></li>
+  <li><a href="2026-12-04-mutacoes.html">Nº 1 · 4 de dezembro de 2026</a></li>
+  <li class="acervo-todas"><a href="arquivo.html">Ver todas as edições</a></li>
+  </ul>
+</nav>
+</body>
+</html>
