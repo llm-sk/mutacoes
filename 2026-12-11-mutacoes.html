@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mutações — 11 de dezembro de 2026</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/400.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5/700.css');
+
+/* Mutações — folha de estilo da edição em HTML.
+   Identidade editorial: sóbria, precisa, elegante.
+   Coluna estreita, texto serifado, rótulos de seção discretos.
+   Imagens com no máximo 600 px, conforme a CONFIG.md.
+   Tom: sépia (fundo #f4ecd8, texto #433422).
+   Tipografia (decisão de 2026-12-10): Newsreader para o texto,
+   Geist Sans para os parágrafos das fontes, Inter para os rótulos
+   (cabeçalho, rótulos de seção e acervo). As fontes web vêm por @import
+   no topo deste arquivo (Google Fonts: Newsreader e Inter; Fontsource
+   via jsDelivr: Geist Sans); sem conexão, valem os fallbacks
+   (Georgia para o texto, sans de sistema para fontes e rótulos).
+   O Gmail não carrega fontes web: no e-mail vale o fallback.
+   Inspiração: projeto gráfico da Folha de S.Paulo — títulos serifados
+   grandes e pretos, rótulos de editoria em versalete com acento vermelho,
+   links azuis, régua forte no cabeçalho.
+   Usada no arquivo .html da edição e embutida no corpo do e-mail. */
+
+html, body {
+  /* Sem rolagem horizontal: nada nesta página foi feito para ser mais largo
+     que a coluna, e um único trecho comprido sem quebra (ex.: um segmento
+     de URL com underlines) já criava uma margem ao puxar para o lado no
+     celular. `clip` não corta conteúdo, só impede o arraste lateral. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: #f4ecd8;
+  color: #433422;
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  line-height: 1.7;
+  padding: 0 16px;
+  text-align: justify;
+  /* URLs longas quebram no meio da palavra quando precisam: sem isto, um
+     segmento sem oportunidade de quebra (ex.: o trecho com underlines da
+     URL do Eisenkot, 60 caracteres) estoura a coluna estreita do celular. */
+  overflow-wrap: break-word;
+}
+
+body > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Atenção: qualquer margin declarada num filho direto de body precisa
+   manter auto nas laterais (ex.: `margin: 24px auto 8px`), senão o 0
+   da forma abreviada desfaz a centralização e o elemento encosta na
+   esquerda — foi o que quebrou o cabeçalho, os títulos e as estrelas. */
+
+/* Data e número da edição, em versalete, no canto direito, acima da régua */
+p.cabecalho {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #7d6c55;
+  margin: 48px auto 8px;
+}
+
+/* Título da edição */
+h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  border-top: 4px solid #433422;
+  padding-top: 20px;
+}
+
+/* Lema: "Compreender o mundo em transformação." */
+h1 + p {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #7d6c55;
+  margin: 0 auto 24px;
+}
+
+/* Resumo "Nesta edição:" */
+h1 + p + p {
+  font-size: 18px;
+  color: #5d4f3d;
+  border-top: 3px solid #433422;
+  padding-top: 20px;
+}
+
+/* Rótulo da seção: o nome fixo, sem numeração */
+p.secao {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e1b1b;
+  margin: 40px auto 6px;
+}
+
+/* Título informativo da seção */
+h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 auto 16px;
+}
+
+/* Parágrafo "Fonte(s):" de cada seção — fica no fim da seção, depois do
+   texto (a classe vem do pré-processamento; o seletor antigo `h2 + p`
+   não serve mais e ainda atingia o primeiro parágrafo das seções sem
+   fontes e a primeira leitura da seção 12) */
+p.fontes {
+  font-family: 'Geist Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6250;
+}
+
+p.fontes a {
+  color: #6f6250;
+}
+
+/* Imagens ilustrativas */
+figure {
+  margin: 24px auto 8px;
+}
+
+/* Toda imagem da edição: no máximo 600 px, centralizada; imagens menores
+   ficam no tamanho natural (sem width: 100%, que as esticaria). Vale para
+   imagens dentro de <figure> e para imagens soltas em <p> — o pandoc só
+   cria <figure> quando a imagem está sozinha no parágrafo, e no .md a
+   imagem vem seguida da legenda na linha seguinte, então quase todas
+   ficam em <p> e a regra antiga `figure img` não as alcançava. */
+img {
+  display: block;
+  max-width: min(600px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Legenda dentro do mesmo parágrafo da imagem (quando não vira figure):
+   o parágrafo inteiro é a legenda, centralizada e pequena. */
+p:has(> img) {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 24px auto;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Legenda em itálico logo após a imagem (quando não vira figcaption) */
+figure + p {
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #7d6c55;
+  text-align: center;
+  margin: 8px auto 24px;
+}
+
+/* Links */
+a {
+  color: #1a5a8a;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Separador entre seções: três estrelas desenhadas (SVG, ver files/estrelas.html) */
+.estrelas {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.estrelas svg {
+  width: 16px;
+  height: 16px;
+  fill: #8a7a63;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* Ideias do dia: título em negrito já vem do Markdown */
+p strong {
+  color: #433422;
+}
+
+/* Acervo: links das edições anteriores, no fim da página */
+.acervo {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.acervo-titulo {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  color: #9e1b1b;
+}
+
+.acervo ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.acervo li {
+  margin: 4px 0;
+}
+
+/* Celular */
+@media (max-width: 480px) {
+  body {
+    font-size: 18px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-top: 32px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+<body>
+<p class="cabecalho">
+11 de dezembro de 2026 · Edição nº 8
+</p>
+<h1 id="mutações">Mutações</h1>
+<p><em>Compreender o mundo em transformação</em></p>
+<p>Nesta edição: em Israel, um governo minoritário toma posse com 58
+votos em 120 cadeiras e a pergunta é se ele pode governar; no Brasil, o
+pacote fiscal chega à sanção cobrando de quem produz e o ajuste não
+discute quem vai cuidar de uma população que envelhece; Anne Carson
+recebe o Nobel e usa Homero para perguntar quem conta como “quem”; os
+Estados Unidos, a União Europeia e o Brasil tentam nomear quem responde
+quando a máquina decide; Bernard Avishai diz que governar com apoio
+árabe é o teste da democracia israelense; Habermas pergunta se ainda dá
+para raciocinar juntos; a física e a teoria da informação tentam
+explicar como a matéria se organiza em vida; três romances contam o que
+se faz quando o fim já está anunciado; dois livros mostram o que as
+pessoas comuns fazem quando a democracia desmorona; e três peças de
+teatro julgam o passado — na aldeia, no convento e numa só mulher.</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Panorama
+</p>
+<h2 id="decidir-sem-maioria-o-dia-depois-do-voto">Decidir sem maioria —
+o dia depois do voto</h2>
+<p>A pergunta do dia é o que legitima quem decide sem ter vencido — e o
+dia depois do voto trouxe a resposta em forma de fato. Em Israel, um
+governo minoritário tomou posse; no Brasil, um pacote fiscal foi
+aprovado depois de negociado ponto a ponto. A seção de Política
+desenvolve o caso israelense; a de Economia, o brasileiro.</p>
+<p>Em Israel, Gadi Eisenkot foi empossado primeiro-ministro na noite de
+10 de dezembro, depois que o Knesset aprovou seu governo por 58 votos a
+50, com 11 abstenções e 1 ausência. É o primeiro governo minoritário da
+história de Israel: a coalizão formal reúne cinco partidos com 54 das
+120 cadeiras, e a aprovação dependeu dos oito votos do Ra’am, partido
+árabe fora da coalizão, e da abstenção da Lista Conjunta. Netanyahu foi
+para a oposição e prometeu derrubar o novo governo. Eisenkot prometeu
+criar, na primeira semana, uma comissão independente de inquérito sobre
+o 7 de outubro de 2023. Se o governo não aprovar o orçamento no prazo
+legal, o Knesset dissolve-se e há eleições antecipadas. A entrevista com
+Bernard Avishai, ligada à seção de Política, discute essa
+alternância.</p>
+<p>No Brasil, a Câmara concluiu na madrugada de 11 de dezembro a votação
+do PL 6.155/2026, e o texto segue para sanção presidencial. Aprovado
+pelo Senado por 47 a 25, o projeto taxa em 5% a receita bruta das
+grandes empresas de tecnologia (Cide-Digital), eleva a CSLL dos bancos
+de 20% para 25% a partir de abril de 2027, aplica IR de 5% sobre títulos
+hoje isentos e dobra, de 3,5% para 7%, a retenção sobre o Sistema S. A
+estimativa do governo é de ao menos R$ 17,5 bilhões em 2027 com o
+projeto, e de cerca de R$ 100 bilhões somando projeto e PEC. A PEC
+26/2026 foi aprovada pelo Senado em dois turnos (68 a 7 e 66 a 8) e teve
+o texto-base aprovado pela Câmara em primeiro turno (356 a 116); os
+destaques e o segundo turno estão previstos para hoje. O Copom manteve a
+Selic em 13,75% ao ano pela segunda reunião seguida. A seção de Economia
+desenvolve o desenho do ajuste.</p>
+<p>Na cultura, Anne Carson recebeu o Prêmio Nobel de Literatura em 10 de
+dezembro, no Stockholm Concert Hall, das mãos do rei Carl XVI Gustaf.
+Carson, 76 anos, é a 19ª mulher a receber o prêmio desde 1901, entre 123
+laureados. Três dias antes, ela proferira a conferência Nobel, “Kinds of
+Who”, sobre a palavra grega <em>tis</em> — “quem” — a partir da
+<em>Ilíada</em> de Homero. A seção de Cultura desenvolve o tema.</p>
+<p>Na sociedade brasileira, o envelhecimento dá a medida do que está em
+jogo no ajuste. A população de 60 anos ou mais já é 15,6% do total —
+quase o dobro dos 8,7% de 2000 — e deve chegar a 37,8% em 2070. O
+déficit do INSS, hoje 2,49% do PIB, deverá atingir 10,41% até o fim do
+século, segundo o projeto da LDO 2027. Mais de 80% dos brasileiros acima
+de 60 anos dependem exclusivamente do SUS, e o governo anunciou o PADI
+Brasil, com cerca de R$ 500 milhões até 2027. A seção de Sociedade e
+Cotidiano desenvolve o tema.</p>
+<p>Na ciência e na tecnologia, a pergunta de quem responde quando a
+máquina decide chegou aos três polos. Em 3 de dezembro, o Departamento
+de Justiça dos Estados Unidos orientou os promotores federais: delegar
+uma tarefa à inteligência artificial não isenta a empresa nem seus
+funcionários de responsabilidade penal. Na União Europeia, o Digital
+Omnibus adiou as obrigações para sistemas de alto risco — para 2 de
+dezembro de 2027 e 2 de agosto de 2028, conforme o caso — sem afrouxar o
+dever de registro automático. No Brasil, o marco legal da IA, o PL
+2338/2023, segue parado na Câmara desde março de 2025, aguardando o
+parecer do relator, com o recesso começando em 23 de dezembro. A seção
+de Ciência e tecnologia desenvolve o tema; o ensaio de Natureza e
+Realidade trata de outra pergunta — como a matéria inanimada se organiza
+em vida.</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Israel’s Eisenkot ousts Netanyahu, takes
+power with fragile new government</em>. <em>Media Selangor</em>, 11 dez.
+2026. Disponível em: <a
+href="https://mediaselangor.com/en/2026/12/412214"
+class="uri">https://mediaselangor.com/en/2026/12/412214</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Câmara conclui votação de projeto do ajuste
+fiscal que taxa big techs; texto segue para sanção</em>. <em>Agência
+Câmara de Notícias</em>, 11 dez. 2026. Disponível em: <a
+href="https://fenacon.org.br/noticias/camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao/"
+class="uri">https://fenacon.org.br/noticias/camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Câmara começa a analisar PEC do ajuste
+fiscal após desidratação em corte de emendas</em>. <em>Política
+Livre</em>, 10 dez. 2026. Disponível em: <a
+href="https://www.politicalivre.com.br/2026/12/camara-comeca-a-analisar-pec-do-ajuste-fiscal-apos-desidratacao-em-corte-de-emendas"
+class="uri">https://www.politicalivre.com.br/2026/12/camara-comeca-a-analisar-pec-do-ajuste-fiscal-apos-desidratacao-em-corte-de-emendas</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> CARSON, Anne. <em>Kinds of Who</em>.
+<em>NobelPrize.org</em>, 7 dez. 2026. Disponível em: <a
+href="https://www.nobelprize.org/prizes/literature/2026/carson/lecture/"
+class="uri">https://www.nobelprize.org/prizes/literature/2026/carson/lecture/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> BRAUN, Julia. <em>Quem vai cuidar dos idosos do
+Brasil? Por que o envelhecimento acelerado é o ‘desafio do século’</em>.
+<em>BBC News Brasil</em>, 11 nov. 2026. Disponível em: <a
+href="https://jornaldeminas.com.br/quem-vai-cuidar-dos-idosos-do-brasil-por-que-o-envelhecimento-acelerado-e-o-desafio-do-seculo/"
+class="uri">https://jornaldeminas.com.br/quem-vai-cuidar-dos-idosos-do-brasil-por-que-o-envelhecimento-acelerado-e-o-desafio-do-seculo/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>The AI Did It Won’t Cut It</em>. <em>Norton
+Rose Fulbright</em>, dez. 2026. Disponível em: <a
+href="https://www.nortonrosefulbright.com/en/insights/publications/2026/12/the-ai-did-it-wont-cut-it"
+class="uri">https://www.nortonrosefulbright.com/en/insights/publications/2026/12/the-ai-did-it-wont-cut-it</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> MÁXIMO, Wellton. <em>Copom mantém Selic em
+13,75% ao ano pela segunda vez seguida</em>. <em>Agência Brasil</em>, 9
+dez. 2026. Disponível em: <a
+href="https://revistamanauara.com.br/copom-mantem-selic-em-13-75-ao-ano-pela-segunda-vez-seguida/"
+class="uri">https://revistamanauara.com.br/copom-mantem-selic-em-13-75-ao-ano-pela-segunda-vez-seguida/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Política
+</p>
+<h2
+id="um-governo-sem-maioria-pode-governar-mas-só-agindo-como-se-cada-dia-fosse-o-último">Um
+governo sem maioria pode governar, mas só agindo como se cada dia fosse
+o último</h2>
+<p>Um governo sem maioria pode governar — mas só se agir como se cada
+dia fosse o último. Gadi Eisenkot tomou posse na noite de 10 de dezembro
+com 58 votos em 120 cadeiras, abaixo da maioria absoluta de 61, à frente
+do primeiro governo minoritário da história de Israel. A coalizão formal
+soma 54 cadeiras; a aprovação dependeu dos oito votos do Ra’am, partido
+árabe fora do governo, e da abstenção da Lista Conjunta. Netanyahu, 77
+anos e 19 no cargo, foi para a oposição prometendo derrubar o novo
+governo. A pergunta não é se o governo é legal — é —, mas se um governo
+nascido da aritmética pode fazer política.</p>
+<p>A colunista Dahlia Scheindlin, do <em>Haaretz</em>, escrevia antes do
+voto que provavelmente não, “em nenhum sentido grande e profundo” — e,
+mesmo assim, que há uma coisa que ele pode fazer: agir agora. Sua agenda
+de emergência: tolerância zero com o terrorismo de Estado na
+Cisjordânia; honrar o cessar-fogo de 20 pontos em Gaza, cessando o fogo
+de fato; abrir Gaza a toda a ajuda humanitária; apoiar a força
+internacional e a transição palestina; declarar que não é hora de uma
+nova guerra com o Irã; reverter o assalto ao Judiciário; construir uma
+parceria judaico-árabe plena. Scheindlin escrevia no condicional e
+ventilava 62 votos — o resultado foi 58 a 50. A tese nasce daí: a
+fragilidade torna a ação urgente e possível — nada pode ser adiado para
+“depois da consolidação”, porque não haverá depois.</p>
+<p>A mecânica explica por que a urgência não é retórica. Um governo
+minoritário, como define a reportagem de Ruth Eglash para a <em>Jewish
+Telegraphic Agency</em>, é um governo empossado sem a maioria das
+cadeiras: sobrevive com apoio pontual em cada votação, enquanto a
+oposição não reunir maioria para uma moção de desconfiança. A rede de
+segurança — partidos que não entram no governo, mas se comprometem a não
+votar pela queda — sustenta o arranjo, como com Rabin e Peres a partir
+de 1993. O especialista Assaf Shapira, do Israel Democracy Institute,
+distingue a questão numérica — “há números suficientes” — da política:
+parceiros de direita juraram não apoiar um governo dependente dos
+partidos árabes. A maior ameaça é o Orçamento: sem aprová-lo no prazo
+legal, o Knesset dissolve-se e há eleições antecipadas.</p>
+<p>A objeção mais forte é que a tese confunde urgência com capacidade:
+cada votação vira uma negociação de sobrevivência, cada crise de
+segurança pode romper a rede de apoio, e Netanyahu só precisa de oito
+votos. O precedente de Rabin terminou em assassinato, não em
+consolidação. A objeção é séria — mas a tese não promete duração,
+promete uso do tempo. Como sugere Shapira, o cálculo de Eisenkot pode
+estar na próxima eleição. A legitimidade, se vier, virá do que ele fizer
+com o pouco tempo que tem — começando, como prometeu, pela comissão
+independente de inquérito sobre o 7 de outubro. O Brasil oferece o
+contraponto breve do mesmo fio: a PEC do ajuste passou no Senado por 68
+a 7 e 66 a 8, mas desidratada — o corte nas emendas caiu de 30% para
+10%. Nos dois casos, quem decide não é a maioria — é a negociação. A
+diferença é que, em Brasília, a negociação produziu um texto; em
+Jerusalém, um governo — e um governo precisa sobreviver ao dia
+seguinte.</p>
+<figure>
+<img
+src="https://www.crescentcityjewishnews.com/blog/wp-content/uploads/2026/12/GettyImages-2307046686-1-scaled-1.avif"
+alt="Gadi Eisenkot em sessão do Knesset" />
+<figcaption aria-hidden="true">Gadi Eisenkot em sessão do
+Knesset</figcaption>
+</figure>
+<p><em>Gadi Eisenkot, novo primeiro-ministro de Israel. Foto: Getty
+Images. Fonte: <a
+href="https://www.crescentcityjewishnews.com/blog/how-long-could-an-eisenkot-minority-government-last-and-what-could-bring-it-down/">Crescent
+City Jewish News</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> SCHEINDLIN, Dahlia. <em>After Netanyahu: What
+Eisenkot must do while he has the chance</em>. <em>Haaretz</em>, 7 dez.
+2026. Disponível em: <a
+href="https://www.other-news.info/after-netanyahu-what-eisenkot-must-do-while-he-has-the-chance/"
+class="uri">https://www.other-news.info/after-netanyahu-what-eisenkot-must-do-while-he-has-the-chance/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> EGLASH, Ruth. <em>How long could an Eisenkot
+minority government last, and what could bring it down?</em> <em>Jewish
+Telegraphic Agency</em>, 4 dez. 2026. Disponível em: <a
+href="https://www.crescentcityjewishnews.com/blog/how-long-could-an-eisenkot-minority-government-last-and-what-could-bring-it-down/"
+class="uri">https://www.crescentcityjewishnews.com/blog/how-long-could-an-eisenkot-minority-government-last-and-what-could-bring-it-down/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Câmara começa a analisar PEC do ajuste
+fiscal após desidratação em corte de emendas</em>. <em>Política
+Livre</em>, 10 dez. 2026. Disponível em: <a
+href="https://www.politicalivre.com.br/2026/12/camara-comeca-a-analisar-pec-do-ajuste-fiscal-apos-desidratacao-em-corte-de-emendas"
+class="uri">https://www.politicalivre.com.br/2026/12/camara-comeca-a-analisar-pec-do-ajuste-fiscal-apos-desidratacao-em-corte-de-emendas</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Economia
+</p>
+<h2
+id="o-ajuste-cobra-de-quem-produz-e-poupa-a-despesa-e-a-contenção-que-resta-só-age-depois-que-a-dívida-já-cresceu">O
+ajuste cobra de quem produz e poupa a despesa — e a contenção que resta
+só age depois que a dívida já cresceu</h2>
+<p>O ajuste cobra de quem produz e poupa a despesa — e a contenção que
+resta só age depois que a dívida já cresceu. Aprovado em três dias, o
+pacote resolve o caixa de 2027 cobrando de quem produz. A Câmara
+concluiu na madrugada de 11 de dezembro a votação do PL 6.155/2026, e o
+texto segue para sanção. A Cide-Digital taxa em 5% a receita bruta das
+grandes plataformas; a CSLL dos bancos sobe de 20% para 25% a partir de
+abril de 2027; o IR de 5% passa a incidir sobre LCI, LCA, CRI, CRA e LIG
+emitidos a partir de 1º de janeiro de 2027; a retenção da Receita sobre
+o Sistema S dobra, de 3,5% para 7%; e o texto incorpora a MP 1399/26, o
+Imposto Seletivo. A estimativa do governo é de ao menos R$ 17,5 bilhões
+em 2027 com o PL, e de cerca de R$ 100 bilhões somando PL e PEC. A
+pergunta é simples: por que o ajuste, outra vez, começa pela
+receita?</p>
+<p>A Federação das Indústrias do Estado do Rio de Janeiro, a Firjan,
+responde que o pacote “aprofundou o desequilíbrio já presente na
+proposta original”: ao longo da tramitação, a contenção de despesas foi
+reduzida e as medidas de arrecadação foram quase todas mantidas. A
+entidade reconhece avanços na PEC 26/2026, mas registra que, no Senado,
+a PEC perdeu cerca de R$ 20 bilhões da economia prevista, principalmente
+com a redução do corte das emendas de 30% para 10%. O ponto central é o
+desenho do gatilho fiscal: a contenção só entra em ação depois que a
+dívida já cresceu — o limite de 1,8% ao ano para o crescimento real das
+despesas vale quando a dívida sobe em relação ao PIB — e a indexação das
+despesas obrigatórias segue intacta. Do lado da receita, a Firjan
+critica a CSLL dos bancos, que encarece o crédito; o IR de 5% sobre as
+novas emissões; e a Cide-Digital, que recai sobre empresas que dependem
+das plataformas.</p>
+<p>É preciso dizer o que a Firjan é: um posicionamento institucional de
+uma federação empresarial — opinião interessada, não análise neutra. E a
+objeção mais forte à tese tem três pernas. Primeiro, o pacote não é só
+receita: a PEC traz contenção de despesa — o gatilho de 1,8%, a vedação
+de novas vinculações até 2030, a trava às despesas com pessoal, o corte
+de 30% no custeio administrativo e de 20% nos benefícios tributários.
+Segundo, a receita taxa rendas concentradas, e não o consumo; é o lado
+menos regressivo do ajuste. Terceiro, o limite do corte de despesa foi
+político, não técnico: o vínculo entre salário mínimo e Previdência e os
+pisos constitucionais ficaram fora porque o Congresso não quis tocá-los.
+A objeção procede — e, no entanto, não derruba a tese: a contenção
+existe, mas é condicional e futura, e a dívida já subiu — de 76,3% para
+78,6% do PIB em 2025 ante 2024, e 83,7% em outubro. O ajuste cobra agora
+e contém depois.</p>
+<p>A PEC ainda não concluiu a tramitação: aprovada pelo Senado em dois
+turnos em 10 de dezembro, teve o texto-base aprovado pela Câmara em
+primeiro turno na noite do mesmo dia, por 356 a 116, e os destaques e o
+segundo turno estão previstos para hoje. O Brasil ajusta cobrando de
+quem produz — e deixa para depois a decisão sobre o que o Estado vai
+deixar de gastar, decisão que, como mostra a seção de Sociedade e
+Cotidiano, inclui o cuidado com uma população que envelhece.</p>
+<figure>
+<img
+src="https://fenacon.org.br/wp-content/uploads/2026/12/img20261210235741526-768x473-1.webp"
+alt="Plenário da Câmara dos Deputados durante a votação do projeto do ajuste fiscal" />
+<figcaption aria-hidden="true">Plenário da Câmara dos Deputados durante
+a votação do projeto do ajuste fiscal</figcaption>
+</figure>
+<p><em>Plenário da Câmara dos Deputados durante a votação do projeto do
+ajuste fiscal. Foto: Bruno Spada / Câmara dos Deputados. Fonte: <a
+href="https://fenacon.org.br/noticias/camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao/">FENACON</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Câmara conclui votação de projeto do ajuste
+fiscal que taxa big techs; texto segue para sanção</em>. <em>Agência
+Câmara de Notícias</em>, 11 dez. 2026. Disponível em: <a
+href="https://fenacon.org.br/noticias/camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao/"
+class="uri">https://fenacon.org.br/noticias/camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> FIRJAN. <em>Ajuste fiscal corta pouco e cobra
+mais de quem produz</em>. <em>Firjan</em>, 10 dez. 2026. Disponível em:
+<a
+href="https://www.firjan.com.br/noticias/ajuste-fiscal-corta-pouco-e-cobra-mais-de-quem-produz.htm"
+class="uri">https://www.firjan.com.br/noticias/ajuste-fiscal-corta-pouco-e-cobra-mais-de-quem-produz.htm</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Cultura
+</p>
+<h2
+id="a-legitimidade-de-uma-decisão-cultural-não-vem-da-maioria-que-a-toma-mas-da-qualidade-do-juízo-que-ela-expressa">A
+legitimidade de uma decisão cultural não vem da maioria que a toma, mas
+da qualidade do juízo que ela expressa</h2>
+<p>A legitimidade de uma decisão cultural não vem da maioria que a toma,
+mas da qualidade do juízo que ela expressa. Anne Carson recebeu o Nobel
+de Literatura em 10 de dezembro, no Stockholm Concert Hall, das mãos do
+rei Carl XVI Gustaf, diante de uma Academia Sueca de dezoito membros
+vitalícios. Carson é apenas a 19ª mulher entre 123 laureados desde 1901.
+Um corpo tão estreito, historicamente eurocêntrico e masculino, pode
+falar pela literatura mundial? A resposta não está no tamanho do júri, e
+sim na obra que ele coroou. Em 7 de dezembro, Carson proferiu a
+conferência Nobel, “Kinds of Who” — a prova em ato do juízo: ela usa
+Homero para mostrar que a literatura decide quem é “quem” e quem fica
+reduzido a “qualquer um”.</p>
+<p>A conferência parte do livro 21 da <em>Ilíada</em>. Aquiles
+reencontra o príncipe troiano Licaão, a quem já havia derrotado e
+libertado mediante resgate; desta vez, enlutado pela morte de Pátroclo,
+recusa o resgate e o mata. “Antes, Aquiles havia resgatado Licaão como
+pessoa; agora o mata como categoria. Não ‘quem’, mas ‘qualquer um’.” A
+palavra grega para “quem” é <em>tis</em>; combinada com um pronome
+relativo, vira “quem quer que seja” — o indivíduo é substituído por uma
+generalização, “possivelmente tornando-o mais fácil de matar”. Mas
+“Homero é mais interessante que seus heróis”: os símiles estendidos
+abrem o campo de batalha para outro mundo — um lenhador que para para
+almoçar, uma mulher que pesa a lã para alimentar os filhos, um homem que
+recua diante de uma cobra. Nenhum deles tem nome; são <em>tis</em> —
+alguém, qualquer um. São, diz Carson, “pessoas necessárias”: cortam as
+árvores e fiam a lã de que os heróis precisam.</p>
+<p>O que a conferência faz com Homero, a obra de Carson faz com a
+tradição inteira. Laura Jansen, professora de Clássicos em Bristol,
+argumenta que o mais notável em Carson não é a originalidade formal, e
+sim a capacidade de “fazer do próprio pensamento um acontecimento
+literário”. Em Carson, erudição e criação não competem: a Antiguidade
+não é um repositório de autoridade cultural, mas “um terreno vivo e
+instável de vozes, fragmentos, silêncios e ausências”. Dois fios
+recorrem na obra: a distância — entre amantes, entre línguas, entre
+vivos e mortos — e a experimentação formal, com fragmentação, citação,
+interrupção e colagem como modos de pensar a memória, o desejo e a
+perda. A forma nunca é decoração: é investigação. O olhar brasileiro
+confirma o mesmo juízo: o <em>Jornal de Letras</em> situa Carson numa
+linhagem de escritores que estabelecem “pontes entre épocas”, e registra
+que, ao verter Safo, ela deixa visíveis os brancos e os versos
+incompletos — “o que falta não é disfarçado: integra a própria
+experiência de leitura”.</p>
+<p>A objeção mais forte não é sobre a obra, e sim sobre a instituição. A
+legitimidade da Academia Sueca ruiu em 2018, quando um escândalo de
+assédio sexual envolvendo o marido de uma acadêmica fez a instituição
+adiar o prêmio daquele ano — o primeiro adiamento desde a Segunda Guerra
+Mundial — por “confiança pública reduzida”. A objeção é séria, e a tese
+não a contorna: dezoito acadêmicos vitalícios não representam a
+literatura mundial. Mas a objeção erra o alvo quando pretende
+desqualificar o juízo: a legitimidade de uma decisão cultural não se
+mede pelo tamanho do corpo que decide, e sim pela qualidade do que ele
+decide. Ela devolve nome aos que sustentam o mundo dos heróis. Se a
+Academia é estreita, o juízo, desta vez, é largo.</p>
+<figure>
+<img
+src="https://www.nobelprize.org/images/201091-landscape-gallery.jpg"
+alt="Anne Carson recebe o Prêmio Nobel de Literatura do rei Carl XVI Gustaf da Suécia, no Stockholm Concert Hall, em 10 de dezembro de 2026" />
+<figcaption aria-hidden="true">Anne Carson recebe o Prêmio Nobel de
+Literatura do rei Carl XVI Gustaf da Suécia, no Stockholm Concert Hall,
+em 10 de dezembro de 2026</figcaption>
+</figure>
+<p><em>Anne Carson recebe o Prêmio Nobel de Literatura do rei Carl XVI
+Gustaf da Suécia, no Stockholm Concert Hall, em 10 de dezembro de 2026.
+Foto: Clément Morin © Nobel Prize Outreach. Fonte: <a
+href="https://www.nobelprize.org/prizes/literature/2026/carson/photo-gallery/?gallery_style=page">NobelPrize.org</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> CARSON, Anne. <em>Kinds of Who</em>.
+<em>NobelPrize.org</em>, 7 dez. 2026. Disponível em: <a
+href="https://www.nobelprize.org/prizes/literature/2026/carson/lecture/"
+class="uri">https://www.nobelprize.org/prizes/literature/2026/carson/lecture/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> JANSEN, Laura. <em>Anne Carson wins Nobel prize
+in literature – how she discovered new possibilities within
+language</em>. <em>The Conversation</em>, 11 out. 2026. Disponível em:
+<a
+href="https://freevoice.co.in/anne-carson-wins-nobel-prize-in-literature-how-she-discovered-new-possibilities-within-language/"
+class="uri">https://freevoice.co.in/anne-carson-wins-nobel-prize-in-literature-how-she-discovered-new-possibilities-within-language/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Anne Carson, Nobel de Literatura</em>.
+<em>Jornal de Letras</em>, nov. 2026. Disponível em: <a
+href="https://jornaldeletras.com.br/artigos/2026-11/artigos-anne-carson-nobel-de-literatura.html"
+class="uri">https://jornaldeletras.com.br/artigos/2026-11/artigos-anne-carson-nobel-de-literatura.html</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Sociedade e Cotidiano
+</p>
+<h2
+id="o-brasil-discute-o-ajuste-sem-discutir-quem-vai-cuidar-do-seu-envelhecimento">O
+Brasil discute o ajuste sem discutir quem vai cuidar do seu
+envelhecimento</h2>
+<p>O Brasil discute o ajuste sem discutir quem vai cuidar do seu
+envelhecimento. Enquanto o Congresso vota, nesta semana, um pacote
+fiscal que trata a Previdência e o cuidado como despesa a conter, a
+transição demográfica já está contratada: quem terá 65 anos em 2046 já
+nasceu. A população de 60 anos ou mais já é 15,6% do total — quase o
+dobro dos 8,7% de 2000 — e deve chegar a 37,8% em 2070. O déficit do
+INSS, hoje equivalente a 2,49% do PIB, deverá atingir 10,41% até o fim
+do século, segundo projeções do projeto da LDO 2027. Decidir o ajuste
+sem decidir o cuidado é decidir sem maioria: sem o consentimento da
+geração que vai viver mais tempo com menos apoio.</p>
+<p>A reportagem de Julia Braun para a <em>BBC News Brasil</em> dá a
+medida do problema: não é o envelhecimento em si, e sim a velocidade. O
+Brasil envelhece três vezes mais rápido que a Itália — a população de 65
+anos ou mais dobra de 7% para 14% em 21 anos, contra cerca de 60 anos na
+Itália. Mais de 80% dos brasileiros acima de 60 anos dependem
+exclusivamente do SUS, um sistema desenhado para doenças agudas, não
+para o cuidado contínuo de condições crônicas. O cuidado recai sobre
+famílias cada vez menores, sobretudo sobre mulheres: os familiares
+dedicados ao cuidado de pessoas com 60 anos ou mais saltaram de 3,7
+milhões em 2016 para 5,1 milhões em 2019. O governo anunciou o PADI
+Brasil, com cerca de R$ 500 milhões até 2027.</p>
+<p>O estudo da atuária Andrea Mente, da Assistants Consulting, publicado
+em 8 de dezembro — no meio do debate do pacote fiscal —, mostra por que
+a conta não fecha com o discurso do ajuste. A despesa do Regime Geral de
+Previdência Social parece estável, de 8,26% para 9,65% do PIB em vinte
+anos, só porque a projeção oficial depende de uma queda de cerca de 35%
+na generosidade relativa do sistema; mantida a generosidade de 2026, a
+despesa chegaria a 14,8% do PIB em 2046. O piso protege, mas é mal
+focalizado: só 29,6% do valor dos benefícios de um ou dois pisos chega à
+metade mais pobre. O estudo propõe o piso em duas velocidades a partir
+de 2031 e o gatilho de longevidade, em que a idade mínima acompanha o
+ganho de esperança de vida, como em Portugal. O prazo é o ponto:
+aprovadas até 2028, valem a partir de 2031; adiadas, exigirão ajustes
+mais duros.</p>
+<p>A objeção mais forte à tese é que o envelhecimento não é sentença de
+declínio econômico. Os especialistas ouvidos pela BBC rejeitam o
+fatalismo — ganhos de produtividade, a permanência de idosos no mercado
+de trabalho (8,8 milhões de brasileiros com 60 anos ou mais seguem
+trabalhando, 53% a mais em dez anos) e a economia da longevidade podem
+compensar parte do custo. E qualquer ajuste no piso penaliza os mais
+pobres: sem aposentadorias e pensões, 54,7% dos idosos viveriam com
+renda domiciliar per capita de até meio salário mínimo. Sobre o piso há
+dissenso entre Daniel Duque (FGV/IBRE), contra a vinculação, e Guilherme
+Klein (UFRJ/USP), a favor. A objeção procede — e, no entanto, não
+responde à pergunta desta seção. O ajuste fiscal em debate no Congresso
+é, na prática, uma decisão sobre a velhice — e está sendo tomado sem
+nomear o seu objeto. O Brasil discute quanto vai gastar; não discute
+quem vai cuidar.</p>
+<p class="fontes">
+<strong>Fonte:</strong> BRAUN, Julia. <em>Quem vai cuidar dos idosos do
+Brasil? Por que o envelhecimento acelerado é o ‘desafio do século’</em>.
+<em>BBC News Brasil</em>, 11 nov. 2026. Disponível em: <a
+href="https://jornaldeminas.com.br/quem-vai-cuidar-dos-idosos-do-brasil-por-que-o-envelhecimento-acelerado-e-o-desafio-do-seculo/"
+class="uri">https://jornaldeminas.com.br/quem-vai-cuidar-dos-idosos-do-brasil-por-que-o-envelhecimento-acelerado-e-o-desafio-do-seculo/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> MENTE, Andrea. <em>A velhice do futuro</em>.
+<em>Assistants Consulting</em>, 8 dez. 2026. Disponível em: <a
+href="https://assistants.com.br/a-velhice-do-futuro/?ast_lang=en"
+class="uri">https://assistants.com.br/a-velhice-do-futuro/?ast_lang=en</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Ciência e tecnologia
+</p>
+<h2
+id="a-decisão-sem-voto-já-acontece-todos-os-dias-o-que-falta-é-o-responsável">A
+decisão sem voto já acontece todos os dias; o que falta é o
+responsável</h2>
+<p>A decisão sem voto já acontece todos os dias; o que falta é o
+responsável. Sistemas de inteligência artificial decidem, executam
+transações e movem dinheiro sem que ninguém vote neles. Dezembro de 2026
+termina com os três grandes polos tentando nomear esse responsável —
+cada um a seu modo: os Estados Unidos, por orientação de persecução
+penal; a União Europeia, adiando deveres sem afrouxá-los; o Brasil, sem
+conseguir votar a lei que o nomearia.</p>
+<p>Nos Estados Unidos, a resposta veio em 3 de dezembro, do Departamento
+de Justiça. O procurador-geral Todd Blanche, em coordenação com a
+Força-Tarefa de Superinteligência do Departamento, publicou a orientação
+“Prosecutorial Considerations and Evaluation of Corporate Compliance
+Programs Involving Super Intelligence”. “Superinteligência” é o termo
+que o governo Trump adotou em 2026 para a IA — sobre os agentes de IA,
+sistemas que agem com autonomia e pouca supervisão humana. O recado
+central é direto: delegar uma tarefa à IA não isenta a empresa nem seus
+funcionários de responsabilidade penal. A empresa deve ser capaz de
+explicar o que a IA estava autorizada a fazer, como os riscos foram
+monitorados e tratados, e o que os responsáveis souberam e fizeram. Os
+promotores avaliarão os programas pelas três perguntas clássicas: bem
+desenhado, com recursos e poderes adequados, funcionando na prática? A
+orientação não cria novas obrigações legais, e o Departamento afirma que
+não atuará como regulador geral da IA — mas investigará e processará
+condutas ilícitas relacionadas a ela.</p>
+<p>Na União Europeia, a resposta é outra: adiar o calendário sem
+afrouxar o conteúdo. O Digital Omnibus sobre IA — Regulamento (UE)
+2026/1744 — adiou as obrigações para sistemas de IA de alto risco: os
+sistemas do Anexo III passam a valer a partir de 2 de dezembro de 2027,
+e a IA embutida em produtos regulados, do Anexo I, a partir de 2 de
+agosto de 2028. O dever de registro automático de eventos, o artigo 12
+do AI Act, não foi afrouxado — só mudou de data. “Automático” é a
+palavra operativa: registros reconstruídos depois do fato não satisfazem
+a exigência, e os logs devem ser retidos por ao menos seis meses.</p>
+<p>No Brasil, a resposta é não responder. O PL 2338/2023, o marco legal
+da IA, aprovado pelo Senado em 10 de dezembro de 2024, está na Câmara
+desde março de 2025, aguardando o parecer do relator, deputado Aguinaldo
+Ribeiro, na comissão especial. O governo quer votar o texto antes do
+recesso, que começa em 23 de dezembro. O relator propõe reduzir o papel
+da ANPD, que ficaria só com a execução das normas — e, se a Câmara
+alterar o texto, ele volta ao Senado. O especialista Bruno Bioni
+avaliou: “Infelizmente o prazo está muito apertado para votar esse ano”.
+Enquanto a lei geral não sai, vale a LGPD, inclusive o direito à revisão
+de decisão automatizada, o artigo 20.</p>
+<p>A objeção mais forte à tese é que nada disso é uma virada. A
+orientação americana não cria nenhuma obrigação nova, e a defesa “a IA
+fez isso” nunca existiu no direito — delegar nunca eximiu ninguém. A
+União Europeia apenas adiou prazos, e o Brasil talvez esteja certo em
+não correr. A objeção procede em cada perna — e, no entanto, erra o
+ponto. O que está em disputa não é a novidade da regra, e sim a
+assinatura embaixo da decisão. A orientação americana explicita o teste
+dos promotores; o registro europeu exige rastro automático, não
+reconstruído; e o vazio brasileiro deixa a LGPD como único amparo. A
+decisão sem voto já é rotina. O que falta — nos três polos, por três
+caminhos — é o nome do responsável.</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>The AI Did It Won’t Cut It</em>. <em>Norton
+Rose Fulbright</em>, dez. 2026. Disponível em: <a
+href="https://www.nortonrosefulbright.com/en/insights/publications/2026/12/the-ai-did-it-wont-cut-it"
+class="uri">https://www.nortonrosefulbright.com/en/insights/publications/2026/12/the-ai-did-it-wont-cut-it</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>The EU AI Act Deadline Moved, the
+Record-Keeping Obligation Did Not</em>. <em>IAPP</em>, 5 dez. 2026.
+Disponível em: <a
+href="https://iapp.org/news/a/the-eu-ai-act-deadline-moved-the-record-keeping-obligation-did-not"
+class="uri">https://iapp.org/news/a/the-eu-ai-act-deadline-moved-the-record-keeping-obligation-did-not</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Marco Legal da IA na Reta Final: O Que Muda
+para os Condomínios</em>. <em>Sindicond</em>, dez. 2026. Disponível em:
+<a
+href="https://sindicond.com.br/conteudo/3963/marco-legal-da-ia-na-reta-final-o-que-muda-para-os-condominios"
+class="uri">https://sindicond.com.br/conteudo/3963/marco-legal-da-ia-na-reta-final-o-que-muda-para-os-condominios</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Entrevista
+</p>
+<h2
+id="bernard-avishai-governar-com-apoio-árabe-é-o-teste-da-democracia-israelense">Bernard
+Avishai: governar com apoio árabe é o teste da democracia
+israelense</h2>
+<p>O novo governo de Israel nasceu de uma votação apertada — 58 a 50 — e
+de uma pergunta: um governo sem maioria própria pode governar? Para
+Bernard Avishai, professor visitante de economia política em Dartmouth,
+entrevistado por Selcuk Gultasli no European Center for Populism Studies
+(ECPS), em 13 de novembro de 2026, a resposta passa por reconhecer como
+legítimo o apoio de partidos árabes. Ligada à seção de Política.</p>
+<p>Avishai, autor de <em>The Tragedy of Zionism</em>, sustenta que a
+crise israelense é estrutural e pessoal. Benjamin Netanyahu construiu a
+carreira fomentando medo e ódio aos árabes palestinos, diz ele, mas isso
+só funciona porque falta ao país uma constituição liberal: Israel tem a
+Lei do Retorno, não uma lei de imigração.</p>
+<p>A coalizão de Netanyahu reúne, segundo Avishai, os sionistas
+religiosos nacionais — colonos que seriam hoje mais de 650 mil —, os
+ultraortodoxos, sustentados pelo Estado a um custo que ele estima em
+cerca de 38 bilhões de shekels por ano, e eleitores do Likud movidos por
+ressentimento contra o establishment europeu secular. São afirmações do
+entrevistado, não verificações da revista.</p>
+<p>A tese central é que a saída de Netanyahu não resolve a crise — e
+pode agravá-la. “O mundo de Bibi sobreviverá a Bibi”, diz Avishai: sem
+ele, o apoio pode cair de 40% para 30% dos votos, mas a cultura política
+permanece. O risco de violência pode ser ainda maior sem ele:
+ultraortodoxos poderiam paralisar o país, colonos da Cisjordânia estão
+armados — e, lembra ele, “essas pessoas já mataram um
+primeiro-ministro”, Rabin, cujo governo dependia de votos árabes no
+Knesset.</p>
+<p>Avishai distingue o sionismo político e o religioso do sionismo
+cultural de Ahad Ha’am e defende uma nova Lei Básica que consagre a
+Declaração de Independência, com um Judiciário capaz de declarar
+inconstitucionais a Lei do Retorno e a Lei do Estado-Nação judaico. A
+agenda incluiria uma comissão de inquérito sobre 7 de outubro, a
+revogação das leis que subvertem o Supremo Tribunal e a imprensa, e o
+serviço universal.</p>
+<p>O ponto decisivo é a participação árabe: “Não há absolutamente
+nenhuma razão para que os republicanos hebreus não possam cooperar com
+partidos árabes”, diz Avishai. A coalizão de Golda Meir tinha quatro
+membros árabes; Rabin governou com votos árabes. Se a oposição formar
+governo com os 19 deputados árabes, será o momento de reconhecer a
+diferença entre “uma teocracia judaica e uma democracia hebraica”.</p>
+<p class="fontes">
+<strong>Fonte:</strong> AVISHAI, Bernard. <em>Prof. Bernard Avishai
+Warns: Netanyahu’s Removal Could Trigger Greater Political
+Violence</em>. Entrevista concedida a Selcuk Gultasli. <em>European
+Center for Populism Studies</em>, 13 nov. 2026. Disponível em: <a
+href="https://www.populismstudies.org/prof-bernard-avishai-warns-netanyahus-removal-could-trigger-greater-political-violence/"
+class="uri">https://www.populismstudies.org/prof-bernard-avishai-warns-netanyahus-removal-could-trigger-greater-political-violence/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Filosofia e Humanidades
+</p>
+<h2
+id="raciocinar-juntos-o-que-sustenta-a-democracia-quando-ninguém-mais-se-escuta">Raciocinar
+juntos: o que sustenta a democracia quando ninguém mais se escuta</h2>
+<p>O que sustenta a legitimidade democrática quando as pessoas já não
+conseguem conversar entre si? É a pergunta de Emilie Prattico em
+<em>Reasoning together</em>, ensaio publicado no <em>Aeon</em> em 25 de
+setembro de 2026, e a resposta passa por Jürgen Habermas, que defendeu
+por sessenta anos que a democracia vive das razões que as pessoas dão
+umas às outras. Prattico sustenta que Habermas não apenas teorizou essa
+abertura: ele a praticou, revisando em público posições centrais da
+obra. Ela admira essa coerência e discorda da conclusão: não crê que as
+condições da democracia deliberativa estejam hoje reunidas.</p>
+<p>Prattico foi aluna de Habermas na Northwestern University e assistiu,
+em 2004, à reconstrução de <em>Between Facts and Norms</em> (1992): um
+Estado só é legítimo quando as suas leis poderiam ser justificadas a
+todos os que estão sujeitos a elas. A razão sobrevive como algo que as
+pessoas fazem juntas — o agir comunicativo. A exigência vem dos quakers,
+cujas reuniões buscavam a unidade com todos os presentes: no discurso,
+todos os afetados por uma norma têm voz e podem objetar, e a única
+coerção admitida é “a força não forçada do melhor argumento”. No plano
+moral, não há peritos: só indivíduos decidindo juntos o que é certo.</p>
+<p>Em <em>Mudança estrutural da esfera pública</em> (1962), Habermas
+argumenta que a legitimidade democrática nasceu nos cafés, salões e
+jornais do século XVIII — e diagnosticava a sua decadência, reduzida a
+espetáculo pelos meios de massa. Diante das críticas de Nancy Fraser,
+Geoff Eley e Oskar Negt e Alexander Kluge — a esfera pública excluiu as
+mulheres desde o início; existiram esferas plebeias ao lado da burguesa
+—, Habermas concedeu em 1992 que a exclusão foi constitutiva.</p>
+<p>A revisão mais profunda veio em 1999. Em 1973, ele defendera que a
+verdade é o que as pessoas acordariam em condições suficientemente
+justas. Abandonou a posição: ela confundia verdade com justificação. Uma
+afirmação pode passar por todos os testes e ainda assim ser falsa,
+porque a justificação responde apenas aos padrões de agora. As
+afirmações morais continuaram dependendo do que uma conversa justa
+estabeleceria. Empurraram-no Richard Rorty e Cristina Lafont,
+orientadora de Prattico; Habermas moveu-se na direção de Lafont, não de
+Rorty.</p>
+<p>Em 2022, Habermas argumentou que a democracia constitucional depende
+de os cidadãos suporem que os desacordos poderiam ser resolvidos por
+melhores razões. As redes sociais ameaçam essa relação: sem filtragem
+editorial, cada usuário vira editor, e surgem “esferas semipúblicas”
+autoencerradas, cujos membros já não percebem a esfera pública mais
+ampla. Prattico aponta o que ele nunca explicitou: se as afirmações
+morais só respondem ao discurso, e o discurso se desfaz, o que sustenta
+o que devemos uns aos outros?</p>
+<p>A implicação liga o ensaio ao fio do dia: a legitimidade não vem do
+voto em si, mas da possibilidade de justificar as leis a todos os
+afetados por elas. Decidir sem maioria exige deliberação, não apenas
+contagem. Prattico não diz que Habermas estava errado: o mundo em que
+ele tinha razão pode já não existir.</p>
+<figure>
+<img
+src="https://images.aeonmedia.co/user_image_upload/5264/inset-1-2a2ba11.jpg?width=3840&amp;quality=75&amp;format=auto"
+alt="Jürgen Habermas discursando, de mão levantada, numa sala cheia de ouvintes" />
+<figcaption aria-hidden="true">Jürgen Habermas discursando, de mão
+levantada, numa sala cheia de ouvintes</figcaption>
+</figure>
+<p><em>Jürgen Habermas em seminário na Northwestern University. Foto:
+Aeon. Imagem: <a
+href="https://aeon.co/essays/habermass-theory-of-truth-meant-he-changed-his-mind">Aeon</a>.</em></p>
+<p class="fontes">
+<strong>Fonte:</strong> PRATTICO, Emilie. <em>Reasoning together</em>.
+<em>Aeon</em>, 25 set. 2026. Disponível em: <a
+href="https://aeon.co/essays/habermass-theory-of-truth-meant-he-changed-his-mind"
+class="uri">https://aeon.co/essays/habermass-theory-of-truth-meant-he-changed-his-mind</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Natureza e Realidade
+</p>
+<h2 id="como-a-matéria-inanimada-se-organiza-em-vida">Como a matéria
+inanimada se organiza em vida</h2>
+<p>Como a vida se originou? Natalie Elliot chama o campo de “o beco sem
+saída teoricamente mais fértil do mundo”. Em <em>Physics and information
+theory give a glimpse of life’s origins</em>, ensaio do <em>Aeon</em> de
+8 de setembro de 2020, Elliot reconstrói o que a física e a teoria da
+informação revelam sobre a passagem da matéria inanimada à vida. A tese
+é que a busca esbarrou num limite — e que os pesquisadores começam a ir
+além de Darwin, procurando na física e na informação os princípios
+gerais da organização e da replicação da matéria.</p>
+<p>O limite tem um nome: LUCA, o último ancestral comum universal — o
+“horizonte de eventos filogenético” de Elliot: além dele não há registro
+para a análise filogenética trabalhar, e LUCA não é necessariamente a
+primeira vida. A busca corre em duas direções: para trás, pelo registro
+fóssil e pelas relações genéticas, até LUCA; e para a frente, a partir
+de mundos pré-bióticos hipotéticos.</p>
+<p>Nos anos 1920, Oparin e Haldane formularam os modelos químicos da
+origem da vida; nos anos 1950, Miller e Urey produziram aminoácidos em
+laboratório. Não chegaram, porém, a nucleotídeos, proteínas ou ácidos
+nucleicos — e o ambiente simulado estava errado. Darwin serviu de ponte:
+a seleção natural foi estendida para pensar como a química se organiza
+em formas vivas, e a NASA adotou em 1994 uma definição darwiniana de
+vida.</p>
+<p>É aqui que entram Schrödinger e Shannon. Em <em>What Is Life?</em>
+(1944), Schrödinger perguntou por que a vida aumenta em ordem e
+complexidade ao longo do tempo — e apontou para a “substância
+hereditária”, o cromossomo, como mecanismo de replicação. Shannon
+definiu informação como medida de incerteza ou surpresa.</p>
+<p>O primeiro replicador é o impasse. Watson e Crick mostraram em 1953
+que o DNA copia e transmite informação — mas ele não pode ter sido o
+primeiro autorreplicador: precisa de proteínas para se copiar, e as
+proteínas precisam de DNA para existir. O “mundo do RNA” foi a resposta
+candidata: nos anos 1980, Altman e Cech mostraram que o RNA pode
+catalisar reações. Mas o RNA é instável demais para a Terra
+pré-biótica.</p>
+<p>Diante do impasse, parte do campo vai além de Darwin. Freeman Dyson
+propôs em 1999 a hipótese das duas origens: metabolismo primeiro, o
+hardware, e replicação depois, o software. Jeremy England propõe a
+“adaptação impulsionada pela dissipação”: com uma fonte de energia, como
+o Sol, a matéria forma estruturas que dissipam energia — e reproduzir-se
+é uma das formas mais eficientes de fazê-lo. David Krakauer diz que a
+obsessão pelas origens é um erro: é preciso buscar princípios gerais da
+vida.</p>
+<p>As objeções são parte do ensaio: não há consenso sobre as origens
+químicas da vida; a hipótese de England é uma proposta teórica, não um
+resultado experimental; a leitura de Krakauer é provocativa e
+controversa. Se a vida segue de princípios físicos gerais, ela pode não
+ser rara — e a busca por vida fora da Terra deve olhar para a
+organização e a replicação.</p>
+<p class="fontes">
+<strong>Fonte:</strong> ELLIOT, Natalie. <em>Physics and information
+theory give a glimpse of life’s origins</em>. <em>Aeon</em>, 8 set.
+2020. Disponível em: <a
+href="https://aeon.co/essays/physics-and-information-theory-give-a-glimpse-of-lifes-origins"
+class="uri">https://aeon.co/essays/physics-and-information-theory-give-a-glimpse-of-lifes-origins</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Ficção
+</p>
+<h2 id="o-que-se-faz-quando-o-fim-já-está-anunciado">O que se faz quando
+o fim já está anunciado?</h2>
+<p>Três romances recentes partem do mesmo ponto: o fim já é conhecido
+antes de a história começar. Não há suspense sobre o que vai acontecer —
+só a pergunta sobre como se vive com o que já se sabe. Saber o fim
+liberta ou aprisiona? Cada livro responde de um modo.</p>
+<p>Em <em>Arendal</em>, de Karl Ove Knausgård, o anúncio é um sonho.
+Syvert Løyning, engenheiro, tem o carro enguiçado no inverno de 1976 e
+passa a noite em Arendal, a cidade da infância. Vagueia pelas ruas de
+neve, visita bares e dirige sobre o mar congelado até uma igreja de
+enlutados, que creem que os mortos ainda podem ser alcançados. O leitor
+da série <em>Morning Star</em> já sabe que Syvert morrerá num acidente
+de carro em 1977; O’Driscoll, no <em>Irish Times</em>, vê aí um longo
+exercício de prefiguração. O saber paralisa: indecisão, bebida, deriva
+noturna. O’Driscoll é ambivalente: as digressões aprofundam o livro, mas
+o cotidiano é descrito sem estilo.</p>
+<p>Em <em>Switzy</em>, de Emma Cline, o anúncio é uma decisão. David
+Hastings, de setenta e poucos anos, com Alzheimer inicial, marcou a data
+da própria morte assistida em Zurique, numa organização semelhante à
+Dignitas. Alexandra Jacobs, no <em>New York Times Book Review</em>,
+descreve a viagem como um terrível itinerário de últimas coisas — última
+refeição, última troca de roupa, última papelada. O saber concentra:
+David faz as pazes, pede desculpas, revê a vida. O confronto maior é com
+Tom, colega de internato que vive perto de Zurique: um interlúdio
+homossexual juvenil seguido de bullying. Antes de morrer, quer se
+desculpar e enfrentar uma verdade sobre si. A memória, escreve Jacobs, é
+“como um pedaço de Emmentaler, cheia de buracos”. Jacobs admira a
+construção, mas questiona a plausibilidade médica e a rejeição do
+personagem a animais e música, consolos habituais dos moribundos.</p>
+<p>Em <em>Night of a Thousand Hells</em>, de Intan Paramaditha, o
+anúncio é um destino imposto. A narradora anuncia nas primeiras páginas
+que Annisa “amarrou uma bomba e se explodiu”. As profecias da avó
+Victoria designam desde a infância o destino de cada irmã — Mutiara, a
+cuidadora; Maya, a viajante; Annisa, a noiva — quando eram jovens demais
+para entender que as palavras de Victoria podiam também ser uma
+maldição. Mutiara ficou em Jacarta, cuidando do pai; Maya mudou-se para
+os Estados Unidos; Annisa, aparentemente casada e feliz, com dois
+filhos, é a terrorista suicida. Mas as irmãs subvertem a profecia: a
+viajante volta para casa, a cuidadora aprende a cuidar de si mesma e a
+noiva se torna a terrorista. Para Natasha Walter, no <em>Guardian</em>,
+o que mais pesa são as histórias de amor queer e identidade que
+atravessam o romance. Não há resposta a encontrar — só “muitas perguntas
+fascinantes e perturbadoras”.</p>
+<p>Juntos, os três romances dizem algo que nenhum diz sozinho: o fim
+anunciado é uma forma — os sonhos em Knausgård, o “scattergram” em
+Cline, a narrativa multivocal em Paramaditha. Cada forma corresponde a
+uma ética do saber: a paralisia, a lucidez, a recusa de responder.</p>
+<p class="fontes">
+<strong>Fonte:</strong> O’DRISCOLL, Declan. <em>Arendal by Karl Ove
+Knausgaard: Musings on the slippery nature of time</em>. <em>The Irish
+Times</em>, 28 nov. 2026. Disponível em: <a
+href="https://irishtimes-irishtimes-prod.cdn.arcpublishing.com/culture/books/review/2026/11/21/arendal-by-karl-ove-knausgaard-musings-on-the-slippery-nature-of-time/"
+class="uri">https://irishtimes-irishtimes-prod.cdn.arcpublishing.com/culture/books/review/2026/11/21/arendal-by-karl-ove-knausgaard-musings-on-the-slippery-nature-of-time/</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> JACOBS, Alexandra. <em>In ‘Switzy,’ a Final
+Flight Allows a Reckoning With Life on the Ground</em>. <em>The New York
+Times Book Review</em>, 6 set. 2026. Disponível em: <a
+href="https://reader.sr.repub.com/wp-content/uploads/sites/1136/2026/09/pugpig_pdfpages/nyte_20260927_11_14e25d38.pdf"
+class="uri">https://reader.sr.repub.com/wp-content/uploads/sites/1136/2026/09/pugpig_pdfpages/nyte_20260927_11_14e25d38.pdf</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> WALTER, Natasha. <em>Night of a Thousand Hells
+by Intan Paramaditha review – a magical tale of dark horror, family and
+fate</em>. <em>The Guardian</em>, 10 dez. 2026. Disponível em: <a
+href="https://www.theguardian.com/books/2026/dec/10/night-of-a-thousand-hells-by-intan-paramaditha-review-a-magical-tale-of-dark-horror-family-and-fate"
+class="uri">https://www.theguardian.com/books/2026/dec/10/night-of-a-thousand-hells-by-intan-paramaditha-review-a-magical-tale-of-dark-horror-family-and-fate</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Não Ficção
+</p>
+<h2
+id="o-que-as-pessoas-comuns-fazem-quando-a-democracia-desmorona-ao-redor-delas">O
+que as pessoas comuns fazem quando a democracia desmorona ao redor
+delas?</h2>
+<p>Dois livros de 2026 reconstroem a catástrofe alemã pela vida
+ordinária: Katja Hoyer segue Weimar de 1914 a 1939; Ian Buruma, Berlim
+de 1939 a 1945. Nenhum conta a história pela alta política — ambos a
+contam por diários, cartas e memórias de pessoas comuns. A pergunta é a
+mesma: o que fazem as pessoas comuns quando a democracia desmorona ao
+redor delas? Mas as respostas divergem: Hoyer suspende o veredicto;
+Buruma tira lições morais explícitas para o presente. O que a adaptação
+cotidiana esconde?</p>
+<p>A premissa de Hoyer, segundo Jean-Thomas Nicole, no <em>Cipher
+Brief</em>, é que para entender como uma democracia liberal vira
+ditadura genocida é preciso começar pelas vidas ordinárias que
+aprenderam, dia a dia, a viver ao lado do impensável. O livro abre com a
+cena de abril de 1945 em que os moradores de Weimar são levados a
+Buchenwald. A história macro só se torna legível na vida diária:
+racionamento, boatos, inflação, intimidação, luto. A voz de Hoyer é
+contida: deixa diários e cartas revelarem as pequenas evasões. Para
+Nicole, o mérito está em não achatar os moradores em tipos — vilões,
+vítimas, heróis — nem absolvê-los pela inevitabilidade: as pessoas ainda
+escolhem o que ver, o que dizer, o que tolerar e o que racionalizar.</p>
+<p>Juliette Bretan, no <em>Los Angeles Review of Books</em>, lê o mesmo
+livro com outra ênfase. Weimar é um lugar de divisões: berço da Bauhaus
+e mito nazista; origem do nome “República de Weimar” e vizinha de
+Buchenwald. O distintivo do livro, para Bretan, é que a catástrofe
+raramente é apresentada como inevitável — o extremismo emerge
+gradualmente pela vida ordinária. O fecho é uma lição de cautela: a
+história é “o comportamento de outros seres humanos no passado” — e,
+como “observadores, participantes, perpetradores, espectadores [ou]
+vítimas”, qualquer um de nós poderia ter sido o povo de Weimar.</p>
+<p>Buruma muda o tempo e a pergunta: não como uma democracia se desfaz
+por dentro, mas como se vive dentro da guerra já instalada. John Powers,
+na NPR, conta como o livro nasce da experiência do pai do autor, Leo,
+holandês obrigado a trabalhar numa fábrica em Berlim. Há Coco Schumann,
+guitarrista judeu que arriscava a vida tocando jazz proibido; Lilo, de
+15 anos, que passa a admirar os que tentaram assassinar Hitler; Helmuth
+von Moltke, oficial dissidente enforcado. Powers destaca duas “verdades
+sombrias” de Buruma: não se pode viver num sistema sujo sem se
+corromper; e como é fácil simplesmente acompanhar. A heroína, para
+Powers, é Ruth Andreas-Friedrich, jornalista que manteve o grupo de
+resistência Uncle Emil.</p>
+<p>A divergência é, no fundo, sobre o juízo: Hoyer descreve; Buruma
+julga, e Powers julga com ele. Mas as duas obras concordam no essencial
+— a catástrofe não chegou de repente nem era inevitável; instalou-se aos
+poucos, pela vida cotidiana. O desmoronamento não se reconhece no dia em
+que acontece, e sim nos pequenos gestos que o antecedem.</p>
+<figure>
+<img
+src="https://cdn.lareviewofbooks.org/unsafe/fit-in/3840x0/filters:format(jpeg):quality(75)/https%3A%2F%2Fassets.lareviewofbooks.org%2Fuploads%2FWeimar%20Life%20on%20the%20Edge.jpg"
+alt="Capa de Weimar: Life on the Edge of Catastrophe, de Katja Hoyer (Basic Books, 2026)" />
+<figcaption aria-hidden="true">Capa de <em>Weimar: Life on the Edge of
+Catastrophe</em>, de Katja Hoyer (Basic Books, 2026)</figcaption>
+</figure>
+<p><em>Capa de </em>Weimar: Life on the Edge of Catastrophe<em>, de
+Katja Hoyer (Basic Books, 2026). Crédito: </em>Los Angeles Review of
+Books<em>. <a
+href="https://lareviewofbooks.org/article/weimar-life-edge-catastrophe-katja-hoyer-buchenwald-fascism/">Origem
+da imagem</a></em></p>
+<p class="fontes">
+<strong>Fonte:</strong> NICOLE, Jean-Thomas. <em>The Micro-History of
+Weimar, Germany: A Case Study in Democratic Fragility</em>. <em>The
+Cipher Brief</em>, 9 jun. 2026. Disponível em: <a
+href="https://www.thecipherbrief.com/book-review/the-micro-history-of-weimar-germany-a-case-study-in-democratic-fragility"
+class="uri">https://www.thecipherbrief.com/book-review/the-micro-history-of-weimar-germany-a-case-study-in-democratic-fragility</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> POWERS, John. <em>‘Stay Alive,’ about daily life
+in Nazi Berlin, shows how easy it is to just go along</em>.
+<em>NPR</em>, 2 abr. 2026. Disponível em: <a
+href="https://www.whro.org/2026-04-02/stay-alive-about-daily-life-in-nazi-berlin-shows-how-easy-it-is-to-just-go-along"
+class="uri">https://www.whro.org/2026-04-02/stay-alive-about-daily-life-in-nazi-berlin-shows-how-easy-it-is-to-just-go-along</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> BRETAN, Juliette. <em>How a Democratic Republic
+Dies</em>. <em>Los Angeles Review of Books</em>, jul. 2026. Disponível
+em: <a
+href="https://lareviewofbooks.org/article/weimar-life-edge-catastrophe-katja-hoyer-buchenwald-fascism/"
+class="uri">https://lareviewofbooks.org/article/weimar-life-edge-catastrophe-katja-hoyer-buchenwald-fascism/</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<p class="secao">
+Artes
+</p>
+<h2
+id="quem-decide-o-que-fica-do-passado-e-como-se-vive-com-a-decisão">Quem
+decide o que fica do passado — e como se vive com a decisão?</h2>
+<p>Três peças em cartaz neste dezembro encenam o mesmo acerto de contas:
+um passado que não está encerrado e que pede um veredicto. Numa aldeia
+galesa, uma comunidade vota se ergue ou não um memorial depois de uma
+tragédia. Num convento irlandês à venda, quatro freiras idosas e sua
+governanta passam o último Natal juntas. No Rio, uma mulher que passou a
+vida acumulando objetos e uma ideia fixa de si mesma vê as certezas
+ruírem. Nas três, o passado é o que está em julgamento, diante do
+público.</p>
+<p>Em <em>Monument</em>, de Rhys Warrington, no Royal Court, em Londres,
+o julgamento é externalizado — a plateia vota, e a peça tem dois finais
+possíveis conforme o resultado. A cenografia transforma o teatro num
+salão de aldeia. A plateia senta-se como moradora de Llanycoed, aldeia
+fictícia galesa, reunida para votar um memorial. Anya Ryan, no
+LondonTheatre.co.uk, observa que o autor retém os detalhes precisos do
+que aconteceu. Outras resenhas da mesma produção especificam que se
+trata de escolares ingleses visitantes mortos por um morador local —
+detalhe que não está no texto do LondonTheatre. No intervalo, cada
+espectador vota; um de dois finais é encenado conforme o resultado. O
+julgamento: elenco impecável, direção ágil de Francesca Goodridge, uma
+peça que interroga o pessoal e o político e o papel da arte. Com
+ressalvas: poderia haver mais vozes, e parte do material beira o
+melodrama. A conclusão: “Isto é o que o teatro deveria ser.”</p>
+<p>Em <em>The Magnificent</em>, de Erica Murray, no Abbey Theatre, em
+Dublin, o julgamento é íntimo — as freiras se confrontam entre si, sem
+juiz externo, e a peça se recusa a dividi-las em vilãs e heroínas.
+Quatro freiras na casa dos 80 anos e sua governanta, Jude, passam o
+último Natal juntas num convento em Limerick à venda antes do ano-novo.
+O que começa como comédia doméstica amplia-se para um acerto de contas
+com a história institucional: revelações tardias chegam por memórias
+casuais. Jude não é freira — está na casa desde os tempos em que o
+prédio funcionava como lavanderia de Madalena. A venda expõe o pouco que
+essas mulheres decidem sobre seus últimos anos. A BroadwayWorld elogia o
+roteiro, a direção contida de Joe Dowling e o conjunto — a peça “parece
+destinada a se tornar a próxima grande exportação irlandesa”. Ao fim,
+fica o desejo de ouvir com mais atenção as vidas de pessoas facilmente
+esquecidas.</p>
+<p>Em <em>Dora</em>, texto de Thereza Falcão, direção de Gilberto
+Gawronski, com Grace Gianoukas, o julgamento é solitário — uma só
+mulher, em cena, revê a própria vida. A resenha de Mauro Senna, no
+Circuito Blog, é da temporada carioca, no Teatro dos 4, no Rio de
+Janeiro, em agosto de 2026 — não da temporada paulistana em cartaz
+agora, no Teatro Ruth Escobar, em São Paulo, de 3 a 20 de dezembro. Dora
+acumula objetos e lembranças e verbaliza as ocorrências do condomínio.
+Por trás da acumuladora há uma mulher que acumulou muito mais do que
+objetos: responsabilidades, relações e uma ideia de si mesma que deixou
+de corresponder ao que ela era. Mas Grace Gianoukas está “absolutamente
+no controle”. Pouco a pouco o riso cede espaço ao drama, e Dora passa a
+carregar o peso de uma vida que não saiu como imaginava. No fim, Dora
+retoma o próprio caminho: não há como apagar o passado, mas é possível
+olhar para tudo isso de outro lugar — e essa é a sua transformação.</p>
+<p>O acerto de contas atravessa o indivíduo, a instituição e a
+comunidade — e em cada escala pede um veredicto diferente.
+<em>Monument</em> deixa a decisão em aberto: o voto de cada noite pode
+mudar o final. <em>The Magnificent</em> não oferece reconciliação —
+oferece escuta. <em>Dora</em> é a única que oferece uma saída para a
+frente: não apagar o passado, mas escolher o que fazer com ele. Quem
+decide? A aldeia, com uma cédula na mão; o convento, sem decidir quase
+nada; uma mulher, sozinha, diante do inventário da própria vida. E como
+se vive com a decisão? Votando sem saber se se votou certo; ouvindo com
+mais atenção; escolhendo o que fazer com o que ficou.</p>
+<figure>
+<img
+src="https://images.ctfassets.net/6pezt69ih962/2L4vqWnjJTJJQwJM0T22wA/e6ddc57cded90b2298cbadf511b90f4d/MONUMENT_DSC0052.jpg"
+alt="Cena de Monument, no Royal Court" />
+<figcaption aria-hidden="true">Cena de <em>Monument</em>, no Royal
+Court</figcaption>
+</figure>
+<p><em>Cena de </em>Monument<em>, no Royal Court. Foto: Camilla
+Greenwell. <a
+href="https://www.londontheatre.co.uk/reviews/monument-review-royal-court">Origem
+da imagem</a></em></p>
+<p class="fontes">
+<strong>Fonte:</strong> RYAN, Anya. <em>‘Monument’ review — this
+gripping, immersive play leaves the whole room shaking</em>.
+<em>LondonTheatre.co.uk</em>, 10 dez. 2026. Disponível em: <a
+href="https://www.londontheatre.co.uk/reviews/monument-review-royal-court"
+class="uri">https://www.londontheatre.co.uk/reviews/monument-review-royal-court</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> <em>Review: THE MAGNIFICENT, Abbey Theatre</em>.
+<em>BroadwayWorld</em>, 8 dez. 2026. Disponível em: <a
+href="https://www.broadwayworld.com/ireland/article/Review-THE-MAGNIFICENT-Abbey-Theatre-20261208"
+class="uri">https://www.broadwayworld.com/ireland/article/Review-THE-MAGNIFICENT-Abbey-Theatre-20261208</a>.
+</p>
+<p class="fontes">
+<strong>Fonte:</strong> SENNA, Mauro. <em>Dora, a vida por
+inventário</em>. <em>Circuito Blog</em>, 1 set. 2026. Disponível em: <a
+href="https://www.circuitoblog.com.br/2026/09/dora-vida-por-inventario.html"
+class="uri">https://www.circuitoblog.com.br/2026/09/dora-vida-por-inventario.html</a>.
+</p>
+<div class="estrelas" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+<svg viewBox="0 0 24 24">
+<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+</div>
+<h2 id="leituras-recomendadas">Leituras recomendadas</h2>
+<ol type="1">
+<li><p><em>O novo pacote fiscal: muda o pacote, permanece o
+problema</em>. <em>O Trovador</em>, 8 dez. 2026. Disponível em: <a
+href="https://otrovador.com/2026/12/08/o-novo-pacote-fiscal-muda-o-pacote-permanece-o-problema"
+class="uri">https://otrovador.com/2026/12/08/o-novo-pacote-fiscal-muda-o-pacote-permanece-o-problema</a>.
+O contraponto técnico mais duro ao pacote de 7 de dezembro: muda as
+medidas, mantém o problema — o ônus vai para estados, empresas e
+contribuintes, e sem enfrentar as despesas obrigatórias o país arrisca
+recessão severa em 2027–2028.</p></li>
+<li><p><em>The Fragile Bargain: Why Coalition Politics So Often Produces
+Unstable Governments</em>. <em>The Rough Idea</em>, 28 set. 2026.
+Disponível em: <a
+href="https://theroughidea.com/politics/2026-09-28-the-fragile-bargain-why-coalition-politics-so-often-produces-unstable-governments"
+class="uri">https://theroughidea.com/politics/2026-09-28-the-fragile-bargain-why-coalition-politics-so-often-produces-unstable-governments</a>.
+A leitura de fundo do dia: por que as coalizões se desfazem —
+fragmentação, veto, penalidade junto ao eleitorado — com o contraponto
+de Lijphart e o dilema da exclusão da AfD.</p></li>
+<li><p>OTAŠEVIĆ, Ana. <em>La jeunesse renverse la table en Serbie</em>.
+<em>Le Monde diplomatique</em>, dez. 2026. Disponível em: <a
+href="https://www.monde-diplomatique.fr/2026/12/OTASEVIC/70257"
+class="uri">https://www.monde-diplomatique.fr/2026/12/OTASEVIC/70257</a>.
+A revolta estudantil sérvia, nascida da tragédia de Novi Sad, varreu em
+menos de dois anos um sistema travado, sem líderes personalistas, e
+converteu o protesto em vitória: legitimidade fora dos partidos, em
+contraponto ao fio do dia.</p></li>
+<li><p>HENRIQUES, Ricardo. <em>Educação e competências para Futuros
+Positivos: o Brasil diante do tempo que não volta</em>. <em>Revista
+DOM</em>, jul.–dez. 2026, p. 99. Disponível em: <a
+href="https://revistadom.fdc.org.br/artigos/educacao-competencias-futuros-positivos"
+class="uri">https://revistadom.fdc.org.br/artigos/educacao-competencias-futuros-positivos</a>.
+Quatro transições simultâneas — demográfica, tecnológica, climática,
+geopolítica — e uma só travessia: a educação que concilia excelência com
+equidade, com PISA, Saeb e os exemplos de Ceará, Piauí, Espírito Santo e
+Goiás.</p></li>
+<li><p>LEWIS, Christian. <em>‘Hole!’ Off-Broadway review — this ‘Hole!’
+is greater than the sum of its parts</em>. <em>New York Theatre
+Guide</em>, 8 dez. 2026. Disponível em: <a
+href="https://www.newyorktheatreguide.com/reviews/hole-off-broadway-review"
+class="uri">https://www.newyorktheatreguide.com/reviews/hole-off-broadway-review</a>.
+Uma farsa escatológica sobre o juízo final, com dois intérpretes e
+efeitos sonoros ao vivo — a prova de que o musical que se faz na cabeça
+do público pode ser maior que o de 50 milhões de dólares da
+Broadway.</p></li>
+</ol>
+<div class="estrelas" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></div>
+<nav class="acervo">
+  <p class="acervo-titulo">Edições anteriores</p>
+  <ul>
+  <li><a href="2026-12-10-mutacoes.html">Nº 7 · 10 de dezembro de 2026</a></li>
+  <li><a href="2026-12-09-mutacoes.html">Nº 6 · 9 de dezembro de 2026</a></li>
+  <li><a href="2026-12-08-mutacoes.html">Nº 5 · 8 de dezembro de 2026</a></li>
+  <li><a href="2026-12-07-mutacoes.html">Nº 4 · 7 de dezembro de 2026</a></li>
+  <li><a href="2026-12-06-mutacoes.html">Nº 3 · 6 de dezembro de 2026</a></li>
+  <li><a href="2026-12-05-mutacoes.html">Nº 2 · 5 de dezembro de 2026</a></li>
+  <li><a href="2026-12-04-mutacoes.html">Nº 1 · 4 de dezembro de 2026</a></li>
+  <li class="acervo-todas"><a href="arquivo.html">Ver todas as edições</a></li>
+  </ul>
+</nav>
+</body>
+</html>
